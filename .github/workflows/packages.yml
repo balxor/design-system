@@ -1,0 +1,67 @@
+name: packages
+
+on:
+  pull_request:
+    paths:
+      - "packages/**"
+      - "apps/**"
+      - "tokens/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "vitest.config.ts"
+      - ".storybook/**"
+      - "tests/**"
+      - "playwright.config.ts"
+  push:
+    branches: [main]
+    paths:
+      - "packages/**"
+      - "apps/**"
+      - "tokens/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "vitest.config.ts"
+      - ".storybook/**"
+      - "tests/**"
+      - "playwright.config.ts"
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Component, accessibility, style and Tailwind tests
+        run: npm test
+      - name: Build Storybook
+        run: npm run storybook:build
+      - name: Build the pilot page
+        run: npm run pilot:build
+
+  visual-regression:
+    runs-on: ubuntu-latest
+    # The same image that `npm run vrt` uses locally, so screenshots match the baselines.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - name: Build Storybook
+        run: npm run storybook:build
+      - name: Visual regression tests
+        run: npx playwright test
+      - name: Upload the diff report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vrt-report
+          path: vrt-report/

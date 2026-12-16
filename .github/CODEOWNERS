@@ -1,0 +1,5 @@
+# Each document is reviewed by the role that owns it (GOV-001). Replace the
+# handle below with the team handle for each role when the roles are staffed.
+*                       @balxor
+/docs/                  @balxor
+/scripts/doctrace.py    @balxor

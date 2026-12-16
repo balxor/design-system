@@ -1,0 +1,520 @@
+import { cloneElement, useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
+import { ChevronDown, EllipsisVertical, Info, X } from '@dtrust/icons';
+import { Button, type ButtonKind } from './Button';
+import { cx, useDtId, type ControlSize } from './util';
+
+// Dialog behavior shared by CMP-020 Modal and CMP-021 Side panel (PAT-008).
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function useDialog(open: boolean, onClose: () => void, ref: RefObject<HTMLElement | null>, trap: boolean) {
+  const opener = useRef<HTMLElement | null>(null);
+  const close = useRef(onClose);
+  close.current = onClose;
+
+  useEffect(() => {
+    if (!open) return;
+    opener.current = document.activeElement as HTMLElement | null;
+    const el = ref.current;
+    const first = el?.querySelector<HTMLElement>('[data-dt-autofocus]') ?? el?.querySelector<HTMLElement>(FOCUSABLE);
+    (first ?? el)?.focus();
+    const previousOverflow = document.body.style.overflow;
+    if (trap) document.body.style.overflow = 'hidden';
+    return () => {
+      if (trap) document.body.style.overflow = previousOverflow;
+      opener.current?.focus();
+    };
+  }, [open, ref, trap]);
+
+  return (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      close.current();
+      return;
+    }
+    if (!trap || e.key !== 'Tab' || !ref.current) return;
+    const items = [...ref.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+    if (!items.length) return;
+    const [first, last] = [items[0], items[items.length - 1]];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+}
+
+// CMP-020 Modal
+
+export interface ModalProps {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  /** Small text above the title, such as the record the modal acts on. */
+  label?: string;
+  /** Passive: information only. Transactional: Cancel and a primary action. Danger: confirms a destructive action. */
+  kind?: 'passive' | 'transactional' | 'danger';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  /** Label of the primary action, such as "Contain host". */
+  primaryText?: string;
+  onPrimary?: () => void;
+  secondaryText?: string;
+  /** Shows inline loading in the primary button. */
+  loading?: boolean;
+  loadingText?: string;
+  primaryDisabled?: boolean;
+  children?: ReactNode;
+}
+
+export function Modal({
+  open,
+  onClose,
+  title,
+  label,
+  kind = 'transactional',
+  size = 'sm',
+  primaryText,
+  onPrimary,
+  secondaryText = 'Cancel',
+  loading = false,
+  loadingText,
+  primaryDisabled = false,
+  children,
+}: ModalProps) {
+  const id = useDtId('modal');
+  const ref = useRef<HTMLDivElement>(null);
+  const onKeyDown = useDialog(open, onClose, ref, true);
+  if (!open) return null;
+  const primaryKind: ButtonKind = kind === 'danger' ? 'danger' : 'primary';
+  return createPortal(
+    <div className="dt--modal-overlay" onMouseDown={(e) => e.target === e.currentTarget && kind === 'passive' && onClose()}>
+      <div
+        ref={ref}
+        className={cx('dt--modal', `dt--modal--${size}`)}
+        role={kind === 'danger' ? 'alertdialog' : 'dialog'}
+        aria-modal="true"
+        aria-labelledby={`${id}-title`}
+        aria-describedby={children ? `${id}-body` : undefined}
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
+      >
+        <div className="dt--modal__header">
+          <div>
+            {label && <p className="dt--modal__label">{label}</p>}
+            <h2 id={`${id}-title`} className="dt--modal__title">
+              {title}
+            </h2>
+          </div>
+          <button type="button" className="dt--modal__close" aria-label="Close" onClick={onClose}>
+            <X size={20} aria-hidden />
+          </button>
+        </div>
+        {children && (
+          <div id={`${id}-body`} className="dt--modal__body">
+            {children}
+          </div>
+        )}
+        {kind !== 'passive' && primaryText && (
+          <div className="dt--modal__footer">
+            <Button kind="secondary" size="lg" onClick={onClose}>
+              {secondaryText}
+            </Button>
+            <Button kind={primaryKind} size="lg" onClick={onPrimary} loading={loading} loadingText={loadingText} disabled={primaryDisabled} data-dt-autofocus={kind === 'danger' ? undefined : true}>
+              {primaryText}
+            </Button>
+          </div>
+        )}
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+// CMP-021 Side panel
+
+export interface SidePanelProps {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  subtitle?: ReactNode;
+  size?: 'sm' | 'md' | 'lg';
+  /** Overlay covers the page and blocks it. Push sits beside the content; the product places it in its layout. */
+  variant?: 'overlay' | 'push';
+  /** Buttons in the footer, such as Cancel and Save. */
+  actions?: ReactNode;
+  children: ReactNode;
+}
+
+export function SidePanel({ open, onClose, title, subtitle, size = 'md', variant = 'overlay', actions, children }: SidePanelProps) {
+  const id = useDtId('side-panel');
+  const ref = useRef<HTMLElement>(null);
+  const overlay = variant === 'overlay';
+  const onKeyDown = useDialog(open, onClose, ref, overlay);
+  if (!open) return null;
+  const Tag = overlay ? 'div' : 'aside';
+  const panel = (
+    <Tag
+      ref={ref as RefObject<HTMLDivElement>}
+      className={cx('dt--side-panel', `dt--side-panel--${size}`, `dt--side-panel--${variant}`)}
+      role={overlay ? 'dialog' : undefined}
+      aria-modal={overlay ? true : undefined}
+      aria-labelledby={`${id}-title`}
+      tabIndex={-1}
+      onKeyDown={onKeyDown}
+    >
+      <div className="dt--side-panel__header">
+        <div>
+          <h2 id={`${id}-title`} className="dt--side-panel__title">
+            {title}
+          </h2>
+          {subtitle && <p className="dt--side-panel__subtitle">{subtitle}</p>}
+        </div>
+        <button type="button" className="dt--modal__close" aria-label="Close panel" onClick={onClose}>
+          <X size={20} aria-hidden />
+        </button>
+      </div>
+      <div className="dt--side-panel__body">{children}</div>
+      {actions && <div className="dt--side-panel__footer">{actions}</div>}
+    </Tag>
+  );
+  if (!overlay) return panel;
+  return createPortal(
+    <div className="dt--side-panel-overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      {panel}
+    </div>,
+    document.body,
+  );
+}
+
+// CMP-022 Popover, tooltip and toggletip
+
+function useDismiss(open: boolean, close: (returnFocus: boolean) => void, refs: RefObject<HTMLElement | null>[]) {
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!refs.some((r) => r.current?.contains(e.target as Node))) close(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+}
+
+export interface TooltipProps {
+  /** One line that names or describes the trigger. No links or controls. */
+  label: string;
+  /** One focusable element, such as a button. */
+  children: ReactElement<{ 'aria-describedby'?: string }>;
+  align?: 'top' | 'bottom';
+}
+
+export function Tooltip({ label, children, align = 'top' }: TooltipProps) {
+  const id = useDtId('tooltip');
+  const [open, setOpen] = useState(false);
+  return (
+    <span
+      className="dt--tooltip-anchor"
+      onPointerEnter={() => setOpen(true)}
+      onPointerLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+      onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+    >
+      {cloneElement(children, { 'aria-describedby': id })}
+      <span id={id} role="tooltip" className={cx('dt--tooltip-popup', `dt--tooltip-popup--${align}`)} hidden={!open}>
+        {label}
+      </span>
+    </span>
+  );
+}
+
+export interface ToggletipProps {
+  /** Name of the info button, such as "About mean time to respond". */
+  label: string;
+  children: ReactNode;
+  /** A link to more information. */
+  action?: ReactNode;
+}
+
+export function Toggletip({ label, children, action }: ToggletipProps) {
+  const id = useDtId('toggletip');
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const close = (returnFocus: boolean) => {
+    setOpen(false);
+    if (returnFocus) button.current?.focus();
+  };
+  useDismiss(open, close, [button, box]);
+  return (
+    <span className="dt--toggletip" onKeyDown={(e) => e.key === 'Escape' && open && (e.stopPropagation(), close(true))}>
+      <button ref={button} type="button" className="dt--toggletip__button" aria-label={label} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        <Info size={16} aria-hidden />
+      </button>
+      <div ref={box} id={id} className="dt--toggletip__content dt--floating" hidden={!open}>
+        <div aria-live="polite">{open && children}</div>
+        {open && action && <div className="dt--floating__action">{action}</div>}
+      </div>
+    </span>
+  );
+}
+
+export interface PopoverProps {
+  /** Label of the trigger button. It also names the popover. */
+  label: string;
+  icon?: ComponentType<{ size?: number; 'aria-hidden'?: boolean }>;
+  kind?: ButtonKind;
+  size?: ControlSize;
+  align?: 'start' | 'end';
+  /** Content or controls, such as a filter form. */
+  children: ReactNode | ((close: () => void) => ReactNode);
+}
+
+export function Popover({ label, icon, kind = 'ghost', size = 'md', align = 'start', children }: PopoverProps) {
+  const id = useDtId('popover');
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const close = (returnFocus: boolean) => {
+    setOpen(false);
+    if (returnFocus) button.current?.focus();
+  };
+  useDismiss(open, close, [button, box]);
+  useEffect(() => {
+    if (open) box.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+  }, [open]);
+  return (
+    <span className="dt--popover-anchor" onKeyDown={(e) => e.key === 'Escape' && open && (e.stopPropagation(), close(true))}>
+      <Button ref={button} kind={kind} size={size} icon={icon ?? ChevronDown} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        {label}
+      </Button>
+      {open && (
+        <div ref={box} id={id} role="dialog" aria-label={label} className={cx('dt--popover', 'dt--floating', `dt--floating--${align}`)}>
+          {typeof children === 'function' ? children(() => close(true)) : children}
+        </div>
+      )}
+    </span>
+  );
+}
+
+// CMP-023 Menu
+
+export interface MenuItem {
+  label: string;
+  onSelect?: () => void;
+  /** A link item, such as a collapsed breadcrumb level. */
+  href?: string;
+  disabled?: boolean;
+  /** A destructive action. It goes last, after a divider. */
+  danger?: boolean;
+  /** Draws a divider above the item. */
+  divider?: boolean;
+  shortcut?: string;
+}
+
+interface MenuProps {
+  items: MenuItem[];
+  size?: ControlSize;
+  align?: 'start' | 'end';
+}
+
+function useMenu(items: MenuItem[]) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const focusAt = (i: number) => list.current?.querySelectorAll<HTMLElement>('[role="menuitem"]')[i]?.focus();
+  const enabled = items.map((it, i) => (it.disabled ? -1 : i)).filter((i) => i >= 0);
+  const close = (returnFocus: boolean) => {
+    setOpen(false);
+    if (returnFocus) trigger.current?.focus();
+  };
+  useDismiss(open, close, [trigger, list]);
+  const pending = useRef<'first' | 'last' | null>(null);
+  const openAt = (which: 'first' | 'last') => {
+    pending.current = which;
+    setOpen(true);
+  };
+  useEffect(() => {
+    if (!open || !pending.current) return;
+    focusAt(pending.current === 'first' ? enabled[0] : enabled[enabled.length - 1]);
+    pending.current = null;
+  });
+  const onTriggerKey = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openAt('first');
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      openAt('last');
+    }
+  };
+  const onMenuKey = (e: KeyboardEvent) => {
+    const nodes = [...(list.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+    const at = nodes.indexOf(document.activeElement as HTMLElement);
+    const pos = enabled.indexOf(at);
+    const move = (p: number) => focusAt(enabled[(p + enabled.length) % enabled.length]);
+    if (e.key === 'ArrowDown') move(pos + 1);
+    else if (e.key === 'ArrowUp') move(pos - 1);
+    else if (e.key === 'Home') move(0);
+    else if (e.key === 'End') move(enabled.length - 1);
+    else if (e.key === 'Escape') {
+      e.stopPropagation();
+      close(true);
+    } else if (e.key === 'Tab') {
+      close(false);
+      return;
+    } else if (e.key.length === 1 && /\S/.test(e.key)) {
+      const order = [...enabled.slice(pos + 1), ...enabled.slice(0, pos + 1)];
+      const hit = order.find((i) => items[i].label.toLowerCase().startsWith(e.key.toLowerCase()));
+      if (hit !== undefined) focusAt(hit);
+    } else return;
+    e.preventDefault();
+  };
+  return { open, openAt, trigger, list, close, onTriggerKey, onMenuKey };
+}
+
+function MenuList({ id, labelledBy, items, size, align, list, onKey, close, inline = false }: MenuProps & { id: string; labelledBy: string; list: RefObject<HTMLUListElement | null>; onKey: (e: KeyboardEvent) => void; close: (r: boolean) => void; inline?: boolean }) {
+  return (
+    <ul ref={list} id={id} role="menu" aria-labelledby={labelledBy} className={cx('dt--menu', !inline && 'dt--floating', !inline && `dt--floating--${align ?? 'end'}`)} onKeyDown={onKey}>
+      {items.map((item) => {
+        const className = cx('dt--menu__item', `dt--size-${size ?? 'md'}`, item.danger && 'dt--menu__item--danger');
+        const select = () => {
+          if (item.disabled) return;
+          close(true);
+          item.onSelect?.();
+        };
+        return (
+          <li key={item.label} role="none" className={cx(item.divider && 'dt--menu__divider')}>
+            {item.href && !item.disabled ? (
+              <a role="menuitem" tabIndex={-1} className={className} href={item.href} onClick={() => close(false)}>
+                {item.label}
+              </a>
+            ) : (
+              <button type="button" role="menuitem" tabIndex={-1} className={className} aria-disabled={item.disabled || undefined} onClick={select}>
+                <span>{item.label}</span>
+                {item.shortcut && <kbd className="dt--menu__shortcut">{item.shortcut}</kbd>}
+              </button>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export interface OverflowMenuProps extends MenuProps {
+  /** Names the icon button, such as "Actions for host-sample-01". */
+  label: string;
+}
+
+/** Overflow menu: opened by an icon button with three dots. */
+export function OverflowMenu({ label, items, size = 'md', align = 'end' }: OverflowMenuProps) {
+  const id = useDtId('menu');
+  const m = useMenu(items);
+  return (
+    <span className="dt--menu-anchor">
+      <button
+        ref={m.trigger}
+        id={`${id}-trigger`}
+        type="button"
+        className={cx('dt--overflow-menu', `dt--size-${size}`)}
+        aria-label={label}
+        aria-haspopup="menu"
+        aria-expanded={m.open}
+        aria-controls={m.open ? id : undefined}
+        onClick={() => (m.open ? m.close(false) : m.openAt('first'))}
+        onKeyDown={m.onTriggerKey}
+      >
+        <EllipsisVertical size={16} aria-hidden />
+      </button>
+      {m.open && <MenuList id={id} labelledBy={`${id}-trigger`} items={items} size={size} align={align} list={m.list} onKey={m.onMenuKey} close={m.close} />}
+    </span>
+  );
+}
+
+export interface MenuButtonProps extends MenuProps {
+  label: string;
+  kind?: ButtonKind;
+}
+
+/** Menu button: a button with a label and a chevron. */
+export function MenuButton({ label, items, kind = 'tertiary', size = 'md', align = 'start' }: MenuButtonProps) {
+  const id = useDtId('menu');
+  const m = useMenu(items);
+  return (
+    <span className="dt--menu-anchor">
+      <Button
+        ref={m.trigger}
+        id={`${id}-trigger`}
+        kind={kind}
+        size={size}
+        icon={ChevronDown}
+        aria-haspopup="menu"
+        aria-expanded={m.open}
+        aria-controls={m.open ? id : undefined}
+        onClick={() => (m.open ? m.close(false) : m.openAt('first'))}
+        onKeyDown={m.onTriggerKey}
+      >
+        {label}
+      </Button>
+      {m.open && <MenuList id={id} labelledBy={`${id}-trigger`} items={items} size={size} align={align} list={m.list} onKey={m.onMenuKey} close={m.close} />}
+    </span>
+  );
+}
+
+// CMP-014 UI shell, header user menu
+
+export interface HeaderUserMenuProps {
+  /** Such as "Rina Hartono (sample)". */
+  name: string;
+  /** A second line, such as the role or the organization. */
+  detail?: string;
+  items: MenuItem[];
+}
+
+const initials = (name: string) =>
+  name
+    .replace(/\(.*?\)/g, '')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? '')
+    .join('');
+
+/** The user menu at the end of the header: who is signed in, and account actions such as signing out. */
+export function HeaderUserMenu({ name, detail, items }: HeaderUserMenuProps) {
+  const id = useDtId('user-menu');
+  const m = useMenu(items);
+  return (
+    <span className="dt--menu-anchor">
+      <button
+        ref={m.trigger}
+        id={`${id}-trigger`}
+        type="button"
+        className="dt--header__action"
+        aria-label={`User menu, ${name}`}
+        aria-haspopup="menu"
+        aria-expanded={m.open}
+        aria-controls={m.open ? id : undefined}
+        onClick={() => (m.open ? m.close(false) : m.openAt('first'))}
+        onKeyDown={m.onTriggerKey}
+      >
+        <span className="dt--user-avatar" aria-hidden>
+          {initials(name)}
+        </span>
+      </button>
+      {m.open && (
+        <div className="dt--floating dt--floating--end dt--user-menu">
+          <div className="dt--user-menu__who" id={`${id}-who`}>
+            <span className="dt--user-menu__name">{name}</span>
+            {detail && <span className="dt--user-menu__detail">{detail}</span>}
+          </div>
+          <MenuList id={id} labelledBy={`${id}-who`} items={items} size="md" align="end" list={m.list} onKey={m.onMenuKey} close={m.close} inline />
+        </div>
+      )}
+    </span>
+  );
+}

@@ -1,0 +1,48 @@
+/* Page layout for the pilot. Tokens only, as in @dtrust/styles. */
+.pilot-review { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dt-spacing-05); padding: var(--dt-spacing-03) var(--dt-spacing-05); background: var(--dt-layer-accent-01); border-block-end: var(--dt-border-width-01) solid var(--dt-border-subtle-01); }
+.pilot-review__label { color: var(--dt-text-secondary); font: var(--dt-label-01-font-weight) var(--dt-label-01-font-size) / var(--dt-label-01-line-height) var(--dt-label-01-font-family); letter-spacing: var(--dt-label-01-letter-spacing); }
+.dt--header .pilot-palette-button { color: var(--dt-text-secondary); min-inline-size: var(--dt-width-overlay-sm); justify-content: flex-start; }
+.dt--header .pilot-palette-button:hover { background: var(--dt-layer-hover-01); color: var(--dt-text-primary); }
+.dt--header .pilot-palette-button::after { content: 'Ctrl K'; margin-inline-start: auto; opacity: 0.7; }
+.pilot-page { display: flex; flex-direction: column; gap: var(--dt-spacing-07); }
+.pilot-page__header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--dt-spacing-05); }
+.pilot-page__title { margin: 0; font: var(--dt-heading-05-font-weight) var(--dt-heading-05-font-size) / var(--dt-heading-05-line-height) var(--dt-heading-05-font-family); letter-spacing: var(--dt-heading-05-letter-spacing); }
+.pilot-page__description { margin: var(--dt-spacing-03) 0 0; color: var(--dt-text-secondary); font: var(--dt-body-01-font-weight) var(--dt-body-01-font-size) / var(--dt-body-01-line-height) var(--dt-body-01-font-family); letter-spacing: var(--dt-body-01-letter-spacing); }
+.pilot-page__notifications { display: flex; flex-direction: column; gap: var(--dt-spacing-03); }
+.pilot-page__notifications:empty { display: none; }
+.pilot-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--dt-spacing-13), 1fr)); gap: var(--dt-spacing-05); }
+.pilot-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(var(--dt-width-overlay-sm), 1fr); gap: var(--dt-spacing-05); align-items: start; }
+@media (max-width: 66rem) { .pilot-main { grid-template-columns: 1fr; } }
+.pilot-summary { display: flex; flex-direction: column; gap: var(--dt-spacing-05); }
+.pilot-summary__header { display: flex; justify-content: space-between; align-items: center; }
+.pilot-summary__title { margin: 0; font: var(--dt-heading-03-font-weight) var(--dt-heading-03-font-size) / var(--dt-heading-03-line-height) var(--dt-heading-03-font-family); letter-spacing: var(--dt-heading-03-letter-spacing); }
+.pilot-subtitle { margin: 0; font: var(--dt-heading-compact-01-font-weight) var(--dt-heading-compact-01-font-size) / var(--dt-heading-compact-01-line-height) var(--dt-heading-compact-01-font-family); letter-spacing: var(--dt-heading-compact-01-letter-spacing); }
+.pilot-p { margin: 0; font: var(--dt-body-01-font-weight) var(--dt-body-01-font-size) / var(--dt-body-01-line-height) var(--dt-body-01-font-family); letter-spacing: var(--dt-body-01-letter-spacing); }
+.pilot-helper { margin: 0; color: var(--dt-text-helper); font: var(--dt-helper-text-01-font-weight) var(--dt-helper-text-01-font-size) / var(--dt-helper-text-01-line-height) var(--dt-helper-text-01-font-family); letter-spacing: var(--dt-helper-text-01-letter-spacing); }
+.pilot-list { margin: 0; padding-inline-start: var(--dt-spacing-06); font: var(--dt-body-compact-01-font-weight) var(--dt-body-compact-01-font-size) / var(--dt-body-compact-01-line-height) var(--dt-body-compact-01-font-family); }
+.pilot-summary__agent { display: flex; flex-direction: column; gap: var(--dt-spacing-03); }
+.pilot-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dt-spacing-03); }
+.pilot-empty__title { margin: 0; font: var(--dt-heading-compact-02-font-weight) var(--dt-heading-compact-02-font-size) / var(--dt-heading-compact-02-line-height) var(--dt-heading-compact-02-font-family); }
+.pilot-empty__text { margin: 0; max-inline-size: var(--dt-width-overlay-lg); color: var(--dt-text-secondary); }
+.pilot-side { display: flex; flex-direction: column; gap: var(--dt-spacing-05); }
+.pilot-filters { display: flex; flex-wrap: wrap; gap: var(--dt-spacing-03); }
+.pilot-dl { display: flex; flex-direction: column; margin: 0; font: var(--dt-body-compact-01-font-weight) var(--dt-body-compact-01-font-size) / var(--dt-body-compact-01-line-height) var(--dt-body-compact-01-font-family); letter-spacing: var(--dt-body-compact-01-letter-spacing); }
+.pilot-dl__row { display: flex; justify-content: space-between; align-items: center; gap: var(--dt-spacing-05); padding-block: var(--dt-spacing-03); border-block-end: var(--dt-border-width-01) solid var(--dt-border-subtle-01); }
+.pilot-dl__row:last-child { border-block-end: 0; }
+.pilot-dl dt { color: var(--dt-text-primary); }
+.pilot-dl dd { margin: 0; color: var(--dt-text-primary); text-align: end; }
+.pilot-main > *, .pilot-side > * { min-inline-size: 0; }
+@media (max-width: 42rem) { .dt--header .pilot-palette-button { min-inline-size: 0; } .dt--header .pilot-palette-button::after { content: none; } }
+.pilot-table { display: flex; flex-direction: column; min-inline-size: 0; }
+.pilot-link-button { padding: 0; border: 0; background: transparent; color: var(--dt-link-primary); text-align: start; cursor: pointer; font: inherit; }
+.pilot-link-button:hover { text-decoration: underline; }
+.pilot-link-button:focus-visible { outline: var(--dt-border-width-02) solid var(--dt-focus); }
+.pilot-details, .pilot-steps, .pilot-steps__body { display: grid; gap: var(--dt-spacing-06); }
+.pilot-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dt-spacing-03); }
+.pilot-toolbar__updated { color: var(--dt-text-secondary); margin-inline-start: var(--dt-spacing-03); }
+.pilot-dl__trend { display: inline-flex; align-items: center; gap: var(--dt-spacing-05); }
+.pilot-table > .dt--query { margin-block-end: var(--dt-spacing-05); }
+.pilot-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--dt-spacing-05); }
+@media (min-width: 66rem) { .pilot-split { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.pilot-uptime { display: grid; gap: var(--dt-spacing-06); }
+.pilot-settings { display: grid; gap: var(--dt-spacing-06); max-inline-size: calc(var(--dt-spacing-13) * 3); }

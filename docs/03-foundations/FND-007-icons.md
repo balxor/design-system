@@ -1,0 +1,100 @@
+---
+id: FND-007
+title: Icons
+version: 2.12.0
+status: approved
+owner: Design Lead (core)
+last_reviewed: 2026-12-16
+depends_on: [FND-001@1.5.0, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.0, QA-001@1.6.0, ENG-002@1.20.0]
+related: [CMP-002, CMP-006, CMP-009, CMP-012, CMP-014, CMP-015, CMP-017, CMP-022, CMP-023, CMP-025, CMP-027, CMP-028, CMP-031, CMP-032, CMP-033, CMP-037, CMP-038, CMP-043, CMP-044, CMP-048, CMP-049, CON-001, GOV-004, PAT-004, QA-003]
+---
+
+# Icons
+
+## Icon set
+
+DTrust icons are line icons with rounded ends, drawn on a 24px grid. `@dtrust/icons` exports them as React components, built on the open source `lucide-react` package (ENG-002, GOV-004 DEC-032). Components and products import icons only from `@dtrust/icons`. An icon that is not exported yet is added to the package by a pull request that names the component or screen that needs it (CON-001). Products do not draw their own icons and do not import icons from other sets.
+
+The package exports these icons:
+
+| Icon | Meaning in DTrust components |
+|---|---|
+| `Plus` | Create or add an item |
+| `ArrowDown`, `ArrowUp`, `ArrowUpDown` | Sort direction of a table column: descending, ascending, not sorted (CMP-017) |
+| `CircleCheck` | Success status (FND-002) |
+| `ChevronDown` | Opens a list, such as a select or a menu button |
+| `X` | Closes or removes, such as a notification, a tag or a dialog |
+| `Download` | Downloads a file |
+| `CircleX` | Error status (FND-002) |
+| `Circle` | A step that is not started in a progress indicator (CMP-032) |
+| `CircleDot` | The current step in a progress indicator (CMP-032) |
+| `Copy` | Copies a code snippet to the clipboard (CMP-033) |
+| `Upload` | Opens the file browser from a file uploader (CMP-031) |
+| `Clock` | Opens the time range picker (CMP-038) |
+| `RefreshCw` | Refreshes the data of a page now (CMP-038) or of a widget (CMP-044) |
+| `GripVertical` | Move handle of a widget on a dashboard (CMP-043) |
+| `Server`, `Database`, `Layers`, `Globe` | Service, database, queue and external service in a service map (CMP-048) |
+| `Columns3` | Column settings of a data table (CMP-017) |
+| `Cloud`, `BrickWall`, `Router`, `Network`, `Monitor`, `Wifi` | Internet, firewall, router, switch, workstation and access point in a network topology (CMP-049) |
+| `Maximize2` | Expands a widget into a large dialog (CMP-044) |
+| `Info` | Information status (FND-002) |
+| `TriangleAlert` | Warning status (FND-002) |
+| `Menu` | Opens the side navigation of the UI shell (CMP-014) |
+| `Search` | Search field and the command palette trigger (CMP-009, CMP-025) |
+| `Check`, `Minus` | Selected and partly selected mark of a checkbox (CMP-006) |
+| `OctagonAlert`, `TriangleAlert`, `Diamond`, `CircleArrowDown` | Critical, High, Medium and Low severity (CMP-027) |
+| `Calendar`, `ChevronLeft`, `ChevronRight` | Opens the calendar of a date picker and moves between months (CMP-028) |
+| `Bell` | Opens the notification panel from the UI shell header (CMP-037) |
+| `EllipsisVertical` | Opens an overflow menu (CMP-023), such as the actions of a table row or the collapsed levels of a breadcrumb (CMP-012) |
+
+One icon has one meaning across all DTrust products. An icon that already has a meaning in this table is not used for another action.
+
+## Line weight
+
+Every icon has a 1.5px line at every size. The line does not scale with the icon, so a 16px icon is as sharp as a 24px icon. `@dtrust/icons` sets this by default, and products do not change it.
+
+## Sizes
+
+| Size | Use |
+|---|---|
+| 16px | The default. Icons in components and next to 14px text, such as `body-compact-01` (FND-005). |
+| 20px | Icons next to 16px text, icons in `lg` controls and the actions in the UI shell header. |
+| 24px and 32px | Only where a larger icon is needed on its own, such as the icon in an empty state (PAT-004). |
+
+A screen uses the same icon size for the same purpose throughout. The size of an icon next to text follows the text size in the table above.
+
+## Color
+
+Icons have one color, set on the line. They use the icon tokens in FND-002: `icon-primary`, `icon-secondary`, `icon-interactive`, `icon-on-color`, `icon-inverse` and `icon-disabled`. Status icons use the support token for their status, together with a text label (QA-001).
+
+The warning icon is the one exception. A yellow line does not reach 3:1 on light backgrounds, so the warning triangle is filled with `support-warning` and drawn with `icon-on-warning`, in every theme.
+
+An icon next to text has the same color as the text. A standalone icon that carries meaning has a contrast of at least 3:1 with its background, and the pairing is listed in `tokens/color/pairings.json` (FND-002).
+
+An icon has no interaction states of its own. On hover, focus and press, the background of the control around it changes.
+
+## Alignment
+
+An icon next to text is centered vertically on the text, not aligned to the baseline. The space between icon and text is a spacing token (FND-004), set in the specification of each component.
+
+## Accessibility
+
+- An icon-only button has an accessible name and shows the name in a tooltip on hover and focus (CMP-002, CMP-022).
+- An icon next to a visible label is decorative and hidden from assistive technology.
+- An icon is never the only way to tell a status or a meaning. A text label or an accessible name always comes with it (QA-001).
+- The target of an interactive icon is the control around it, not the icon. The control is at least 24 by 24 CSS pixels, and 44 by 44 on layouts for touch input (QA-001). Icon-only buttons use the control sizes in FND-004.
+
+## Pictograms
+
+DTrust does not use pictograms (GOV-004, DEC-031). The products are internal work tools, and empty states and onboarding steps use text, a 32px icon or an illustration that follows QA-003 DQ-17. A product that needs pictograms asks the core team, and the decision is recorded in GOV-004.
+
+## Code
+
+```tsx
+import { Download } from '@dtrust/icons';
+
+<Download aria-hidden="true" />
+<Download size={20} aria-hidden="true" />
+```
+
+Components pass `size` when it is not 16, and `aria-hidden` for decorative icons. An icon-only button passes its name to the button, not to the icon (CMP-002).

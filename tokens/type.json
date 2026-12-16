@@ -1,0 +1,634 @@
+{
+  "$description": "Type tokens. Sizes are in rem on a 16px root. Fluid tokens hold their smallest value and list the changes at larger breakpoints.",
+  "$extensions": {
+    "dtrust": {
+      "document": "FND-005@1.6.0"
+    }
+  },
+  "font-family-sans": {
+    "$type": "fontFamily",
+    "$value": "'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif"
+  },
+  "font-family-mono": {
+    "$type": "fontFamily",
+    "$value": "'IBM Plex Mono', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', Courier, monospace"
+  },
+  "font-weight-light": {
+    "$type": "fontWeight",
+    "$value": 300
+  },
+  "font-weight-regular": {
+    "$type": "fontWeight",
+    "$value": 400
+  },
+  "font-weight-semibold": {
+    "$type": "fontWeight",
+    "$value": 600
+  },
+  "code-01": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-mono}",
+      "fontSize": "0.75rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.33333,
+      "letterSpacing": "0.32px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "code-02": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-mono}",
+      "fontSize": "0.875rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.42857,
+      "letterSpacing": "0.32px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive"
+      }
+    }
+  },
+  "label-01": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "0.75rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.33333,
+      "letterSpacing": "0.32px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "label-02": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "0.875rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.28572,
+      "letterSpacing": "0.16px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive"
+      }
+    }
+  },
+  "helper-text-01": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "0.75rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.33333,
+      "letterSpacing": "0.32px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "helper-text-02": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "0.875rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.28572,
+      "letterSpacing": "0.16px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive"
+      }
+    }
+  },
+  "legal-01": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "0.75rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.33333,
+      "letterSpacing": "0.32px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "legal-02": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "0.875rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.28572,
+      "letterSpacing": "0.16px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive"
+      }
+    }
+  },
+  "body-compact-01": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "0.875rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.28572,
+      "letterSpacing": "0.16px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "body-compact-02": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "1rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.375,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive"
+      }
+    }
+  },
+  "body-01": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "0.875rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.42857,
+      "letterSpacing": "0.16px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "body-02": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "1rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.5,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive"
+      }
+    }
+  },
+  "heading-compact-01": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "0.875rem",
+      "fontWeight": "{font-weight-semibold}",
+      "lineHeight": 1.28572,
+      "letterSpacing": "0.16px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "heading-compact-02": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "1rem",
+      "fontWeight": "{font-weight-semibold}",
+      "lineHeight": 1.375,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive"
+      }
+    }
+  },
+  "heading-01": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "0.875rem",
+      "fontWeight": "{font-weight-semibold}",
+      "lineHeight": 1.42857,
+      "letterSpacing": "0.16px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "heading-02": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "1rem",
+      "fontWeight": "{font-weight-semibold}",
+      "lineHeight": 1.5,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive"
+      }
+    }
+  },
+  "heading-03": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "1.25rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.4,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "heading-04": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "1.75rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.28572,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "heading-05": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "2rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.25,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "heading-06": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "2.625rem",
+      "fontWeight": "{font-weight-light}",
+      "lineHeight": 1.199,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "heading-07": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "3.375rem",
+      "fontWeight": "{font-weight-light}",
+      "lineHeight": 1.199,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "fluid-heading-03": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "1.25rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.4,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive",
+        "breakpoints": {
+          "xlg": {
+            "fontSize": "1.25rem",
+            "lineHeight": 1.4
+          },
+          "max": {
+            "fontSize": "1.5rem",
+            "lineHeight": 1.334
+          }
+        }
+      }
+    }
+  },
+  "fluid-heading-04": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "1.75rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.28572,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive",
+        "breakpoints": {
+          "xlg": {
+            "fontSize": "2rem",
+            "fontWeight": "{font-weight-regular}",
+            "lineHeight": 1.25
+          },
+          "max": {
+            "fontSize": "2rem",
+            "fontWeight": "{font-weight-regular}"
+          }
+        }
+      }
+    }
+  },
+  "fluid-heading-05": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "2rem",
+      "fontWeight": "{font-weight-regular}",
+      "lineHeight": 1.25,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive",
+        "breakpoints": {
+          "md": {
+            "fontSize": "2.25rem",
+            "fontWeight": "{font-weight-light}",
+            "lineHeight": 1.22,
+            "letterSpacing": "0px"
+          },
+          "lg": {
+            "fontSize": "2.625rem",
+            "lineHeight": 1.19,
+            "letterSpacing": "0px"
+          },
+          "xlg": {
+            "fontSize": "3rem",
+            "lineHeight": 1.17,
+            "letterSpacing": "0px"
+          },
+          "max": {
+            "fontSize": "3.75rem",
+            "letterSpacing": "0px"
+          }
+        }
+      }
+    }
+  },
+  "fluid-heading-06": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "2rem",
+      "fontWeight": "{font-weight-semibold}",
+      "lineHeight": 1.25,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive",
+        "breakpoints": {
+          "md": {
+            "fontSize": "2.25rem",
+            "fontWeight": "{font-weight-semibold}",
+            "lineHeight": 1.22,
+            "letterSpacing": "0px"
+          },
+          "lg": {
+            "fontSize": "2.625rem",
+            "fontWeight": "{font-weight-semibold}",
+            "lineHeight": 1.19,
+            "letterSpacing": "0px"
+          },
+          "xlg": {
+            "fontSize": "3rem",
+            "fontWeight": "{font-weight-semibold}",
+            "lineHeight": 1.17,
+            "letterSpacing": "0px"
+          },
+          "max": {
+            "fontSize": "3.75rem",
+            "fontWeight": "{font-weight-semibold}",
+            "letterSpacing": "0px"
+          }
+        }
+      }
+    }
+  },
+  "fluid-display-01": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "2.625rem",
+      "fontWeight": "{font-weight-light}",
+      "lineHeight": 1.19,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive",
+        "breakpoints": {
+          "md": {
+            "fontSize": "2.625rem"
+          },
+          "lg": {
+            "fontSize": "3.375rem"
+          },
+          "xlg": {
+            "fontSize": "3.75rem",
+            "lineHeight": 1.17
+          },
+          "max": {
+            "fontSize": "4.75rem",
+            "lineHeight": 1.13
+          }
+        }
+      }
+    }
+  },
+  "fluid-display-02": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "2.625rem",
+      "fontWeight": "{font-weight-semibold}",
+      "lineHeight": 1.19,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive",
+        "breakpoints": {
+          "md": {
+            "fontSize": "2.625rem"
+          },
+          "lg": {
+            "fontSize": "3.375rem"
+          },
+          "xlg": {
+            "fontSize": "3.75rem",
+            "lineHeight": 1.16
+          },
+          "max": {
+            "fontSize": "4.75rem",
+            "lineHeight": 1.13
+          }
+        }
+      }
+    }
+  },
+  "fluid-display-03": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "2.625rem",
+      "fontWeight": "{font-weight-light}",
+      "lineHeight": 1.19,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive",
+        "breakpoints": {
+          "md": {
+            "fontSize": "3.375rem",
+            "lineHeight": 1.18
+          },
+          "lg": {
+            "fontSize": "3.75rem",
+            "lineHeight": 1.16,
+            "letterSpacing": "-0.64px"
+          },
+          "xlg": {
+            "fontSize": "4.75rem",
+            "lineHeight": 1.13
+          },
+          "max": {
+            "fontSize": "5.25rem",
+            "lineHeight": 1.11,
+            "letterSpacing": "-0.96px"
+          }
+        }
+      }
+    }
+  },
+  "fluid-display-04": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "2.625rem",
+      "fontWeight": "{font-weight-light}",
+      "lineHeight": 1.19,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "expressive",
+        "breakpoints": {
+          "md": {
+            "fontSize": "4.25rem",
+            "lineHeight": 1.15
+          },
+          "lg": {
+            "fontSize": "5.75rem",
+            "lineHeight": 1.11,
+            "letterSpacing": "-0.64px"
+          },
+          "xlg": {
+            "fontSize": "7.625rem",
+            "lineHeight": 1.07,
+            "letterSpacing": "-0.64px"
+          },
+          "max": {
+            "fontSize": "9.75rem",
+            "lineHeight": 1.05,
+            "letterSpacing": "-0.96px"
+          }
+        }
+      }
+    }
+  },
+  "figure-01": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "1.75rem",
+      "fontWeight": "{font-weight-semibold}",
+      "lineHeight": 1.28572,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  },
+  "figure-02": {
+    "$type": "typography",
+    "$value": {
+      "fontFamily": "{font-family-sans}",
+      "fontSize": "2.625rem",
+      "fontWeight": "{font-weight-semibold}",
+      "lineHeight": 1.199,
+      "letterSpacing": "0px"
+    },
+    "$extensions": {
+      "dtrust": {
+        "set": "productive"
+      }
+    }
+  }
+}

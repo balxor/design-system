@@ -1,0 +1,9 @@
+{
+  "name": "@dtrust/react",
+  "version": "0.1.0",
+  "description": "React implementations of DTrust components. Reference implementation (ENG-002).",
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./labs": "./src/labs.ts" },
+  "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "dependencies": { "@dtrust/icons": "0.2.0", "@dtrust/styles": "0.1.0", "elkjs": "0.12.2" }
+}

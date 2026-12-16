@@ -1,0 +1,64 @@
+{
+  "$description": "Component tokens for the content switcher component (CMP-011), one group per theme. Only this component uses them (FND-001).",
+  "$extensions": {
+    "dtrust": {
+      "document": "CMP-011@2.7.0"
+    }
+  },
+  "white": {
+    "content-switcher-background": {
+      "$type": "color",
+      "$value": "{gray.20}"
+    },
+    "content-switcher-background-hover": {
+      "$type": "color",
+      "$value": "{gray.20-hover}"
+    },
+    "content-switcher-selected": {
+      "$type": "color",
+      "$value": "{white}"
+    }
+  },
+  "g10": {
+    "content-switcher-background": {
+      "$type": "color",
+      "$value": "{gray.20}"
+    },
+    "content-switcher-background-hover": {
+      "$type": "color",
+      "$value": "{gray.20-hover}"
+    },
+    "content-switcher-selected": {
+      "$type": "color",
+      "$value": "{white}"
+    }
+  },
+  "g90": {
+    "content-switcher-background": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0)"
+    },
+    "content-switcher-background-hover": {
+      "$type": "color",
+      "$value": "rgba(141, 141, 141, 0.12)"
+    },
+    "content-switcher-selected": {
+      "$type": "color",
+      "$value": "rgba(141, 141, 141, 0.24)"
+    }
+  },
+  "g100": {
+    "content-switcher-background": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0)"
+    },
+    "content-switcher-background-hover": {
+      "$type": "color",
+      "$value": "rgba(141, 141, 141, 0.12)"
+    },
+    "content-switcher-selected": {
+      "$type": "color",
+      "$value": "rgba(141, 141, 141, 0.24)"
+    }
+  }
+}

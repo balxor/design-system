@@ -1,0 +1,256 @@
+{
+  "$description": "Component tokens for the button component (CMP-002), one group per theme. Only this component uses them (FND-001).",
+  "$extensions": {
+    "dtrust": {
+      "document": "CMP-002@1.8.0"
+    }
+  },
+  "white": {
+    "button-danger-active": {
+      "$type": "color",
+      "$value": "{red.80}"
+    },
+    "button-danger-hover": {
+      "$type": "color",
+      "$value": "{red.60-hover}"
+    },
+    "button-danger-primary": {
+      "$type": "color",
+      "$value": "{red.60}"
+    },
+    "button-danger-secondary": {
+      "$type": "color",
+      "$value": "{red.60}"
+    },
+    "button-disabled": {
+      "$type": "color",
+      "$value": "{gray.30}"
+    },
+    "button-primary": {
+      "$type": "color",
+      "$value": "{blue.60}"
+    },
+    "button-primary-active": {
+      "$type": "color",
+      "$value": "{blue.80}"
+    },
+    "button-primary-hover": {
+      "$type": "color",
+      "$value": "{blue.60-hover}"
+    },
+    "button-secondary": {
+      "$type": "color",
+      "$value": "{gray.80}"
+    },
+    "button-secondary-active": {
+      "$type": "color",
+      "$value": "{gray.60}"
+    },
+    "button-secondary-hover": {
+      "$type": "color",
+      "$value": "{gray.80-hover}"
+    },
+    "button-separator": {
+      "$type": "color",
+      "$value": "{gray.20}"
+    },
+    "button-tertiary": {
+      "$type": "color",
+      "$value": "{blue.60}"
+    },
+    "button-tertiary-active": {
+      "$type": "color",
+      "$value": "{blue.80}"
+    },
+    "button-tertiary-hover": {
+      "$type": "color",
+      "$value": "{blue.60-hover}"
+    }
+  },
+  "g10": {
+    "button-danger-active": {
+      "$type": "color",
+      "$value": "{red.80}"
+    },
+    "button-danger-hover": {
+      "$type": "color",
+      "$value": "{red.60-hover}"
+    },
+    "button-danger-primary": {
+      "$type": "color",
+      "$value": "{red.60}"
+    },
+    "button-danger-secondary": {
+      "$type": "color",
+      "$value": "{red.60}"
+    },
+    "button-disabled": {
+      "$type": "color",
+      "$value": "{gray.30}"
+    },
+    "button-primary": {
+      "$type": "color",
+      "$value": "{blue.60}"
+    },
+    "button-primary-active": {
+      "$type": "color",
+      "$value": "{blue.80}"
+    },
+    "button-primary-hover": {
+      "$type": "color",
+      "$value": "{blue.60-hover}"
+    },
+    "button-secondary": {
+      "$type": "color",
+      "$value": "{gray.80}"
+    },
+    "button-secondary-active": {
+      "$type": "color",
+      "$value": "{gray.60}"
+    },
+    "button-secondary-hover": {
+      "$type": "color",
+      "$value": "{gray.80-hover}"
+    },
+    "button-separator": {
+      "$type": "color",
+      "$value": "{gray.20}"
+    },
+    "button-tertiary": {
+      "$type": "color",
+      "$value": "{blue.60}"
+    },
+    "button-tertiary-active": {
+      "$type": "color",
+      "$value": "{blue.80}"
+    },
+    "button-tertiary-hover": {
+      "$type": "color",
+      "$value": "{blue.60-hover}"
+    }
+  },
+  "g90": {
+    "button-danger-active": {
+      "$type": "color",
+      "$value": "{red.80}"
+    },
+    "button-danger-hover": {
+      "$type": "color",
+      "$value": "{red.60-hover}"
+    },
+    "button-danger-primary": {
+      "$type": "color",
+      "$value": "{red.60}"
+    },
+    "button-danger-secondary": {
+      "$type": "color",
+      "$value": "{red.40}"
+    },
+    "button-disabled": {
+      "$type": "color",
+      "$value": "rgba(141, 141, 141, 0.3)"
+    },
+    "button-primary": {
+      "$type": "color",
+      "$value": "{blue.60}"
+    },
+    "button-primary-active": {
+      "$type": "color",
+      "$value": "{blue.80}"
+    },
+    "button-primary-hover": {
+      "$type": "color",
+      "$value": "{blue.60-hover}"
+    },
+    "button-secondary": {
+      "$type": "color",
+      "$value": "{gray.60}"
+    },
+    "button-secondary-active": {
+      "$type": "color",
+      "$value": "{gray.80}"
+    },
+    "button-secondary-hover": {
+      "$type": "color",
+      "$value": "{gray.60-hover}"
+    },
+    "button-separator": {
+      "$type": "color",
+      "$value": "{gray.100}"
+    },
+    "button-tertiary": {
+      "$type": "color",
+      "$value": "{white}"
+    },
+    "button-tertiary-active": {
+      "$type": "color",
+      "$value": "{gray.30}"
+    },
+    "button-tertiary-hover": {
+      "$type": "color",
+      "$value": "{gray.10}"
+    }
+  },
+  "g100": {
+    "button-danger-active": {
+      "$type": "color",
+      "$value": "{red.80}"
+    },
+    "button-danger-hover": {
+      "$type": "color",
+      "$value": "{red.60-hover}"
+    },
+    "button-danger-primary": {
+      "$type": "color",
+      "$value": "{red.60}"
+    },
+    "button-danger-secondary": {
+      "$type": "color",
+      "$value": "{red.50}"
+    },
+    "button-disabled": {
+      "$type": "color",
+      "$value": "rgba(141, 141, 141, 0.3)"
+    },
+    "button-primary": {
+      "$type": "color",
+      "$value": "{blue.60}"
+    },
+    "button-primary-active": {
+      "$type": "color",
+      "$value": "{blue.80}"
+    },
+    "button-primary-hover": {
+      "$type": "color",
+      "$value": "{blue.60-hover}"
+    },
+    "button-secondary": {
+      "$type": "color",
+      "$value": "{gray.60}"
+    },
+    "button-secondary-active": {
+      "$type": "color",
+      "$value": "{gray.80}"
+    },
+    "button-secondary-hover": {
+      "$type": "color",
+      "$value": "{gray.60-hover}"
+    },
+    "button-separator": {
+      "$type": "color",
+      "$value": "{gray.100}"
+    },
+    "button-tertiary": {
+      "$type": "color",
+      "$value": "{white}"
+    },
+    "button-tertiary-active": {
+      "$type": "color",
+      "$value": "{gray.30}"
+    },
+    "button-tertiary-hover": {
+      "$type": "color",
+      "$value": "{gray.10}"
+    }
+  }
+}

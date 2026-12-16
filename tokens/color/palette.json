@@ -1,0 +1,1008 @@
+{
+  "$description": "Primitive palette: ten grades per hue from 10 (lightest) to 100 (darkest), a hover value for each grade, plus white and black. Values are set in GOV-004, DEC-003. Only token definitions use these tokens.",
+  "$extensions": {
+    "dtrust": {
+      "document": "FND-002@1.7.0"
+    }
+  },
+  "gray": {
+    "10": {
+      "$type": "color",
+      "$value": "#f4f4f4"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#e0e0e0"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#c6c6c6"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#a8a8a8"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#8d8d8d"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#6f6f6f"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#525252"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#393939"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#262626"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#161616"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#e8e8e8"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#d1d1d1"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#b5b5b5"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#999999"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#7a7a7a"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#5e5e5e"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#636363"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#474747"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#333333"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#292929"
+    }
+  },
+  "cool-gray": {
+    "10": {
+      "$type": "color",
+      "$value": "#f2f4f8"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#dde1e6"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#c1c7cd"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#a2a9b0"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#878d96"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#697077"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#4d5358"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#343a3f"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#21272a"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#121619"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#e4e9f1"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#cdd3da"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#adb5bd"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#9199a1"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#757b85"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#585e64"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#5d646a"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#434a51"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#2b3236"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#222a2f"
+    }
+  },
+  "warm-gray": {
+    "10": {
+      "$type": "color",
+      "$value": "#f7f3f2"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#e5e0df"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#cac5c4"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#ada8a8"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#8f8b8b"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#726e6e"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#565151"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#3c3838"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#272525"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#171414"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#f0e8e6"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#d8d0cf"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#b9b3b1"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#9c9696"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#7f7b7b"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#605d5d"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#696363"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#4c4848"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#343232"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#2c2626"
+    }
+  },
+  "blue": {
+    "10": {
+      "$type": "color",
+      "$value": "#edf5ff"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#d0e2ff"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#a6c8ff"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#78a9ff"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#4589ff"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#0f62fe"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#0043ce"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#002d9c"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#001d6c"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#001141"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#dbebff"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#b8d3ff"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#8ab6ff"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#5c97ff"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#1f70ff"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#0050e6"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#0053ff"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#0039c7"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#00258a"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#001f75"
+    }
+  },
+  "cyan": {
+    "10": {
+      "$type": "color",
+      "$value": "#e5f6ff"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#bae6ff"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#82cfff"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#33b1ff"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#1192e8"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#0072c3"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#00539a"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#003a6d"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#012749"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#061727"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#cceeff"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#99daff"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#57beff"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#059fff"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#0f7ec8"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#005fa3"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#0066bd"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#00498a"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#013360"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#0b2947"
+    }
+  },
+  "teal": {
+    "10": {
+      "$type": "color",
+      "$value": "#d9fbfb"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#9ef0f0"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#3ddbd9"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#08bdba"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#009d9a"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#007d79"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#005d5d"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#004144"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#022b30"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#081a1c"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#acf6f6"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#57e5e5"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#25cac8"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#07aba9"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#008a87"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#006b68"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#007070"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#005357"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#033940"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#0f3034"
+    }
+  },
+  "green": {
+    "10": {
+      "$type": "color",
+      "$value": "#defbe6"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#a7f0ba"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#6fdc8c"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#42be65"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#24a148"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#198038"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#0e6027"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#044317"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#022d0d"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#071908"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#b6f6c8"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#74e792"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#36ce5e"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#3bab5a"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#208e3f"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#166f31"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#11742f"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#05521c"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#033b11"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#0d300f"
+    }
+  },
+  "yellow": {
+    "10": {
+      "$type": "color",
+      "$value": "#fcf4d6"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#fddc69"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#f1c21b"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#d2a106"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#b28600"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#8e6a00"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#684e00"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#483700"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#302400"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#1c1500"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#f8e6a0"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#fccd27"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#ddb00e"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#bc9005"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#9e7700"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#755800"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#806000"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#5c4600"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#3d2e00"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#332600"
+    }
+  },
+  "orange": {
+    "10": {
+      "$type": "color",
+      "$value": "#fff2e8"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#ffd9be"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#ffb784"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#ff832b"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#eb6200"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#ba4e00"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#8a3800"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#5e2900"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#3e1a00"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#231000"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#ffe2cc"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#ffc69e"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#ff9d57"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#fa6800"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#cc5500"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#9e4200"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#a84400"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#753300"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#522200"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#421e00"
+    }
+  },
+  "red": {
+    "10": {
+      "$type": "color",
+      "$value": "#fff1f1"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#ffd7d9"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#ffb3b8"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#ff8389"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#fa4d56"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#da1e28"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#a2191f"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#750e13"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#520408"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#2d0709"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#ffe0e0"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#ffc2c5"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#ff99a0"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#ff6168"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#ee0713"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#b81922"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#c21e25"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#921118"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#66050a"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#540d11"
+    }
+  },
+  "magenta": {
+    "10": {
+      "$type": "color",
+      "$value": "#fff0f7"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#ffd6e8"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#ffafd2"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#ff7eb6"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#ee5396"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#d02670"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#9f1853"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#740937"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#510224"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#2a0a18"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#ffe0ef"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#ffbdda"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#ff94c3"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#ff57a0"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#e3176f"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#b0215f"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#bf1d63"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#8e0b43"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#68032e"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#53142f"
+    }
+  },
+  "purple": {
+    "10": {
+      "$type": "color",
+      "$value": "#f6f2ff"
+    },
+    "20": {
+      "$type": "color",
+      "$value": "#e8daff"
+    },
+    "30": {
+      "$type": "color",
+      "$value": "#d4bbff"
+    },
+    "40": {
+      "$type": "color",
+      "$value": "#be95ff"
+    },
+    "50": {
+      "$type": "color",
+      "$value": "#a56eff"
+    },
+    "60": {
+      "$type": "color",
+      "$value": "#8a3ffc"
+    },
+    "70": {
+      "$type": "color",
+      "$value": "#6929c4"
+    },
+    "80": {
+      "$type": "color",
+      "$value": "#491d8b"
+    },
+    "90": {
+      "$type": "color",
+      "$value": "#31135e"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "#1c0f30"
+    },
+    "10-hover": {
+      "$type": "color",
+      "$value": "#ede5ff"
+    },
+    "20-hover": {
+      "$type": "color",
+      "$value": "#dcc7ff"
+    },
+    "30-hover": {
+      "$type": "color",
+      "$value": "#c5a3ff"
+    },
+    "40-hover": {
+      "$type": "color",
+      "$value": "#ae7aff"
+    },
+    "50-hover": {
+      "$type": "color",
+      "$value": "#9352ff"
+    },
+    "60-hover": {
+      "$type": "color",
+      "$value": "#7822fb"
+    },
+    "70-hover": {
+      "$type": "color",
+      "$value": "#7c3dd6"
+    },
+    "80-hover": {
+      "$type": "color",
+      "$value": "#5b24ad"
+    },
+    "90-hover": {
+      "$type": "color",
+      "$value": "#40197b"
+    },
+    "100-hover": {
+      "$type": "color",
+      "$value": "#341c59"
+    }
+  },
+  "white": {
+    "$type": "color",
+    "$value": "#ffffff"
+  },
+  "white-hover": {
+    "$type": "color",
+    "$value": "#e8e8e8"
+  },
+  "black": {
+    "$type": "color",
+    "$value": "#000000"
+  },
+  "black-hover": {
+    "$type": "color",
+    "$value": "#212121"
+  }
+}

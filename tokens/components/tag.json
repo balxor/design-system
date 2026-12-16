@@ -1,0 +1,656 @@
+{
+  "$description": "Component tokens for the tag component (CMP-018), one group per theme. Only this component uses them (FND-001).",
+  "$extensions": {
+    "dtrust": {
+      "document": "CMP-018@2.8.0"
+    }
+  },
+  "white": {
+    "tag-background-blue": {
+      "$type": "color",
+      "$value": "{blue.20}"
+    },
+    "tag-background-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.20}"
+    },
+    "tag-background-cyan": {
+      "$type": "color",
+      "$value": "{cyan.20}"
+    },
+    "tag-background-gray": {
+      "$type": "color",
+      "$value": "{gray.20}"
+    },
+    "tag-background-green": {
+      "$type": "color",
+      "$value": "{green.20}"
+    },
+    "tag-background-magenta": {
+      "$type": "color",
+      "$value": "{magenta.20}"
+    },
+    "tag-background-purple": {
+      "$type": "color",
+      "$value": "{purple.20}"
+    },
+    "tag-background-red": {
+      "$type": "color",
+      "$value": "{red.20}"
+    },
+    "tag-background-teal": {
+      "$type": "color",
+      "$value": "{teal.20}"
+    },
+    "tag-background-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.20}"
+    },
+    "tag-border-blue": {
+      "$type": "color",
+      "$value": "{blue.40}"
+    },
+    "tag-border-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.40}"
+    },
+    "tag-border-cyan": {
+      "$type": "color",
+      "$value": "{cyan.40}"
+    },
+    "tag-border-gray": {
+      "$type": "color",
+      "$value": "{gray.40}"
+    },
+    "tag-border-green": {
+      "$type": "color",
+      "$value": "{green.40}"
+    },
+    "tag-border-magenta": {
+      "$type": "color",
+      "$value": "{magenta.40}"
+    },
+    "tag-border-purple": {
+      "$type": "color",
+      "$value": "{purple.40}"
+    },
+    "tag-border-red": {
+      "$type": "color",
+      "$value": "{red.40}"
+    },
+    "tag-border-teal": {
+      "$type": "color",
+      "$value": "{teal.40}"
+    },
+    "tag-border-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.40}"
+    },
+    "tag-color-blue": {
+      "$type": "color",
+      "$value": "{blue.70}"
+    },
+    "tag-color-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.100}"
+    },
+    "tag-color-cyan": {
+      "$type": "color",
+      "$value": "{cyan.70}"
+    },
+    "tag-color-gray": {
+      "$type": "color",
+      "$value": "{gray.100}"
+    },
+    "tag-color-green": {
+      "$type": "color",
+      "$value": "{green.70}"
+    },
+    "tag-color-magenta": {
+      "$type": "color",
+      "$value": "{magenta.70}"
+    },
+    "tag-color-purple": {
+      "$type": "color",
+      "$value": "{purple.70}"
+    },
+    "tag-color-red": {
+      "$type": "color",
+      "$value": "{red.70}"
+    },
+    "tag-color-teal": {
+      "$type": "color",
+      "$value": "{teal.70}"
+    },
+    "tag-color-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.100}"
+    },
+    "tag-hover-blue": {
+      "$type": "color",
+      "$value": "{blue.20-hover}"
+    },
+    "tag-hover-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.20-hover}"
+    },
+    "tag-hover-cyan": {
+      "$type": "color",
+      "$value": "{cyan.20-hover}"
+    },
+    "tag-hover-gray": {
+      "$type": "color",
+      "$value": "{gray.20-hover}"
+    },
+    "tag-hover-green": {
+      "$type": "color",
+      "$value": "{green.20-hover}"
+    },
+    "tag-hover-magenta": {
+      "$type": "color",
+      "$value": "{magenta.20-hover}"
+    },
+    "tag-hover-purple": {
+      "$type": "color",
+      "$value": "{purple.20-hover}"
+    },
+    "tag-hover-red": {
+      "$type": "color",
+      "$value": "{red.20-hover}"
+    },
+    "tag-hover-teal": {
+      "$type": "color",
+      "$value": "{teal.20-hover}"
+    },
+    "tag-hover-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.20-hover}"
+    }
+  },
+  "g10": {
+    "tag-background-blue": {
+      "$type": "color",
+      "$value": "{blue.20}"
+    },
+    "tag-background-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.20}"
+    },
+    "tag-background-cyan": {
+      "$type": "color",
+      "$value": "{cyan.20}"
+    },
+    "tag-background-gray": {
+      "$type": "color",
+      "$value": "{gray.20}"
+    },
+    "tag-background-green": {
+      "$type": "color",
+      "$value": "{green.20}"
+    },
+    "tag-background-magenta": {
+      "$type": "color",
+      "$value": "{magenta.20}"
+    },
+    "tag-background-purple": {
+      "$type": "color",
+      "$value": "{purple.20}"
+    },
+    "tag-background-red": {
+      "$type": "color",
+      "$value": "{red.20}"
+    },
+    "tag-background-teal": {
+      "$type": "color",
+      "$value": "{teal.20}"
+    },
+    "tag-background-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.20}"
+    },
+    "tag-border-blue": {
+      "$type": "color",
+      "$value": "{blue.40}"
+    },
+    "tag-border-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.40}"
+    },
+    "tag-border-cyan": {
+      "$type": "color",
+      "$value": "{cyan.40}"
+    },
+    "tag-border-gray": {
+      "$type": "color",
+      "$value": "{gray.40}"
+    },
+    "tag-border-green": {
+      "$type": "color",
+      "$value": "{green.40}"
+    },
+    "tag-border-magenta": {
+      "$type": "color",
+      "$value": "{magenta.40}"
+    },
+    "tag-border-purple": {
+      "$type": "color",
+      "$value": "{purple.40}"
+    },
+    "tag-border-red": {
+      "$type": "color",
+      "$value": "{red.40}"
+    },
+    "tag-border-teal": {
+      "$type": "color",
+      "$value": "{teal.40}"
+    },
+    "tag-border-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.40}"
+    },
+    "tag-color-blue": {
+      "$type": "color",
+      "$value": "{blue.70}"
+    },
+    "tag-color-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.100}"
+    },
+    "tag-color-cyan": {
+      "$type": "color",
+      "$value": "{cyan.70}"
+    },
+    "tag-color-gray": {
+      "$type": "color",
+      "$value": "{gray.100}"
+    },
+    "tag-color-green": {
+      "$type": "color",
+      "$value": "{green.70}"
+    },
+    "tag-color-magenta": {
+      "$type": "color",
+      "$value": "{magenta.70}"
+    },
+    "tag-color-purple": {
+      "$type": "color",
+      "$value": "{purple.70}"
+    },
+    "tag-color-red": {
+      "$type": "color",
+      "$value": "{red.70}"
+    },
+    "tag-color-teal": {
+      "$type": "color",
+      "$value": "{teal.70}"
+    },
+    "tag-color-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.100}"
+    },
+    "tag-hover-blue": {
+      "$type": "color",
+      "$value": "{blue.20-hover}"
+    },
+    "tag-hover-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.20-hover}"
+    },
+    "tag-hover-cyan": {
+      "$type": "color",
+      "$value": "{cyan.20-hover}"
+    },
+    "tag-hover-gray": {
+      "$type": "color",
+      "$value": "{gray.20-hover}"
+    },
+    "tag-hover-green": {
+      "$type": "color",
+      "$value": "{green.20-hover}"
+    },
+    "tag-hover-magenta": {
+      "$type": "color",
+      "$value": "{magenta.20-hover}"
+    },
+    "tag-hover-purple": {
+      "$type": "color",
+      "$value": "{purple.20-hover}"
+    },
+    "tag-hover-red": {
+      "$type": "color",
+      "$value": "{red.20-hover}"
+    },
+    "tag-hover-teal": {
+      "$type": "color",
+      "$value": "{teal.20-hover}"
+    },
+    "tag-hover-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.20-hover}"
+    }
+  },
+  "g90": {
+    "tag-background-blue": {
+      "$type": "color",
+      "$value": "{blue.70}"
+    },
+    "tag-background-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.70}"
+    },
+    "tag-background-cyan": {
+      "$type": "color",
+      "$value": "{cyan.70}"
+    },
+    "tag-background-gray": {
+      "$type": "color",
+      "$value": "{gray.70}"
+    },
+    "tag-background-green": {
+      "$type": "color",
+      "$value": "{green.70}"
+    },
+    "tag-background-magenta": {
+      "$type": "color",
+      "$value": "{magenta.70}"
+    },
+    "tag-background-purple": {
+      "$type": "color",
+      "$value": "{purple.70}"
+    },
+    "tag-background-red": {
+      "$type": "color",
+      "$value": "{red.70}"
+    },
+    "tag-background-teal": {
+      "$type": "color",
+      "$value": "{teal.70}"
+    },
+    "tag-background-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.70}"
+    },
+    "tag-border-blue": {
+      "$type": "color",
+      "$value": "{blue.50}"
+    },
+    "tag-border-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.50}"
+    },
+    "tag-border-cyan": {
+      "$type": "color",
+      "$value": "{cyan.50}"
+    },
+    "tag-border-gray": {
+      "$type": "color",
+      "$value": "{gray.50}"
+    },
+    "tag-border-green": {
+      "$type": "color",
+      "$value": "{green.50}"
+    },
+    "tag-border-magenta": {
+      "$type": "color",
+      "$value": "{magenta.50}"
+    },
+    "tag-border-purple": {
+      "$type": "color",
+      "$value": "{purple.50}"
+    },
+    "tag-border-red": {
+      "$type": "color",
+      "$value": "{red.50}"
+    },
+    "tag-border-teal": {
+      "$type": "color",
+      "$value": "{teal.50}"
+    },
+    "tag-border-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.50}"
+    },
+    "tag-color-blue": {
+      "$type": "color",
+      "$value": "{blue.20}"
+    },
+    "tag-color-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.10}"
+    },
+    "tag-color-cyan": {
+      "$type": "color",
+      "$value": "{cyan.20}"
+    },
+    "tag-color-gray": {
+      "$type": "color",
+      "$value": "{gray.10}"
+    },
+    "tag-color-green": {
+      "$type": "color",
+      "$value": "{green.20}"
+    },
+    "tag-color-magenta": {
+      "$type": "color",
+      "$value": "{magenta.20}"
+    },
+    "tag-color-purple": {
+      "$type": "color",
+      "$value": "{purple.20}"
+    },
+    "tag-color-red": {
+      "$type": "color",
+      "$value": "{red.20}"
+    },
+    "tag-color-teal": {
+      "$type": "color",
+      "$value": "{teal.20}"
+    },
+    "tag-color-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.10}"
+    },
+    "tag-hover-blue": {
+      "$type": "color",
+      "$value": "{blue.70-hover}"
+    },
+    "tag-hover-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.70-hover}"
+    },
+    "tag-hover-cyan": {
+      "$type": "color",
+      "$value": "{cyan.70-hover}"
+    },
+    "tag-hover-gray": {
+      "$type": "color",
+      "$value": "{gray.70-hover}"
+    },
+    "tag-hover-green": {
+      "$type": "color",
+      "$value": "{green.70-hover}"
+    },
+    "tag-hover-magenta": {
+      "$type": "color",
+      "$value": "{magenta.70-hover}"
+    },
+    "tag-hover-purple": {
+      "$type": "color",
+      "$value": "{purple.70-hover}"
+    },
+    "tag-hover-red": {
+      "$type": "color",
+      "$value": "{red.70-hover}"
+    },
+    "tag-hover-teal": {
+      "$type": "color",
+      "$value": "{teal.70-hover}"
+    },
+    "tag-hover-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.70-hover}"
+    }
+  },
+  "g100": {
+    "tag-background-blue": {
+      "$type": "color",
+      "$value": "{blue.70}"
+    },
+    "tag-background-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.70}"
+    },
+    "tag-background-cyan": {
+      "$type": "color",
+      "$value": "{cyan.70}"
+    },
+    "tag-background-gray": {
+      "$type": "color",
+      "$value": "{gray.70}"
+    },
+    "tag-background-green": {
+      "$type": "color",
+      "$value": "{green.70}"
+    },
+    "tag-background-magenta": {
+      "$type": "color",
+      "$value": "{magenta.70}"
+    },
+    "tag-background-purple": {
+      "$type": "color",
+      "$value": "{purple.70}"
+    },
+    "tag-background-red": {
+      "$type": "color",
+      "$value": "{red.70}"
+    },
+    "tag-background-teal": {
+      "$type": "color",
+      "$value": "{teal.70}"
+    },
+    "tag-background-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.70}"
+    },
+    "tag-border-blue": {
+      "$type": "color",
+      "$value": "{blue.50}"
+    },
+    "tag-border-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.50}"
+    },
+    "tag-border-cyan": {
+      "$type": "color",
+      "$value": "{cyan.50}"
+    },
+    "tag-border-gray": {
+      "$type": "color",
+      "$value": "{gray.50}"
+    },
+    "tag-border-green": {
+      "$type": "color",
+      "$value": "{green.50}"
+    },
+    "tag-border-magenta": {
+      "$type": "color",
+      "$value": "{magenta.50}"
+    },
+    "tag-border-purple": {
+      "$type": "color",
+      "$value": "{purple.50}"
+    },
+    "tag-border-red": {
+      "$type": "color",
+      "$value": "{red.50}"
+    },
+    "tag-border-teal": {
+      "$type": "color",
+      "$value": "{teal.50}"
+    },
+    "tag-border-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.50}"
+    },
+    "tag-color-blue": {
+      "$type": "color",
+      "$value": "{blue.20}"
+    },
+    "tag-color-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.10}"
+    },
+    "tag-color-cyan": {
+      "$type": "color",
+      "$value": "{cyan.20}"
+    },
+    "tag-color-gray": {
+      "$type": "color",
+      "$value": "{gray.10}"
+    },
+    "tag-color-green": {
+      "$type": "color",
+      "$value": "{green.20}"
+    },
+    "tag-color-magenta": {
+      "$type": "color",
+      "$value": "{magenta.20}"
+    },
+    "tag-color-purple": {
+      "$type": "color",
+      "$value": "{purple.20}"
+    },
+    "tag-color-red": {
+      "$type": "color",
+      "$value": "{red.20}"
+    },
+    "tag-color-teal": {
+      "$type": "color",
+      "$value": "{teal.20}"
+    },
+    "tag-color-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.10}"
+    },
+    "tag-hover-blue": {
+      "$type": "color",
+      "$value": "{blue.70-hover}"
+    },
+    "tag-hover-cool-gray": {
+      "$type": "color",
+      "$value": "{cool-gray.70-hover}"
+    },
+    "tag-hover-cyan": {
+      "$type": "color",
+      "$value": "{cyan.70-hover}"
+    },
+    "tag-hover-gray": {
+      "$type": "color",
+      "$value": "{gray.70-hover}"
+    },
+    "tag-hover-green": {
+      "$type": "color",
+      "$value": "{green.70-hover}"
+    },
+    "tag-hover-magenta": {
+      "$type": "color",
+      "$value": "{magenta.70-hover}"
+    },
+    "tag-hover-purple": {
+      "$type": "color",
+      "$value": "{purple.70-hover}"
+    },
+    "tag-hover-red": {
+      "$type": "color",
+      "$value": "{red.70-hover}"
+    },
+    "tag-hover-teal": {
+      "$type": "color",
+      "$value": "{teal.70-hover}"
+    },
+    "tag-hover-warm-gray": {
+      "$type": "color",
+      "$value": "{warm-gray.70-hover}"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@dtrust/icons",
+  "version": "0.2.0",
+  "description": "The icons that DTrust components use, from Lucide, drawn with a 1.5px line at every size (FND-007).",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "peerDependencies": { "react": "^19.0.0" },
+  "dependencies": { "lucide-react": "^1.92.0" }
+}

@@ -1,0 +1,8 @@
+/* @dtrust/styles: fonts, tokens, then component styles (ENG-002). */
+/* IBM Plex Sans in the three weights of FND-005, and IBM Plex Mono for code, self-hosted under the SIL Open Font License. */
+@import "@fontsource/ibm-plex-sans/300.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@dtrust/tokens/css";
+@import "./components.css";

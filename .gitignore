@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+apps/pilot/dist/
+apps/pilot/dist-artifact/
+storybook-static/
+vrt-report/
+vrt-results/
+packages/agents/dist/docs/

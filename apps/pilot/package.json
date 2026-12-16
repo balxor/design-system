@@ -1,0 +1,10 @@
+{
+  "name": "@dtrust/pilot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@dtrust/react": "0.1.0",
+    "@dtrust/styles": "0.1.0"
+  }
+}

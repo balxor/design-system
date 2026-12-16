@@ -1,0 +1,17 @@
+{
+  "name": "@dtrust/tokens",
+  "version": "0.1.0",
+  "description": "DTrust design tokens generated from the DTCG source in tokens/.",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/js/tokens.d.ts",
+      "default": "./dist/js/tokens.js"
+    },
+    "./css": "./dist/css/tokens.css",
+    "./scss": "./dist/scss/_tokens.scss",
+    "./tailwind": "./dist/tailwind/theme.css"
+  },
+  "sideEffects": ["*.css"]
+}

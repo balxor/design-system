@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["packages/react/src", "packages/styles/styles.test.ts", "packages/tokens/tailwind.test.ts", "packages/icons/src", "apps/pilot/src", ".storybook", "vitest.setup.ts", "tests/vrt", "playwright.config.ts"]
+}

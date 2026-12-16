@@ -1,0 +1,556 @@
+{
+  "$description": "Contrast pairings for semantic color tokens (FND-002, QA-001). Every pairing is tested in every theme. 4.5 applies to text, 3 to icons, borders and focus indicators. An exception is allowed only when it is listed below and in the QA-001 exception register.",
+  "$extensions": {
+    "dtrust": {
+      "document": "FND-002@1.7.0"
+    }
+  },
+  "pairings": [
+    {
+      "foreground": "text-primary",
+      "background": "background",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-primary",
+      "background": "layer-01",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-primary",
+      "background": "layer-02",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-secondary",
+      "background": "background",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-secondary",
+      "background": "layer-01",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-secondary",
+      "background": "layer-02",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-helper",
+      "background": "background",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-helper",
+      "background": "layer-01",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-helper",
+      "background": "layer-02",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-error",
+      "background": "background",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-error",
+      "background": "layer-01",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-error",
+      "background": "layer-02",
+      "min": 4.5
+    },
+    {
+      "foreground": "link-primary",
+      "background": "background",
+      "min": 4.5
+    },
+    {
+      "foreground": "link-primary",
+      "background": "layer-01",
+      "min": 4.5
+    },
+    {
+      "foreground": "link-primary",
+      "background": "layer-02",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-primary",
+      "background": "layer-03",
+      "min": 4.5
+    },
+    {
+      "foreground": "icon-primary",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "icon-primary",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "icon-primary",
+      "background": "layer-02",
+      "min": 3
+    },
+    {
+      "foreground": "icon-secondary",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "icon-secondary",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "icon-secondary",
+      "background": "layer-02",
+      "min": 3
+    },
+    {
+      "foreground": "icon-interactive",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "icon-interactive",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "icon-interactive",
+      "background": "layer-02",
+      "min": 3
+    },
+    {
+      "foreground": "focus",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "focus",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "focus",
+      "background": "layer-02",
+      "min": 3
+    },
+    {
+      "foreground": "border-strong-01",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "border-strong-02",
+      "background": "layer-02",
+      "min": 3
+    },
+    {
+      "foreground": "border-strong-03",
+      "background": "layer-03",
+      "min": 3
+    },
+    {
+      "foreground": "support-error",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "support-success",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "support-info",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "icon-on-warning",
+      "background": "support-warning",
+      "min": 3
+    },
+    {
+      "foreground": "support-error",
+      "background": "notification-background-error",
+      "min": 3
+    },
+    {
+      "foreground": "support-error",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "support-success",
+      "background": "notification-background-success",
+      "min": 3
+    },
+    {
+      "foreground": "support-success",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "support-info",
+      "background": "notification-background-info",
+      "min": 3
+    },
+    {
+      "foreground": "support-info",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "text-on-color",
+      "background": "background-brand",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-inverse",
+      "background": "background-inverse",
+      "min": 4.5
+    },
+    {
+      "foreground": "link-inverse",
+      "background": "background-inverse",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-on-color",
+      "background": "button-primary",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-on-color",
+      "background": "button-secondary",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-on-color",
+      "background": "button-danger-primary",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-primary",
+      "background": "notification-background-error",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-primary",
+      "background": "notification-background-warning",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-primary",
+      "background": "notification-background-success",
+      "min": 4.5
+    },
+    {
+      "foreground": "text-primary",
+      "background": "notification-background-info",
+      "min": 4.5
+    },
+    {
+      "foreground": "notification-action-tertiary-inverse-text",
+      "background": "notification-action-tertiary-inverse-hover-error",
+      "min": 4.5
+    },
+    {
+      "foreground": "notification-action-tertiary-inverse-text",
+      "background": "notification-action-tertiary-inverse-active-error",
+      "min": 4.5
+    },
+    {
+      "foreground": "notification-action-tertiary-inverse-text",
+      "background": "notification-action-tertiary-inverse-hover-warning",
+      "min": 4.5
+    },
+    {
+      "foreground": "notification-action-tertiary-inverse-text",
+      "background": "notification-action-tertiary-inverse-active-warning",
+      "min": 4.5
+    },
+    {
+      "foreground": "notification-action-tertiary-inverse-text",
+      "background": "notification-action-tertiary-inverse-hover-success",
+      "min": 4.5
+    },
+    {
+      "foreground": "notification-action-tertiary-inverse-text",
+      "background": "notification-action-tertiary-inverse-active-success",
+      "min": 4.5
+    },
+    {
+      "foreground": "notification-action-tertiary-inverse-text",
+      "background": "notification-action-tertiary-inverse-hover-info",
+      "min": 4.5
+    },
+    {
+      "foreground": "notification-action-tertiary-inverse-text",
+      "background": "notification-action-tertiary-inverse-active-info",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-gray",
+      "background": "tag-background-gray",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-cool-gray",
+      "background": "tag-background-cool-gray",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-warm-gray",
+      "background": "tag-background-warm-gray",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-red",
+      "background": "tag-background-red",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-magenta",
+      "background": "tag-background-magenta",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-purple",
+      "background": "tag-background-purple",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-blue",
+      "background": "tag-background-blue",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-cyan",
+      "background": "tag-background-cyan",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-teal",
+      "background": "tag-background-teal",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-green",
+      "background": "tag-background-green",
+      "min": 4.5
+    },
+    {
+      "foreground": "data-viz-categorical-01",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-01",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-02",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-02",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-03",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-03",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-04",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-04",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-05",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-05",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-06",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-06",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-07",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-07",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-08",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-08",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-09",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-09",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-10",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-10",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-11",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-11",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-12",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-12",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-13",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-13",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-14",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "data-viz-categorical-14",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "text-inverse",
+      "background": "support-error",
+      "min": 4.5
+    },
+    {
+      "foreground": "toggle-off",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "toggle-off",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "support-success",
+      "background": "background",
+      "min": 3
+    },
+    {
+      "foreground": "support-success",
+      "background": "layer-01",
+      "min": 3
+    },
+    {
+      "foreground": "icon-on-warning",
+      "background": "support-caution-major",
+      "min": 3
+    },
+    {
+      "foreground": "icon-on-warning",
+      "background": "support-caution-minor",
+      "min": 3
+    }
+  ],
+  "exceptions": [
+    {
+      "theme": "g90",
+      "foreground": "data-viz-categorical-01",
+      "background": "layer-01",
+      "reason": "Gray 90 categorical color on layer-01, 2.3:1. Charts label each series in a legend or directly and show values in the tooltip and the data table view (FND-008, QA-001 exception register)."
+    },
+    {
+      "theme": "g90",
+      "foreground": "data-viz-categorical-03",
+      "background": "layer-01",
+      "reason": "Gray 90 categorical color on layer-01, 2.3:1. Charts label each series in a legend or directly and show values in the tooltip and the data table view (FND-008, QA-001 exception register)."
+    },
+    {
+      "theme": "g90",
+      "foreground": "data-viz-categorical-09",
+      "background": "layer-01",
+      "reason": "Gray 90 categorical color on layer-01, 2.3:1. Charts label each series in a legend or directly and show values in the tooltip and the data table view (FND-008, QA-001 exception register)."
+    },
+    {
+      "theme": "g90",
+      "foreground": "data-viz-categorical-13",
+      "background": "layer-01",
+      "reason": "Gray 90 categorical color on layer-01, 2.3:1. Charts label each series in a legend or directly and show values in the tooltip and the data table view (FND-008, QA-001 exception register)."
+    }
+  ]
+}

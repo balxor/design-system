@@ -1,0 +1,39 @@
+name: tokens
+
+on:
+  pull_request:
+    paths:
+      - "tokens/**"
+      - "packages/tokens/**"
+      - "scripts/tokens/**"
+      - "docs/03-foundations/**"
+      - "docs/10-components/**"
+      - "package.json"
+      - "package-lock.json"
+  push:
+    branches: [main]
+    paths:
+      - "tokens/**"
+      - "packages/tokens/**"
+      - "scripts/tokens/**"
+      - "docs/03-foundations/**"
+      - "docs/10-components/**"
+      - "package.json"
+      - "package-lock.json"
+
+jobs:
+  tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Build the token outputs
+        run: npm run tokens:build
+      - name: Check that the committed outputs match the build
+        run: git diff --exit-code -- packages/tokens/dist
+      - name: Check structure, contrast pairings, document pins and documented values
+        run: npm run tokens:check
