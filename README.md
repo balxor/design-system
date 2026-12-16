@@ -71,7 +71,7 @@ npm run tokens:check
 
 ## Components
 
-`@dtrust/react` holds the components; components still in Discovery are exported from `@dtrust/react/labs` (CON-004). `@dtrust/styles` holds their CSS and fonts, and `@dtrust/icons` the icons. Products built with Tailwind CSS v4 import the theme in `@dtrust/tokens/tailwind` (ENG-002). The inventory and the specification of each component are in [CMP-001](docs/10-components/CMP-001-component-inventory.md). `apps/pilot` holds two pilot pages built only from these packages: Security overview, the default, and Contracts overview at `?page=contracts` (GOV-004, DEC-016 and DEC-037).
+`@dtrust/react` holds the components; all of them are in Preview and exported with the `preview_` prefix (REL-001), and `@dtrust/react/labs` is kept for future components in Discovery (CON-004). `@dtrust/styles` holds their CSS and fonts, and `@dtrust/icons` the icons. Products built with Tailwind CSS v4 import the theme in `@dtrust/tokens/tailwind` (ENG-002). The inventory and the specification of each component are in [CMP-001](docs/10-components/CMP-001-component-inventory.md). `apps/pilot` holds three pilot pages built only from these packages: Security overview, the default, Contracts overview at `?page=contracts` and Service health at `?page=services` (GOV-004, DEC-016, DEC-037 and DEC-053).
 
 ```
 npm test
