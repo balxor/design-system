@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { preview_Search as Search } from '../index';
+import { preview_Button as Button, preview_Search as Search } from '../index';
 
 // CMP-009 Search
 const meta = {
@@ -21,6 +21,17 @@ export const Default: Story = {
       </div>
     );
   },
+};
+
+/** For toolbars: the button opens the field. Esc in the empty field closes it. */
+export const Expandable: Story = {
+  args: { expandable: true },
+  render: (args) => (
+    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-end', minBlockSize: 'var(--dt-spacing-11)' }}>
+      <Search {...args} />
+      <Button kind="primary">Export alerts</Button>
+    </div>
+  ),
 };
 
 export const Playground: Story = { args: { value: 'host-sample' } };

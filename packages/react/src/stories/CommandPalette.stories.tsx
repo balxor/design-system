@@ -39,4 +39,13 @@ export const Default: Story = {
   },
 };
 
+/** A request that matches no result can go to the AI feature of the product. */
+export const WithAIRequests: Story = {
+  args: { open: true, onAsk: fn() },
+  play: async ({ canvasElement, userEvent }) => {
+    const field = canvasElement.querySelector<HTMLInputElement>('[role="combobox"]');
+    if (field) await userEvent.type(field, 'Which hosts missed the last scan?');
+  },
+};
+
 export const Playground: Story = { args: { open: true } };

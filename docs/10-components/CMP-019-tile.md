@@ -1,12 +1,12 @@
 ---
 id: CMP-019
 title: Tile
-version: 1.9.1
+version: 1.10.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [CMP-001@2.32.1, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
-related: [CON-002, ENG-002, FND-003, GOV-004, PAT-001, QA-002, QA-003, REL-001]
+last_reviewed: 2026-12-20
+depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+related: [CMP-006, CMP-007, CON-002, ENG-002, FND-003, GOV-004, PAT-001, QA-002, QA-003, REL-001]
 ---
 
 # Tile
@@ -15,7 +15,7 @@ related: [CON-002, ENG-002, FND-003, GOV-004, PAT-001, QA-002, QA-003, REL-001]
 
 A tile is a container that groups related content, such as a summary figure on a dashboard. A tile can be clickable, selectable or expandable.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The clickable, selectable and expandable variants are in Labs as `ClickableTile`, `TileGroup` and `ExpandableTile` in `@balxor/react/labs` until the review for Preview (GOV-004, DEC-063). The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 
@@ -29,9 +29,9 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component 
 | Variant | Use |
 |---|---|
 | Base | Static content. |
-| Clickable | The whole tile is one link. |
-| Selectable | The tile works as a checkbox or radio button. |
-| Expandable | Shows more content on request. |
+| Clickable | The whole tile is one link, with an arrow at its end. |
+| Selectable | The tile works as a checkbox or radio button, and shows its mark. Selectable tiles stand in a group with a legend (`TileGroup`): radio buttons for one choice, checkboxes for several. |
+| Expandable | The title opens more content below the content that is always visible. |
 
 ## States
 
@@ -54,6 +54,8 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 | Background, hover, selected | `layer-01`, `layer-hover-01`, `layer-selected-01` |
 | Selected border, tile border | `border-interactive`, `border-tile-01` |
 | Text | `text-primary`, `text-secondary` |
+| Arrow, chevron and selection mark | `icon-primary`, `icon-inverse` |
+| Disabled | `text-disabled`, `icon-disabled` |
 | Key figure | `figure-01`, `figure-02` |
 | Focus | `focus` |
 | Corner radius | `radius-none` (FND-004) |
@@ -61,7 +63,8 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 
 ## Accessibility
 
-- A clickable tile is a link; a selectable tile is a checkbox or radio input.
+- A clickable tile is a link; a selectable tile is a checkbox or radio input, named by its title and described by its text.
+- The title of an expandable tile is a button with `aria-expanded` inside the heading. The rest of the tile is not a control, so it may hold links.
 - A tile that is interactive as a whole contains no other interactive element.
 
 Keyboard:
@@ -70,6 +73,8 @@ Keyboard:
 |---|---|
 | Enter | Opens a clickable tile |
 | Space | Selects a selectable tile |
+| Arrow keys | Move between tiles that work as radio buttons |
+| Enter, Space | Open or close an expandable tile from its title |
 
 ## Content
 

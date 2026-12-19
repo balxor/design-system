@@ -1,11 +1,11 @@
 ---
 id: ENG-003
 title: Coding agent guidance
-version: 1.2.0
+version: 1.2.1
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [ENG-002@1.21.0, CMP-001@2.32.1, QA-001@1.6.0, QA-003@2.1.0, DOC-004@1.4.0, FND-003@1.5.0, FND-007@2.12.1, PAT-001@1.4.0]
+last_reviewed: 2026-12-20
+depends_on: [ENG-002@1.21.0, CMP-001@2.33.0, QA-001@1.6.0, QA-003@2.1.0, DOC-004@1.4.0, FND-003@1.5.0, FND-007@2.13.0, PAT-001@1.4.0]
 related: [CON-004, DOC-001, DOC-003, GOV-003, GOV-004, QA-002, QA-004, REL-002]
 ---
 

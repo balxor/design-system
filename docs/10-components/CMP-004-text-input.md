@@ -1,11 +1,11 @@
 ---
 id: CMP-004
 title: Text input
-version: 1.10.1
+version: 1.11.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [CMP-001@2.32.1, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+last_reviewed: 2026-12-20
+depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CON-002, DOC-004, ENG-002, FND-003, GOV-004, PAT-002, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CON-002, DOC-004, ENG-002, FND-003, GOV-004, PAT-002, QA-002, REL-001]
 
 A text input collects one line of text. A text area collects several lines. Both share this specification.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The text area variant with a character count is in Preview as `preview_TextArea` (GOV-004, DEC-059). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The text area variant with a character count is in Preview as `preview_TextArea` (GOV-004, DEC-059). The password variant was added to the component in Preview with GOV-004 DEC-063. The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 
@@ -68,6 +68,7 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 | Value and placeholder | `text-primary`, `text-placeholder` |
 | Error | `support-error`, `text-error` |
 | Warning icon | `support-warning` |
+| Show and hide button, hover, disabled | `icon-primary`, `layer-hover-01`, `icon-disabled` |
 | Disabled | `text-disabled`, `border-disabled` |
 | Focus | `focus` |
 | Corner radius | `radius-none` (FND-004) |
@@ -77,6 +78,7 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 
 - Built on the native `input` or `textarea` element with a visible `label`.
 - Helper text and error messages are linked to the field with `aria-describedby`.
+- The button of the password variant is named after the field and its action, such as "Show Password" or "Hide Password". Showing the value does not move focus. In the code, `type="password"` adds the button.
 - An error sets `aria-invalid="true"` and is announced when it appears.
 - A text area with a character limit shows the count next to the label, such as "21/200". The limit is part of the description of the field. The number of characters left is announced only near the limit, and text over the limit is an error that says how many characters to remove.
 
@@ -84,7 +86,8 @@ Keyboard:
 
 | Key | Action |
 |---|---|
-| Tab | Moves focus into and out of the field |
+| Tab | Moves focus into and out of the field, and to the show and hide button |
+| Enter, Space | Shows or hides the value when the button has focus |
 
 ## Content
 

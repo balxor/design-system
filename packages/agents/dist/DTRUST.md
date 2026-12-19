@@ -98,6 +98,12 @@ The table lists every component that `@balxor/react` exports, with its specifica
 | CMP-017 Data table | Preview | `@balxor/react` | `preview_DataTableAdvanced` |
 | CMP-015 Notification toast, CMP-004 Text input text area, CMP-051 Slider | Preview | `@balxor/react` | `preview_ToastProvider`, `preview_useToast`, `preview_TextArea`, `preview_Slider` |
 | CMP-014 UI shell user menu | Preview | `@balxor/react` | `preview_HeaderUserMenu` |
+| CMP-005 Select and dropdown dropdown variant | Preview candidate | `@balxor/react/labs` | `Dropdown` |
+| CMP-016 Loading indicators variant for a region or a page | Preview candidate | `@balxor/react/labs` | `Loading` |
+| CMP-018 Tag selectable variant | Preview candidate | `@balxor/react/labs` | `SelectableTag` |
+| CMP-018 Tag operational variant | Preview candidate | `@balxor/react/labs` | `OperationalTag` |
+| CMP-019 Tile clickable, selectable and expandable variants | Preview candidate | `@balxor/react/labs` | `ClickableTile`, `TileGroup`, `ExpandableTile` |
+| CMP-023 Menu context menu variant | Preview candidate | `@balxor/react/labs` | `ContextMenu` |
 
 ## Documents
 

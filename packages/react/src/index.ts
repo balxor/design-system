@@ -1,7 +1,7 @@
 // @balxor/react: React implementations of DTrust components (ENG-002). Each export names its specification.
 // Components in Preview are exported with the `preview_` prefix (REL-001). Their API can change in a minor version.
 export { Button as preview_Button, type ButtonProps, type ButtonKind } from './Button'; // CMP-002
-export { Link as preview_Link, Header as preview_Header, SideNav as preview_SideNav, Content as preview_Content, type SideNavItem } from './Shell'; // CMP-003, CMP-014
+export { Link as preview_Link, Header as preview_Header, SideNav as preview_SideNav, Content as preview_Content, type SideNavItem, type SideNavGroup, type SideNavProps } from './Shell'; // CMP-003, CMP-014
 export { TextInput as preview_TextInput, Select as preview_Select, Search as preview_Search } from './Fields'; // CMP-004, CMP-005, CMP-009
 export { ContentSwitcher as preview_ContentSwitcher } from './ContentSwitcher'; // CMP-011
 export { InlineNotification as preview_InlineNotification, type NotificationKind } from './Notification'; // CMP-015

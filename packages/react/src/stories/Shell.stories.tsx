@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Search as SearchIcon } from '@balxor/icons';
+import { HardDrive, LayoutDashboard, ListChecks, Search as SearchIcon, ShieldAlert, Siren } from '@balxor/icons';
 import {
   preview_Button as Button,
   preview_Content as Content,
   preview_Header as Header,
   preview_SideNav as SideNav,
+  type SideNavGroup,
+  type SideNavItem,
 } from '../index';
 
 // CMP-014 UI shell
@@ -18,14 +20,52 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const GROUPED: Array<SideNavItem | SideNavGroup> = [
+  { label: 'Overview', href: '#overview', icon: LayoutDashboard },
+  {
+    label: 'Investigate',
+    icon: ShieldAlert,
+    items: [
+      { label: 'Alerts', href: '#alerts', current: true },
+      { label: 'Incidents', href: '#incidents' },
+    ],
+  },
+  {
+    label: 'Inventory',
+    icon: HardDrive,
+    items: [
+      { label: 'Hosts', href: '#hosts' },
+      { label: 'Network devices', href: '#devices' },
+    ],
+  },
+  { label: 'On call', href: '#on-call', icon: Siren },
+  { label: 'Detection rules', href: '#rules', icon: ListChecks },
+];
+
+function GroupedShell({ defaultRail }: { defaultRail: boolean }) {
+  return (
+    <>
+      <Header productName="DTrust Security" />
+      <div className="dt--shell">
+        <SideNav label="Security" items={GROUPED} collapsible defaultRail={defaultRail} />
+        <Content>
+          <div>
+            <h1>Alerts</h1>
+            <p>Alerts from every sensor, newest first.</p>
+          </div>
+        </Content>
+      </div>
+    </>
+  );
+}
+
 export const Default: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'var(--dt-width-side-nav) 1fr', gridTemplateRows: 'auto 1fr', minBlockSize: '100vh' }}>
-      <div style={{ gridColumn: '1 / -1' }}>
-        <Header {...args}>
-          <Button kind="ghost" icon={SearchIcon}>Search or run a command</Button>
-        </Header>
-      </div>
+    <>
+      <Header {...args}>
+        <Button kind="ghost" icon={SearchIcon}>Search or run a command</Button>
+      </Header>
+      <div className="dt--shell">
       <SideNav
         label="Main"
         items={[
@@ -40,8 +80,15 @@ export const Default: Story = {
           <p>Open alerts, incidents in progress and the health of the sensors that feed them.</p>
         </div>
       </Content>
-    </div>
+      </div>
+    </>
   ),
 };
+
+/** Links grouped by area. The button at the end collapses the navigation to icons. */
+export const Groups: Story = { render: () => <GroupedShell defaultRail={false} /> };
+
+/** The collapsed navigation. The name of an item appears on hover and focus. */
+export const Rail: Story = { render: () => <GroupedShell defaultRail /> };
 
 export const Playground: Story = {};

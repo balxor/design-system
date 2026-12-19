@@ -1,11 +1,11 @@
 ---
 id: CMP-042
 title: Heatmap
-version: 1.3.1
+version: 1.3.2
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [CMP-001@2.32.1, CMP-017@1.12.1, CON-003@1.10.1, FND-008@1.4.1, QA-001@1.6.0]
+last_reviewed: 2026-12-20
+depends_on: [CMP-001@2.33.0, CMP-017@1.12.2, CON-003@1.10.1, FND-008@1.4.1, QA-001@1.6.0]
 related: [CMP-019, CMP-036, CMP-044, CON-002, CON-004, DOC-004, FND-003, GOV-004, QA-002, REL-001]
 ---
 
@@ -60,6 +60,7 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 
 ## Accessibility
 
+- Below the `md` breakpoint a wide heatmap scrolls inside its own frame, so the page does not scroll sideways.
 - The grid is an image with the title as its name and the summary as its description. It takes focus; the arrow keys move between cells in both directions, and each cell is announced with its row, column and value.
 - "View as table" shows the values in a data table (CMP-017), so color is not the only way to read them.
 

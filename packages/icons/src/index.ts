@@ -4,6 +4,7 @@ import { createElement, forwardRef } from 'react';
 import type { LucideIcon, LucideProps } from 'lucide-react';
 import {
   ArrowDown as LucideArrowDown,
+  ArrowRight as LucideArrowRight,
   ArrowUp as LucideArrowUp,
   ArrowUpDown as LucideArrowUpDown,
   Bell as LucideBell,
@@ -26,21 +27,32 @@ import {
   Diamond as LucideDiamond,
   Download as LucideDownload,
   EllipsisVertical as LucideEllipsisVertical,
+  Eye as LucideEye,
+  EyeOff as LucideEyeOff,
   Globe as LucideGlobe,
   GripVertical as LucideGripVertical,
+  HardDrive as LucideHardDrive,
   Info as LucideInfo,
   Layers as LucideLayers,
+  LayoutDashboard as LucideLayoutDashboard,
+  LayoutGrid as LucideLayoutGrid,
+  List as LucideList,
+  ListChecks as LucideListChecks,
   Maximize2 as LucideMaximize2,
   Menu as LucideMenu,
   Minus as LucideMinus,
   Monitor as LucideMonitor,
   Network as LucideNetwork,
   OctagonAlert as LucideOctagonAlert,
+  PanelLeftClose as LucidePanelLeftClose,
+  PanelLeftOpen as LucidePanelLeftOpen,
   Plus as LucidePlus,
   RefreshCw as LucideRefreshCw,
   Router as LucideRouter,
   Search as LucideSearch,
   Server as LucideServer,
+  ShieldAlert as LucideShieldAlert,
+  Siren as LucideSiren,
   TriangleAlert as LucideTriangleAlert,
   Upload as LucideUpload,
   Wifi as LucideWifi,
@@ -100,3 +112,15 @@ export const Plus = dtrustIcon(LucidePlus, 'Plus');
 export const Search = dtrustIcon(LucideSearch, 'Search');
 export const TriangleAlert = dtrustIcon(LucideTriangleAlert, 'TriangleAlert');
 export const X = dtrustIcon(LucideX, 'X');
+export const ArrowRight = dtrustIcon(LucideArrowRight, 'ArrowRight');
+export const Eye = dtrustIcon(LucideEye, 'Eye');
+export const EyeOff = dtrustIcon(LucideEyeOff, 'EyeOff');
+export const LayoutGrid = dtrustIcon(LucideLayoutGrid, 'LayoutGrid');
+export const List = dtrustIcon(LucideList, 'List');
+export const PanelLeftClose = dtrustIcon(LucidePanelLeftClose, 'PanelLeftClose');
+export const PanelLeftOpen = dtrustIcon(LucidePanelLeftOpen, 'PanelLeftOpen');
+export const HardDrive = dtrustIcon(LucideHardDrive, 'HardDrive');
+export const LayoutDashboard = dtrustIcon(LucideLayoutDashboard, 'LayoutDashboard');
+export const ListChecks = dtrustIcon(LucideListChecks, 'ListChecks');
+export const ShieldAlert = dtrustIcon(LucideShieldAlert, 'ShieldAlert');
+export const Siren = dtrustIcon(LucideSiren, 'Siren');

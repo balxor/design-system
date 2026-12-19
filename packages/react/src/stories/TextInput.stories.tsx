@@ -21,4 +21,15 @@ export const Default: Story = {
   ),
 };
 
+/** The button shows and hides the value. */
+export const Password: Story = {
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 'var(--dt-spacing-06)', maxInlineSize: 'var(--dt-width-overlay-sm)' }}>
+      <TextInput {...args} type="password" label="Password" placeholder={undefined} helperText="At least 12 characters" autoComplete="new-password" defaultValue="sample-value" />
+      <TextInput {...args} type="password" label="API key" placeholder={undefined} helperText={undefined} autoComplete="off" defaultValue="sample-key" invalid invalidText="This key has expired. Create a new key." />
+      <TextInput {...args} type="password" label="Sensor passphrase" placeholder={undefined} helperText={undefined} autoComplete="off" defaultValue="sample" disabled />
+    </div>
+  ),
+};
+
 export const Playground: Story = {};

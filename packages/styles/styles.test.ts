@@ -15,7 +15,7 @@ describe('@balxor/styles', () => {
   it('uses no raw lengths or durations outside the allowed cases', () => {
     const problems: string[] = [];
     for (const rule of css.split('}')) {
-      const media = rule.match(/@media \(max-width: ([\d.]+rem)\)/);
+      const media = rule.match(/@media (?:not all and )?\(max-width: ([\d.]+rem)\)/);
       // Custom properties cannot be used in media queries, so a media query repeats a breakpoint token value.
       if (media && !breakpoints.has(media[1])) problems.push(`media query ${media[1]} is not a breakpoint token`);
       const body = rule.replace(/@media[^{]*\{/, '');

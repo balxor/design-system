@@ -1,10 +1,10 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.61.0
+version: 1.62.0
 status: approved
 owner: Design System Lead
-last_reviewed: 2026-12-19
+last_reviewed: 2026-12-20
 depends_on: [GOV-002@1.1.0]
 related: [CMP-001, CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CON-001, CON-002, CON-003, CON-004, DOC-001, DOC-002, DOC-003, DOC-004, DS-001, DS-002, ENG-001, ENG-002, ENG-003, FND-001, FND-002, FND-003, FND-004, FND-005, FND-006, FND-007, FND-008, GLO-001, GOV-001, GOV-003, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-001, QA-002, QA-003, QA-004, REL-001, REL-002, REL-004]
 ---
@@ -750,6 +750,17 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Decision: the package scope is `@balxor`. All packages are published to GitHub Packages by a workflow that runs on a version tag (REL-002), and Storybook is published to GitHub Pages after every push to `main` (ENG-001). The name of the design system, the CSS prefix `dt`, the attribute `data-dt-theme` and the tool `dtrust-agents` do not change. Version 0.2.0 is the first version in the registry, and every package has that version. Earlier decision records use the new package names. The cost accepted with this choice is that every installation needs a GitHub token with the scope `read:packages` (ENG-002).
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: ENG-001, ENG-002, ENG-003, QA-002, REL-002 and every document that names a package.
+
+### DEC-063 Code for the specified variants that were missing
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: a comparison of the specifications with the code found ten components whose specification describes a variant that the React package did not contain, although the inventory listed them as done. Below the `md` breakpoint the side navigation was hidden and nothing opened it. DEC-043 had postponed the context menu until a product needs it.
+- Options: remove the variants from the specifications; build them one at a time as products ask; build all ten now.
+- Decision: all ten are built. A variant that extends an existing export stays with the component in Preview: the password field (CMP-004), expandable search (CMP-009), icon segments (CMP-011), the side navigation with groups, icons, a rail and a menu button (CMP-014), and "Ask" in the command palette (CMP-025). A variant with an export of its own is a Preview candidate in `@balxor/react/labs` until the design review and the NVDA test: `Dropdown` (CMP-005), `Loading` (CMP-016), `SelectableTag` and `OperationalTag` (CMP-018), `ClickableTile`, `TileGroup` and `ExpandableTile` (CMP-019), and `ContextMenu` (CMP-023). This replaces the part of DEC-043 that postponed the context menu. The stakeholder teams and business value are those of DEC-017. The comparison covered variants. States that a specification lists and the code does not yet have, such as a disabled segment in the content switcher, remain to be checked.
+- Principle applied (DS-002): P5 Consistency.
+- Documents changed: CMP-001, CMP-004, CMP-005, CMP-009, CMP-011, CMP-014, CMP-016, CMP-018, CMP-019, CMP-023, CMP-025, CMP-042, FND-007.
 
 ## Open decisions
 

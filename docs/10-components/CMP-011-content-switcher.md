@@ -1,11 +1,11 @@
 ---
 id: CMP-011
 title: Content switcher
-version: 2.7.1
+version: 2.8.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [CMP-001@2.32.1, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+last_reviewed: 2026-12-20
+depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CON-002, ENG-002, FND-001, FND-003, GOV-004, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CON-002, ENG-002, FND-001, FND-003, GOV-004, QA-002, REL-001]
 
 A content switcher changes how the same content is shown, such as a list and a card view, or switches between two to five related sets.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The icon variant was added to the component in Preview with GOV-004 DEC-063. The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 
@@ -28,7 +28,7 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component 
 | Variant | Use |
 |---|---|
 | Text | Segments with labels. |
-| Icon | Segments with icons and tooltips. |
+| Icon | Segments with icons. The label of a segment is its accessible name and its tooltip. |
 
 ## States
 
@@ -57,6 +57,8 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 | Segment background, hover, selected | `content-switcher-background`, `content-switcher-background-hover`, `content-switcher-selected` |
 | Divider | `border-strong-01` |
 | Label, selected label | `text-secondary`, `text-primary` |
+| Icon, selected icon | `icon-secondary`, `icon-primary` |
+| Tooltip | `background-inverse`, `text-inverse` |
 | Disabled | `text-disabled` |
 | Focus | `focus` |
 | Corner radius | `radius-none` (FND-004) |

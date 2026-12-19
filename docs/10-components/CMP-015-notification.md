@@ -1,11 +1,11 @@
 ---
 id: CMP-015
 title: Notification
-version: 1.16.1
+version: 1.16.2
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [CMP-001@2.32.1, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+last_reviewed: 2026-12-20
+depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-037, CON-002, ENG-002, FND-001, FND-003, FND-007, GOV-004, PAT-002, PAT-004, PAT-009, QA-002, REL-001]
 ---
 

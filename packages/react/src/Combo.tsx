@@ -1,4 +1,4 @@
-import { Check, ChevronDown, CircleX, X } from '@balxor/icons';
+import { Check, ChevronDown, CircleX, X, type Icon } from '@balxor/icons';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx, useDtId, type ControlSize } from './util';
 
@@ -9,6 +9,8 @@ export interface ComboItem {
   label: string;
   /** A second line, such as an IP address or an owner. */
   description?: string;
+  /** Shown before the label in the list, and in the field of a dropdown. */
+  icon?: Icon;
   disabled?: boolean;
 }
 
@@ -98,6 +100,7 @@ function Options({
             onPointerEnter={() => onHover(i)}
           >
             {multi && <span className={cx('dt--combo__box', selected(item.id) && 'dt--combo__box--checked')} aria-hidden>{selected(item.id) && <Check size={16} />}</span>}
+            {item.icon && <item.icon size={16} aria-hidden className="dt--combo__icon" />}
             <span className="dt--combo__text">
               <span>{item.label}</span>
               {item.description && <span className="dt--combo__description">{item.description}</span>}
@@ -250,6 +253,96 @@ export function ComboBox({ label, items, value, onChange, helperText, invalid = 
         {open && (
           <Options id={`${id}-list`} label={label} options={options} active={lb.active} selected={(i) => i === value} multi={false} list={lb.list} emptyText={emptyText} onPick={pick} onHover={lb.setActive} />
         )}
+      </div>
+    </FieldFrame>
+  );
+}
+
+export interface DropdownProps extends Omit<FieldProps, 'emptyText'> {
+  value: string | null;
+  onChange: (id: string) => void;
+}
+
+/** One choice from a list whose options need icons or descriptions. Other lists use the native Select. */
+export function Dropdown({ label, items, value, onChange, helperText, invalid = false, invalidText, placeholder = 'Choose an option', size = 'md', disabled = false, className }: DropdownProps) {
+  const id = useDtId('dropdown');
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const typed = useRef({ text: '', at: 0 });
+  const lb = useListbox(items, open);
+  const selectedItem = items.find((i) => i.id === value);
+  const SelectedIcon = selectedItem?.icon;
+  const close = () => setOpen(false);
+  const openList = () => {
+    setOpen(true);
+    const cur = items.findIndex((i) => i.id === value && !i.disabled);
+    if (cur >= 0) lb.setActive(cur);
+    else lb.step(1, -1);
+  };
+  const pick = (item: ComboItem) => {
+    onChange(item.id);
+    close();
+    button.current?.focus();
+  };
+  // Letters typed within half a second of each other form one text, as in a native select.
+  const typing = () => typed.current.text !== '' && Date.now() - typed.current.at < 500;
+  const typeAhead = (key: string) => {
+    typed.current = { text: (typing() ? typed.current.text : '') + key.toLowerCase(), at: Date.now() };
+    const hit = items.findIndex((i) => !i.disabled && i.label.toLowerCase().startsWith(typed.current.text));
+    if (!open) openList();
+    if (hit >= 0) lb.setActive(hit);
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (open) lb.step(e.key === 'ArrowDown' ? 1 : -1);
+      else openList();
+    } else if (open && (e.key === 'Home' || e.key === 'End')) {
+      e.preventDefault();
+      lb.step(e.key === 'Home' ? 1 : -1, e.key === 'Home' ? -1 : items.length);
+    } else if (e.key === 'Enter' || (e.key === ' ' && !typing())) {
+      e.preventDefault();
+      if (!open) return openList();
+      const item = items[lb.active];
+      if (item && !item.disabled) pick(item);
+    } else if (e.key === 'Escape' && open) {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      typeAhead(e.key);
+    }
+  };
+  const describedBy = [helperText && `${id}-helper`, invalid && invalidText && `${id}-error`].filter(Boolean).join(' ') || undefined;
+
+  return (
+    <FieldFrame id={id} label={label} helperText={helperText} invalid={invalid} invalidText={invalidText} className={className} size={size} disabled={disabled}>
+      <div className="dt--field__wrapper dt--combo__wrapper">
+        <button
+          ref={button}
+          id={`${id}-input`}
+          type="button"
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={`${id}-list`}
+          aria-activedescendant={open && lb.active >= 0 ? `${id}-list-${lb.active}` : undefined}
+          aria-labelledby={`${id}-label ${id}-input`}
+          aria-invalid={invalid || undefined}
+          aria-describedby={describedBy}
+          disabled={disabled}
+          className={cx('dt--input', 'dt--combo__input', 'dt--combo__button', 'dt--dropdown__button', `dt--size-${size}`, !selectedItem && 'dt--combo__button--placeholder')}
+          onClick={() => (open ? close() : openList())}
+          onKeyDown={onKey}
+          onBlur={close}
+        >
+          {SelectedIcon && <SelectedIcon size={16} aria-hidden className="dt--combo__icon" />}
+          <span className="dt--dropdown__value">{selectedItem?.label ?? placeholder}</span>
+          {invalid && <CircleX size={16} aria-hidden className="dt--combo__invalid" />}
+          <ChevronDown size={16} aria-hidden className="dt--dropdown__chevron" />
+        </button>
+        {open && <Options id={`${id}-list`} label={label} options={items} active={lb.active} selected={(i) => i === value} multi={false} list={lb.list} emptyText="" onPick={pick} onHover={lb.setActive} />}
       </div>
     </FieldFrame>
   );

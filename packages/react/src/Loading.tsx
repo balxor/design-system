@@ -21,6 +21,24 @@ export function InlineLoading({ status = 'active', description }: InlineLoadingP
   );
 }
 
+export interface LoadingProps {
+  /** Names what is loading, such as "Loading invoices" (DOC-004). */
+  description: string;
+  size?: 'sm' | 'lg';
+  /** Covers the nearest positioned parent (`region`) or the whole page (`page`) while the content stays in place. */
+  cover?: 'region' | 'page';
+}
+
+/** A wait for a region or a page. The first load of a view uses a skeleton instead (PAT-004). */
+export function Loading({ description, size = 'lg', cover }: LoadingProps) {
+  return (
+    <div className={cx('dt--loading', cover && `dt--loading--${cover}`)} role="status">
+      <span className={cx('dt--spinner', `dt--spinner--${size}`)} aria-hidden="true" />
+      <span className="dt--loading__text">{description}</span>
+    </div>
+  );
+}
+
 export interface ProgressBarProps {
   label: string;
   /** Leave out for an indeterminate bar. */

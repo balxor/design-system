@@ -77,7 +77,8 @@ function componentTable(documents, statuses, rows) {
   const out = ['| Specification | Status | Import from | Exports |', '|---|---|---|---|'];
   for (const row of rows) {
     const spec = row.note.replace(/CMP-\d{3}/g, (id) => `${id} ${documents.get(id).title}`);
-    const status = [...new Set(row.ids.map((id) => statuses.get(id) ?? 'Not in CMP-001'))].join(', ');
+    // An entry point for Labs holds variants that are not in Preview yet, also when their component is.
+    const status = row.entry.endsWith('/labs') ? 'Preview candidate' : [...new Set(row.ids.map((id) => statuses.get(id) ?? 'Not in CMP-001'))].join(', ');
     out.push(`| ${spec} | ${status} | \`${row.entry}\` | ${row.names.map((n) => `\`${n}\``).join(', ')} |`);
   }
   return out.join('\n');

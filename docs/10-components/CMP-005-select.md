@@ -1,11 +1,11 @@
 ---
 id: CMP-005
 title: Select and dropdown
-version: 1.11.1
+version: 1.12.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [CMP-001@2.32.1, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+last_reviewed: 2026-12-20
+depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-007, CON-002, ENG-002, FND-003, GOV-004, PAT-002, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-007, CON-002, ENG-002, FND-003, GOV-004, PAT-002, QA-002, REL-001]
 
 A select or dropdown lets the user choose one option from a list. A combo box adds typing to filter the list. A multiselect allows several options.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The combo box and multiselect variants are in Preview as `preview_ComboBox` and `preview_MultiSelect` (GOV-004, DEC-059). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The combo box and multiselect variants are in Preview as `preview_ComboBox` and `preview_MultiSelect` (GOV-004, DEC-059). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The dropdown variant is in Labs as `Dropdown` in `@balxor/react/labs` until the review for Preview (GOV-004, DEC-063). The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 
@@ -30,7 +30,7 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component 
 | Variant | Use |
 |---|---|
 | Select | The native element. Default for forms and mobile. |
-| Dropdown | A custom list for options that need icons or descriptions. |
+| Dropdown | A custom list for options that need icons or descriptions. The field shows the icon and the name of the selected option. |
 | Combo box | A dropdown with a text filter, for more than about 20 options. |
 | Multiselect | Several options. The field shows the number of selected options, with a button that clears them. The list stays open while the user selects. A filterable multiselect adds a text filter. |
 
@@ -67,7 +67,7 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 | Option list surface, hover, selected | `layer-01`, `layer-hover-01`, `layer-selected-01` |
 | List shadow | `shadow-01` |
 | Text | `text-primary`, `text-secondary`, `text-placeholder` |
-| Chevron and checkmark | `icon-primary` |
+| Chevron, checkmark and option icon | `icon-primary` |
 | Multiselect checkbox mark and count | `icon-inverse`, `background-inverse`, `background-inverse-hover`, `text-inverse` |
 | Option description | `text-helper`, `helper-text-01` |
 | Error | `support-error`, `text-error` |
@@ -91,6 +91,7 @@ Keyboard:
 |---|---|
 | Enter, Space, Alt+Down | Opens the list |
 | Up, Down | Moves through options |
+| Home, End | Moves to the first or last option in a dropdown |
 | Enter | Selects the option and closes the list. In a multiselect, selects or clears the option and keeps the list open. |
 | Space | In a multiselect without filter, selects or clears the option |
 | Esc | Closes the list without changing the value. In a closed combo box, clears the value. |

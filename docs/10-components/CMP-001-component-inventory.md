@@ -1,10 +1,10 @@
 ---
 id: CMP-001
 title: Component inventory
-version: 2.32.1
+version: 2.33.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
+last_reviewed: 2026-12-20
 depends_on: [CON-002@1.5.0, CON-003@1.10.1, FND-001@1.5.0, FND-004@1.13.0, QA-001@1.6.0]
 related: [CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CON-004, DOC-004, ENG-001, ENG-002, FND-008, GOV-004, PAT-001, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-002, REL-001]
 ---
@@ -72,7 +72,17 @@ This document lists the core components of DTrust, their lifecycle status and th
 
 Every component starts at Draft (CON-002). It becomes a Preview candidate when its contributors decide that it meets the definition in CON-002: partially complete, with measurable results, named stakeholder teams and a stated business value. It moves to Preview only through the exit gate in CON-002, which the core team decides, and to Stable only when it meets every item in CON-003.
 
-All 50 components are in Preview. Labs holds no component, and `@balxor/react/labs` exports nothing. The components reached Preview in five steps, each recorded in GOV-004:
+All 50 components are in Preview. Variants of five of them are Preview candidates and are exported from `@balxor/react/labs` (GOV-004, DEC-063):
+
+| Component | Variants in Labs | Exports |
+|---|---|---|
+| CMP-005 | Dropdown | `Dropdown` |
+| CMP-016 | Loading for a region or a page | `Loading` |
+| CMP-018 | Selectable, operational | `SelectableTag`, `OperationalTag` |
+| CMP-019 | Clickable, selectable, expandable | `ClickableTile`, `TileGroup`, `ExpandableTile` |
+| CMP-023 | Context menu | `ContextMenu` |
+
+The components reached Preview in five steps, each recorded in GOV-004:
 
 | Decision | Date | Components | Tested in |
 |---|---|---|---|

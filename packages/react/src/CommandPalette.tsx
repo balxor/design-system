@@ -20,9 +20,13 @@ export interface CommandPaletteProps {
   commands: Command[];
   /** Commands shown while the field is empty. */
   recent?: Command[];
+  /** Passes a request that matches no result to the AI feature of the product, as the result "Ask: ..." (PAT-005). */
+  onAsk?: (request: string) => void;
 }
 
-const GROUPS: Command['group'][] = ['Recent', 'Actions', 'Records', 'Pages'];
+type Result = Omit<Command, 'group'> & { group: Command['group'] | 'Ask' };
+
+const GROUPS: Result['group'][] = ['Recent', 'Actions', 'Records', 'Pages', 'Ask'];
 
 /** Opens the palette on Ctrl+K and Cmd+K from anywhere in the page (PAT-005). */
 export function useCommandPaletteShortcut(open: () => void) {
@@ -38,7 +42,7 @@ export function useCommandPaletteShortcut(open: () => void) {
   }, [open]);
 }
 
-export function CommandPalette({ open, onClose, commands, recent = [] }: CommandPaletteProps) {
+export function CommandPalette({ open, onClose, commands, recent = [], onAsk }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -46,11 +50,14 @@ export function CommandPalette({ open, onClose, commands, recent = [] }: Command
   const listId = useDtId('palette-list');
   const titleId = useDtId('palette-title');
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+  const request = query.trim();
+  const results = useMemo<Result[]>(() => {
+    const q = request.toLowerCase();
     const found = q ? commands.filter((c) => c.label.toLowerCase().includes(q) || c.detail?.toLowerCase().includes(q)) : recent;
+    if (q && !found.length && onAsk) return [{ id: 'ask', label: `Ask: ${request}`, group: 'Ask', detail: 'AI', run: () => onAsk(request) }];
     return GROUPS.flatMap((g) => found.filter((c) => c.group === g));
-  }, [query, commands, recent]);
+  }, [request, commands, recent, onAsk]);
+  const asking = results[0]?.group === 'Ask';
 
   useEffect(() => {
     if (open) {
@@ -78,7 +85,7 @@ export function CommandPalette({ open, onClose, commands, recent = [] }: Command
 
   if (!open) return null;
 
-  const run = (c: Command | undefined) => {
+  const run = (c: Result | undefined) => {
     if (!c) return;
     onClose();
     c.run();
@@ -99,7 +106,7 @@ export function CommandPalette({ open, onClose, commands, recent = [] }: Command
     }
   };
 
-  const optionId = (c: Command) => `${listId}-${c.id}`;
+  const optionId = (c: Result) => `${listId}-${c.id}`;
   let index = -1;
 
   return (
@@ -161,7 +168,7 @@ export function CommandPalette({ open, onClose, commands, recent = [] }: Command
           {!results.length && <div className="dt--command-palette__empty">No results for "{query}"</div>}
         </div>
         <div className="dt--command-palette__status" role="status">
-          {results.length} {results.length === 1 ? 'result' : 'results'}. Arrow keys to move, Enter to run, Esc to close.
+          {asking ? 'No results. Enter to ask the AI feature, Esc to close.' : `${results.length} ${results.length === 1 ? 'result' : 'results'}. Arrow keys to move, Enter to run, Esc to close.`}
         </div>
       </div>
     </div>

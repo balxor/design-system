@@ -1,11 +1,11 @@
 ---
 id: CMP-025
 title: Command palette
-version: 1.9.1
+version: 1.10.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [CMP-001@2.32.1, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+last_reviewed: 2026-12-20
+depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CON-002, DOC-004, ENG-002, FND-003, GOV-004, PAT-003, PAT-005, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CON-002, DOC-004, ENG-002, FND-003, GOV-004, PAT-003, PAT-005, QA-002,
 
 The command palette is a dialog with a search field and grouped results, used to find actions, pages and records. PAT-005 defines its behavior; this specification defines the component.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The variant with AI requests was added to the component in Preview with GOV-004 DEC-063. The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 
@@ -31,7 +31,7 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component 
 | Variant | Use |
 |---|---|
 | Default | Actions, pages, records and recent items. |
-| With AI requests | Adds an "Ask" result that passes the text to the AI feature (PAT-003). |
+| With AI requests | Adds an "Ask" result that passes the text to the AI feature (PAT-003). It appears only when nothing else matches (PAT-005), and is marked "AI". |
 
 ## States
 

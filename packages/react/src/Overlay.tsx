@@ -1,7 +1,8 @@
-import { cloneElement, useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
+import { cloneElement, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, EllipsisVertical, Info, X } from '@balxor/icons';
 import { Button, type ButtonKind } from './Button';
+import type { TagColor } from './Display';
 import { cx, useDtId, type ControlSize } from './util';
 
 // Dialog behavior shared by CMP-020 Modal and CMP-021 Side panel (PAT-008).
@@ -300,6 +301,55 @@ export function Popover({ label, icon, kind = 'ghost', size = 'md', align = 'sta
   );
 }
 
+// CMP-018 Tag, operational variant
+
+export interface OperationalTagProps {
+  children: string;
+  color?: TagColor;
+  size?: 'md' | 'lg';
+  disabled?: boolean;
+  /** The detail shown in the popover. */
+  details: ReactNode;
+}
+
+/** A tag that opens a popover with more detail. */
+export function OperationalTag({ children, color = 'gray', size = 'md', disabled = false, details }: OperationalTagProps) {
+  const id = useDtId('tag');
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const close = (returnFocus: boolean) => {
+    setOpen(false);
+    if (returnFocus) button.current?.focus();
+  };
+  useDismiss(open, close, [button, box]);
+  useEffect(() => {
+    if (open) (box.current?.querySelector<HTMLElement>(FOCUSABLE) ?? box.current)?.focus();
+  }, [open]);
+  return (
+    <span className="dt--popover-anchor" onKeyDown={(e) => e.key === 'Escape' && open && (e.stopPropagation(), close(true))}>
+      <button
+        ref={button}
+        type="button"
+        className={cx('dt--tag', `dt--tag--${color}`, `dt--tag--${size}`, 'dt--tag--operational')}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        disabled={disabled}
+        onClick={() => setOpen(!open)}
+      >
+        {children}
+        <ChevronDown size={16} aria-hidden />
+      </button>
+      {open && (
+        <div ref={box} id={id} role="dialog" aria-label={children} tabIndex={-1} className="dt--popover dt--floating dt--floating--start">
+          {details}
+        </div>
+      )}
+    </span>
+  );
+}
+
 // CMP-023 Menu
 
 export interface MenuItem {
@@ -321,7 +371,8 @@ interface MenuProps {
   align?: 'start' | 'end';
 }
 
-function useMenu(items: MenuItem[]) {
+/** `contextual`: the trigger is an area, so a press inside it also closes the menu. */
+function useMenu(items: MenuItem[], contextual = false) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -331,7 +382,7 @@ function useMenu(items: MenuItem[]) {
     setOpen(false);
     if (returnFocus) trigger.current?.focus();
   };
-  useDismiss(open, close, [trigger, list]);
+  useDismiss(open, close, contextual ? [list] : [trigger, list]);
   const pending = useRef<'first' | 'last' | null>(null);
   const openAt = (which: 'first' | 'last') => {
     pending.current = which;
@@ -376,9 +427,9 @@ function useMenu(items: MenuItem[]) {
   return { open, openAt, trigger, list, close, onTriggerKey, onMenuKey };
 }
 
-function MenuList({ id, labelledBy, items, size, align, list, onKey, close, inline = false }: MenuProps & { id: string; labelledBy: string; list: RefObject<HTMLUListElement | null>; onKey: (e: KeyboardEvent) => void; close: (r: boolean) => void; inline?: boolean }) {
+function MenuList({ id, labelledBy, label, items, size, align, list, onKey, close, inline = false }: MenuProps & { id: string; labelledBy?: string; label?: string; list: RefObject<HTMLUListElement | null>; onKey: (e: KeyboardEvent) => void; close: (r: boolean) => void; inline?: boolean }) {
   return (
-    <ul ref={list} id={id} role="menu" aria-labelledby={labelledBy} className={cx('dt--menu', !inline && 'dt--floating', !inline && `dt--floating--${align ?? 'end'}`)} onKeyDown={onKey}>
+    <ul ref={list} id={id} role="menu" aria-labelledby={labelledBy} aria-label={label} className={cx('dt--menu', !inline && 'dt--floating', !inline && `dt--floating--${align ?? 'end'}`)} onKeyDown={onKey}>
       {items.map((item) => {
         const className = cx('dt--menu__item', `dt--size-${size ?? 'md'}`, item.danger && 'dt--menu__item--danger');
         const select = () => {
@@ -462,6 +513,88 @@ export function MenuButton({ label, items, kind = 'tertiary', size = 'md', align
       </Button>
       {m.open && <MenuList id={id} labelledBy={`${id}-trigger`} items={items} size={size} align={align} list={m.list} onKey={m.onMenuKey} close={m.close} />}
     </span>
+  );
+}
+
+export interface ContextMenuProps {
+  /** Names the menu, such as "Actions for the host". */
+  label: string;
+  /**
+   * The actions, or a function that returns them for the element under the pointer, such as a table row.
+   * The browser menu opens as usual when there are no actions. Every action is also available elsewhere on the page.
+   */
+  items: MenuItem[] | ((target: Element) => MenuItem[]);
+  size?: ControlSize;
+  /** The area that has the menu. */
+  children: ReactNode;
+}
+
+/** Context menu: opened by a right click, the Menu key or Shift+F10. */
+export function ContextMenu({ label, items, size = 'md', children }: ContextMenuProps) {
+  const id = useDtId('context-menu');
+  const [current, setCurrent] = useState<MenuItem[]>([]);
+  const [at, setAt] = useState({ x: 0, y: 0 });
+  const box = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const m = useMenu(current, true);
+  const close = (returnFocus: boolean) => {
+    m.close(false);
+    if (returnFocus) opener.current?.focus();
+    opener.current = null;
+  };
+
+  // Keeps the menu inside the window.
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!m.open || !el) return;
+    const { width, height } = el.getBoundingClientRect();
+    const x = Math.max(0, Math.min(at.x, window.innerWidth - width));
+    const y = Math.max(0, Math.min(at.y, window.innerHeight - height));
+    if (x !== at.x || y !== at.y) setAt({ x, y });
+  }, [m.open, at]);
+
+  // The menu does not follow the page, so scrolling closes it.
+  useEffect(() => {
+    if (!m.open) return;
+    const onScroll = (e: Event) => {
+      if (!box.current?.contains(e.target as Node)) m.close(false);
+    };
+    window.addEventListener('scroll', onScroll, true);
+    return () => window.removeEventListener('scroll', onScroll, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [m.open]);
+
+  const onContextMenu = (e: MouseEvent<HTMLDivElement>) => {
+    if (box.current?.contains(e.target as Node)) return e.preventDefault();
+    const target = e.target as Element;
+    const next = typeof items === 'function' ? items(target) : items;
+    if (!next.length) return close(false);
+    e.preventDefault();
+    // A second right click finds focus on the page itself, because the first menu is gone. The first opener stays.
+    if (document.activeElement && document.activeElement !== document.body) opener.current = document.activeElement as HTMLElement;
+    // Some browsers report no position for a key press. The menu then opens at the focused element.
+    const rect = target.getBoundingClientRect();
+    setAt(e.clientX === 0 && e.clientY === 0 ? { x: rect.left, y: rect.bottom } : { x: e.clientX, y: e.clientY });
+    setCurrent(next);
+    m.openAt('first');
+  };
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key !== 'Escape') return m.onMenuKey(e);
+    e.preventDefault();
+    e.stopPropagation();
+    close(true);
+  };
+
+  return (
+    <div onContextMenu={onContextMenu}>
+      {children}
+      {m.open && (
+        <div ref={box} className="dt--floating dt--context-menu" style={{ left: at.x, top: at.y }}>
+          <MenuList id={id} label={label} items={current} size={size} list={m.list} onKey={onKey} close={close} inline />
+        </div>
+      )}
+    </div>
   );
 }
 

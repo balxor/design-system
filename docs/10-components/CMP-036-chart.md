@@ -1,11 +1,11 @@
 ---
 id: CMP-036
 title: Chart
-version: 1.5.1
+version: 1.5.2
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [CMP-001@2.32.1, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, FND-008@1.4.1, QA-001@1.6.0]
+last_reviewed: 2026-12-20
+depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, FND-008@1.4.1, QA-001@1.6.0]
 related: [CMP-002, CMP-016, CMP-017, CMP-019, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-044, CON-002, CON-004, DOC-004, FND-003, GOV-004, PAT-001, QA-002, REL-001]
 ---
 
