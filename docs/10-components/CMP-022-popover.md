@@ -1,11 +1,11 @@
 ---
 id: CMP-022
 title: Popover, tooltip and toggletip
-version: 1.7.2
+version: 1.7.3
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.34.0, CON-003@1.10.2, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CON-002, FND-003, GOV-004, PAT-004, PAT-008, PAT-011, QA-002, REL-001]
 ---
 

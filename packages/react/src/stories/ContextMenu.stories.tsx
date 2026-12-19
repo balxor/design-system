@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fireEvent } from 'storybook/test';
 import { preview_OverflowMenu as OverflowMenu, type MenuItem } from '../index';
-import { ContextMenu } from '../labs';
+import { preview_ContextMenu as ContextMenu } from '../index';
 
 // CMP-023 Menu: context menu variant (Labs). All data is sample data.
 const HOSTS = [
@@ -16,7 +16,7 @@ const actions = (host: string): MenuItem[] => [
 ];
 
 const meta = {
-  title: 'Labs/Context menu',
+  title: 'Preview/Context menu',
   component: ContextMenu,
   args: { label: 'Actions for the host', size: 'md', items: [], children: null },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, items: { control: false }, children: { control: false } },

@@ -2,7 +2,7 @@
   "$description": "Component tokens for the notification component (CMP-015), one group per theme. Only this component uses them (FND-001).",
   "$extensions": {
     "dtrust": {
-      "document": "CMP-015@1.16.2"
+      "document": "CMP-015@1.16.3"
     }
   },
   "white": {

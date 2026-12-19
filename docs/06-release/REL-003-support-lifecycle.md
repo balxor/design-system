@@ -1,11 +1,11 @@
 ---
 id: REL-003
 title: Support lifecycle
-version: 1.1.1
+version: 1.1.2
 status: approved
 owner: Design System Lead
-last_reviewed: 2026-12-19
-depends_on: [REL-001@1.3.1, GOV-003@1.2.0]
+last_reviewed: 2026-12-20
+depends_on: [REL-001@1.3.2, GOV-003@1.2.0]
 related: [QA-001]
 ---
 

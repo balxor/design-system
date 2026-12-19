@@ -1,11 +1,11 @@
 ---
 id: REL-002
 title: Release process
-version: 1.3.1
+version: 1.3.2
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [REL-001@1.3.1, QA-002@1.16.0, GOV-001@1.3.0]
+last_reviewed: 2026-12-20
+depends_on: [REL-001@1.3.2, QA-002@1.16.1, GOV-001@1.3.0]
 related: [CON-001, DOC-003, ENG-002, GOV-003, GOV-004, REL-003, REL-004]
 ---
 

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { preview_KeyFigure as KeyFigure, preview_PropertyList as PropertyList } from '../index';
-import { ClickableTile, ExpandableTile, TileGroup } from '../labs';
+import { preview_ClickableTile as ClickableTile, preview_ExpandableTile as ExpandableTile, preview_TileGroup as TileGroup } from '../index';
 
 // CMP-019 Tile: clickable, selectable and expandable variants (Labs). All data is sample data.
 const meta = {
-  title: 'Labs/Tile variants',
+  title: 'Preview/Tile variants',
   component: ClickableTile,
   args: { title: 'Detection rules', href: '#rules', children: '128 rules, 4 changed this week', disabled: false },
   decorators: [(Story) => <div style={{ maxInlineSize: 'var(--dt-width-overlay-lg)' }}>{Story()}</div>],

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Loading } from '../labs';
+import { preview_Loading as Loading } from '../index';
 import { preview_PropertyList as PropertyList } from '../index';
 
 // CMP-016 Loading: the variant for a region or a page (Labs). All data is sample data.
 const meta = {
-  title: 'Labs/Loading',
+  title: 'Preview/Loading region',
   component: Loading,
   args: { description: 'Loading incidents', size: 'lg' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'lg'] }, cover: { control: 'inline-radio', options: [undefined, 'region', 'page'] } },

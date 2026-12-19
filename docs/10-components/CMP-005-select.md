@@ -1,11 +1,11 @@
 ---
 id: CMP-005
 title: Select and dropdown
-version: 1.12.0
+version: 1.12.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.34.0, CON-003@1.10.2, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-007, CON-002, ENG-002, FND-003, GOV-004, PAT-002, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-007, CON-002, ENG-002, FND-003, GOV-004, PAT-002, QA-002, REL-001]
 
 A select or dropdown lets the user choose one option from a list. A combo box adds typing to filter the list. A multiselect allows several options.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The combo box and multiselect variants are in Preview as `preview_ComboBox` and `preview_MultiSelect` (GOV-004, DEC-059). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The dropdown variant is in Labs as `Dropdown` in `@balxor/react/labs` until the review for Preview (GOV-004, DEC-063). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The combo box and multiselect variants are in Preview as `preview_ComboBox` and `preview_MultiSelect` (GOV-004, DEC-059). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The dropdown variant is in Preview as `preview_Dropdown` (GOV-004, DEC-064). The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 

@@ -1,11 +1,11 @@
 ---
 id: CON-001
 title: Contribution model
-version: 1.3.1
+version: 1.3.2
 status: approved
 owner: Product Manager (core)
-last_reviewed: 2026-12-19
-depends_on: [QA-004@2.1.1, GOV-001@1.3.0, GOV-002@1.1.0, GOV-003@1.2.0, CON-002@1.5.0]
+last_reviewed: 2026-12-20
+depends_on: [QA-004@2.1.2, GOV-001@1.3.0, GOV-002@1.1.0, GOV-003@1.2.0, CON-002@1.5.0]
 related: [CON-003, CON-004, DOC-001, DOC-003, ENG-001, FND-001, GOV-004, QA-001, QA-002, REL-001, REL-002]
 ---
 

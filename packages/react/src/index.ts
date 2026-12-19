@@ -29,4 +29,10 @@ export { UptimeBar as preview_UptimeBar, UptimeLegend as preview_UptimeLegend, t
 export { DataTableAdvanced as preview_DataTableAdvanced, type DataTableAdvancedProps, type DataTableAdvancedHeader, type BatchAction } from './TableAdvanced'; // CMP-017
 export { ToastProvider as preview_ToastProvider, useToast as preview_useToast, TextArea as preview_TextArea, Slider as preview_Slider, type ToastOptions, type TextAreaProps, type SliderProps } from './Extras'; // CMP-015 toast, CMP-004 text area, CMP-051
 export { HeaderUserMenu as preview_HeaderUserMenu, type HeaderUserMenuProps } from './Overlay'; // CMP-014 user menu
+export { Dropdown as preview_Dropdown, type DropdownProps } from './Combo'; // CMP-005 dropdown variant
+export { Loading as preview_Loading, type LoadingProps } from './Loading'; // CMP-016 variant for a region or a page
+export { SelectableTag as preview_SelectableTag, type SelectableTagProps } from './Display'; // CMP-018 selectable variant
+export { OperationalTag as preview_OperationalTag, type OperationalTagProps } from './Overlay'; // CMP-018 operational variant
+export { ClickableTile as preview_ClickableTile, TileGroup as preview_TileGroup, ExpandableTile as preview_ExpandableTile, type ClickableTileProps, type TileGroupProps, type TileOption, type ExpandableTileProps } from './Display'; // CMP-019 clickable, selectable and expandable variants
+export { ContextMenu as preview_ContextMenu, type ContextMenuProps } from './Overlay'; // CMP-023 context menu variant
 export type { ControlSize } from './util';

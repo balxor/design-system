@@ -1,6 +1,6 @@
 {
   "name": "@balxor/icons",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The icons that DTrust components use, from Lucide, drawn with a 1.5px line at every size (FND-007).",
   "repository": {
     "type": "git",

@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { HardDrive, LayoutDashboard, LayoutGrid, List } from '@balxor/icons';
 import { preview_CommandPalette as CommandPalette, preview_ContentSwitcher as ContentSwitcher, preview_Search as Search, preview_SideNav as SideNav, preview_TextInput as TextInput } from './index';
-import { ClickableTile, ContextMenu, Dropdown, ExpandableTile, Loading, OperationalTag, SelectableTag, TileGroup } from './labs';
+import { preview_ClickableTile as ClickableTile, preview_ContextMenu as ContextMenu, preview_Dropdown as Dropdown, preview_ExpandableTile as ExpandableTile, preview_Loading as Loading, preview_OperationalTag as OperationalTag, preview_SelectableTag as SelectableTag, preview_TileGroup as TileGroup } from './index';
 import { expectNoAxeViolations } from './test-utils';
 
 describe('CMP-004 Text input, password', () => {

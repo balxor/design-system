@@ -1,11 +1,11 @@
 ---
 id: CMP-023
 title: Menu
-version: 1.7.0
+version: 1.7.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.34.0, CON-003@1.10.2, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-017, CON-002, FND-003, GOV-004, PAT-005, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-017, CON-002, FND-003, GOV-004, PAT-005, QA-002, REL-001]
 
 A menu lists actions for an object or an area. The overflow menu is the most common form: an icon button that opens a menu of row or page actions.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-044. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037). The context menu variant is in Labs as `ContextMenu` in `@balxor/react/labs` until the review for Preview (GOV-004, DEC-063). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-044. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037). The context menu variant is in Preview as `preview_ContextMenu` (GOV-004, DEC-064). The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 

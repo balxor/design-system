@@ -1,11 +1,11 @@
 ---
 id: CMP-021
 title: Side panel
-version: 1.7.2
+version: 1.7.3
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.33.0, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0, FND-006@1.4.1]
+depends_on: [CMP-001@2.34.0, CON-003@1.10.2, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0, FND-006@1.4.2]
 related: [CMP-020, CON-002, FND-003, GOV-004, PAT-001, PAT-002, PAT-008, QA-002, REL-001]
 ---
 

@@ -1,11 +1,11 @@
 ---
 id: PAT-010
 title: Disabled and read-only states
-version: 1.1.1
+version: 1.1.2
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [CON-003@1.10.1, FND-002@1.7.0, QA-001@1.6.0]
+last_reviewed: 2026-12-20
+depends_on: [CON-003@1.10.2, FND-002@1.7.0, QA-001@1.6.0]
 related: [CMP-002, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-015, CMP-028, CMP-029, CMP-030, CMP-034, GOV-004, PAT-001, PAT-006]
 ---
 

@@ -1,11 +1,11 @@
 ---
 id: CMP-049
 title: Network topology
-version: 1.3.2
+version: 1.3.3
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.33.0, CMP-017@1.12.2, CMP-048@1.5.2, CON-003@1.10.1, FND-008@1.4.1, PAT-001@1.4.0, QA-001@1.6.0]
+depends_on: [CMP-001@2.34.0, CMP-017@1.12.3, CMP-048@1.5.3, CON-003@1.10.2, FND-008@1.4.1, PAT-001@1.4.0, QA-001@1.6.0]
 related: [CMP-002, CMP-040, CON-002, CON-004, DOC-004, ENG-002, FND-002, FND-003, FND-004, FND-007, GOV-004, QA-002, REL-001]
 ---
 

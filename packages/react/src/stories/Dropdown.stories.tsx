@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Database, Globe, Layers, Server } from '@balxor/icons';
-import { Dropdown, type DropdownProps } from '../labs';
+import { preview_Dropdown as Dropdown, type DropdownProps } from '../index';
 
 // CMP-005 Select and dropdown: dropdown variant (Labs). All data is sample data.
 const TYPES = [
@@ -19,7 +19,7 @@ function Field(args: Omit<DropdownProps, 'value' | 'onChange'> & { initial?: str
 }
 
 const meta = {
-  title: 'Labs/Dropdown',
+  title: 'Preview/Dropdown',
   component: Field,
   args: { label: 'Type', items: TYPES, initial: 'service', helperText: 'Sets the icon in the service map', size: 'md', disabled: false, invalid: false, invalidText: 'Choose a type.' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, items: { control: false } },

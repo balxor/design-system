@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.62.0
+version: 1.63.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
@@ -761,6 +761,22 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Decision: all ten are built. A variant that extends an existing export stays with the component in Preview: the password field (CMP-004), expandable search (CMP-009), icon segments (CMP-011), the side navigation with groups, icons, a rail and a menu button (CMP-014), and "Ask" in the command palette (CMP-025). A variant with an export of its own is a Preview candidate in `@balxor/react/labs` until the design review and the NVDA test: `Dropdown` (CMP-005), `Loading` (CMP-016), `SelectableTag` and `OperationalTag` (CMP-018), `ClickableTile`, `TileGroup` and `ExpandableTile` (CMP-019), and `ContextMenu` (CMP-023). This replaces the part of DEC-043 that postponed the context menu. The stakeholder teams and business value are those of DEC-017. The comparison covered variants. States that a specification lists and the code does not yet have, such as a disabled segment in the content switcher, remain to be checked.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-001, CMP-004, CMP-005, CMP-009, CMP-011, CMP-014, CMP-016, CMP-018, CMP-019, CMP-023, CMP-025, CMP-042, FND-007.
+
+### DEC-064 The specified variants move to Preview, and version 0.3.0
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: the variants of five components were Preview candidates in `@balxor/react/labs` (DEC-063): dropdown (CMP-005), loading for a region or a page (CMP-016), selectable and operational tag (CMP-018), clickable, selectable and expandable tile (CMP-019) and context menu (CMP-023). The packages in the registry are version 0.2.0 and contain none of the variants of DEC-063.
+- Options: keep the variants in Labs until a pilot uses them; accept them into Preview. For the release: follow the two week cadence of REL-002 with a prerelease; release version 0.3.0 at once.
+- Decision: the Design System Lead, Betha Morrison, accepts the variants into Preview and releases version 0.3.0. They are exported from `@balxor/react` with the `preview_` prefix (REL-001), their stories move to the Preview group, and `@balxor/react/labs` is empty again. No prerelease is published: the Design System Lead approved the stable release directly after the review. The exit gate criteria are met as follows:
+  - Evidence of need from two product teams: the same teams and products as DEC-018.
+  - No duplication: the variants are the only implementations of their specifications (CMP-001).
+  - Feasibility: the React components pass their tests. They are shown in Storybook and are not used in a pilot yet.
+  - Accessibility: the automated tests, including keyboard and focus tests, pass. Betha reported on 2026-12-20 that the design review in Storybook and the NVDA screen reader test passed, for these variants and for the ones that DEC-063 added to components in Preview.
+  - Business impact: as stated in DEC-017.
+- Principle applied (DS-002): P5 Consistency.
+- Documents changed: CMP-001, CMP-005, CMP-016, CMP-018, CMP-019, CMP-023, ENG-002.
 
 ## Open decisions
 

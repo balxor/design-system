@@ -1,11 +1,11 @@
 ---
 id: REL-001
 title: Versioning and stability
-version: 1.3.1
+version: 1.3.2
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [GOV-002@1.1.0, CON-002@1.5.0, ENG-002@1.21.0]
+last_reviewed: 2026-12-20
+depends_on: [GOV-002@1.1.0, CON-002@1.5.0, ENG-002@1.21.1]
 related: [CON-004, GOV-004, QA-002, REL-004]
 ---
 

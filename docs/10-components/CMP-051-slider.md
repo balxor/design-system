@@ -1,11 +1,11 @@
 ---
 id: CMP-051
 title: Slider
-version: 1.2.2
+version: 1.2.3
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.33.0, CMP-004@1.11.0, CON-003@1.10.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.34.0, CMP-004@1.11.1, CON-003@1.10.2, QA-001@1.6.0]
 related: [CMP-003, CMP-040, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, GOV-004, QA-002, REL-001]
 ---
 
