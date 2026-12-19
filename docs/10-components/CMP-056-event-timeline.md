@@ -1,7 +1,7 @@
 ---
 id: CMP-056
 title: Event timeline
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
@@ -23,7 +23,7 @@ Lifecycle status: Preview candidate (CON-002), since GOV-004 DEC-065. The React 
 2. Marker: a status icon, or a dot for an event without a result
 3. Line between events
 4. Title
-5. Time and actor
+5. Time and actor, on one line below the title
 6. Description (optional)
 7. Details behind a button (optional)
 
@@ -42,7 +42,7 @@ Lifecycle status: Preview candidate (CON-002), since GOV-004 DEC-065. The React 
 
 ## Sizes
 
-One size. The time and the actor move below the title when the width does not hold both.
+One size. The time starts at the same edge in every event, so times can be compared down the list.
 
 ## Tokens
 

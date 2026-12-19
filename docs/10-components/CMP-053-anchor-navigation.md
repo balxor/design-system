@@ -1,7 +1,7 @@
 ---
 id: CMP-053
 title: Anchor navigation
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
@@ -23,7 +23,7 @@ Lifecycle status: Preview candidate (CON-002), since GOV-004 DEC-065. The React 
 2. Links to sections
 3. Line that marks the current section
 4. Links to subsections, one level (vertical only, optional)
-5. Error icon (optional)
+5. Error icon, directly after the link text (optional)
 
 ## Variants
 
