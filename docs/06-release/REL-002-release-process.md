@@ -1,7 +1,7 @@
 ---
 id: REL-002
 title: Release process
-version: 1.3.0
+version: 1.3.1
 status: approved
 owner: Engineering Lead (core)
 last_reviewed: 2026-12-19
@@ -43,7 +43,7 @@ The workflow `.github/workflows/publish.yml` publishes the packages to GitHub Pa
 
 A published version is never replaced. A correction is a new version.
 
-A new package is private after its first publication. The owner of the GitHub account makes it public in the package settings. GitHub does not allow a public package to become private again.
+After the first publication of a new package, the release lead checks on its GitHub page that it is public. If it is private, the owner of the GitHub account changes the visibility in the package settings. GitHub does not allow a public package to become private again.
 
 ## Patch release steps
 
