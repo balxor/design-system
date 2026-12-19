@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.68.0
+version: 1.69.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
@@ -844,6 +844,17 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Decision: the Design System Lead, Betha Morrison, releases version 0.5.0 of the five packages at once, without a prerelease. It adds the features of DEC-068 and two icons (FND-007). The features stay in Preview with the components they belong to. No export is removed or renamed.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: none.
+
+### DEC-070 One shared skill for the coding agents
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Engineering Lead (core)
+- Consulted: Design System Lead
+- Context: Betha Morrison, the Design System Lead, asked for the DTrust skill in OpenAI Codex, OpenCode, GitHub Copilot, Hermes Agent and the DeepSeek harnesses. The documentation of these tools on 2026-12-20 shows that each one reads `.agents/skills/` in the repository, where `dtrust-agents` already writes the skill (DEC-060). The README did not name the tools. Hermes Agent and CodeWhale load the skill only after the user trusts the repository, and Codex can show a name and a starting prompt from a file of its own.
+- Options: write a copy of the skill into the folder of each tool; keep one skill in the shared folder and add what a single tool needs.
+- Decision: one skill in `.agents/skills/dtrust/` serves all five tools and CodeWhale. `dtrust-agents` also writes `agents/openai.yaml` for Codex, and `init` prints which tools read the skill and which need a trust step. Copies are not written, because OpenCode, GitHub Copilot, Hermes Agent, DeepSeek Harness and CodeWhale would each have two copies of the same skill.
+- Principle applied (DS-002): P5 Consistency.
+- Documents changed: ENG-003.
 
 ## Open decisions
 

@@ -1,7 +1,7 @@
 ---
 id: ENG-003
 title: Coding agent guidance
-version: 1.2.5
+version: 1.3.0
 status: approved
 owner: Engineering Lead (core)
 last_reviewed: 2026-12-20
@@ -13,7 +13,7 @@ related: [CON-004, DOC-001, DOC-003, GOV-003, GOV-004, QA-002, QA-004, REL-002]
 
 ## Purpose
 
-Product teams write interface code with coding agents such as Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode, Hermes Agent and agents that run on DeepSeek models. QA-003 and DOC-004 already apply to work produced with such tools. This document defines how the DTrust rules reach the agent in a product repository, so that the agent uses the DTrust packages and documents instead of writing its own components, colors and text.
+Product teams write interface code with coding agents such as Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode, Hermes Agent, DeepSeek Harness and CodeWhale. QA-003 and DOC-004 already apply to work produced with such tools. This document defines how the DTrust rules reach the agent in a product repository, so that the agent uses the DTrust packages and documents instead of writing its own components, colors and text.
 
 The guidance does not replace review. Interface code written by an agent passes the delivery gate in QA-004 in the same way as code written by a person.
 
@@ -27,6 +27,7 @@ The guidance is kept in one place, the `@balxor/agents` package in `packages/age
 | `src/workflow.md` | The steps for building a screen. | Engineering Lead (core) |
 | `src/guidance.md` | The template of the full guidance: setup, workflow, gaps, component index and document index. | Engineering Lead (core) |
 | `src/skill.md` | The template of the agent skill. | Engineering Lead (core) |
+| `src/openai.yaml` | The name, short description and starting prompt that Codex shows for the skill. | Engineering Lead (core) |
 | `dist/DTRUST.md` | The full guidance. | Generated |
 | `dist/SKILL.md` | The agent skill, in the Agent Skills format: a `SKILL.md` file with a name and a description. | Generated |
 
@@ -46,19 +47,39 @@ The command line tool `dtrust-agents` writes these files into the product reposi
 |---|---|---|
 | `.dtrust/DTRUST.md` | Whole file, owned by the tool | Every agent, through the files below |
 | `.dtrust/docs/` | Copy of the DTrust documents, owned by the tool | Every agent, through the paths in the guidance |
-| `AGENTS.md` | Marked section with the rules | OpenAI Codex, OpenCode, GitHub Copilot, Hermes Agent and DeepSeek harnesses such as deepseek-tui. Gemini CLI reads it when the setting `context.fileName` lists it. |
+| `AGENTS.md` | Marked section with the rules | OpenAI Codex, OpenCode, GitHub Copilot, Hermes Agent, DeepSeek Harness and CodeWhale. Gemini CLI reads it when the setting `context.fileName` lists it. |
 | `CLAUDE.md` | Marked section that imports `.dtrust/DTRUST.md` | Claude Code |
 | `GEMINI.md` | Marked section that imports `.dtrust/DTRUST.md` | Gemini CLI |
 | `.github/copilot-instructions.md` | Marked section with the rules | GitHub Copilot in VS Code and the Copilot coding agent |
-| `.claude/skills/dtrust/SKILL.md` | Whole file, owned by the tool | Claude Code. OpenCode and VS Code also read skills from this folder. |
-| `.agents/skills/dtrust/SKILL.md` | Whole file, owned by the tool | Codex, Gemini CLI, OpenCode and other tools that read the shared skills folder |
+| `.claude/skills/dtrust/SKILL.md` | Whole file, owned by the tool | Claude Code. OpenCode, GitHub Copilot and CodeWhale also read skills from this folder. |
+| `.agents/skills/dtrust/SKILL.md` | Whole file, owned by the tool | The tools under "The skill in each tool", and Gemini CLI |
+| `.agents/skills/dtrust/agents/openai.yaml` | Whole file, owned by the tool | OpenAI Codex |
 | `.hermes.md` | Marked section with the rules, only when the file exists | Hermes Agent, which loads `.hermes.md` instead of `AGENTS.md` when both exist |
+
+### The skill in each tool
+
+One skill serves every tool that reads the shared skills folder `.agents/skills/`.
+
+| Tool | Reads the skill from | Before the first use |
+|---|---|---|
+| OpenAI Codex | `.agents/skills/` | No step |
+| OpenCode | `.agents/skills/` and `.claude/skills/` | No step |
+| GitHub Copilot | `.agents/skills/` and `.claude/skills/` | No step |
+| Hermes Agent | `.agents/skills/` | Run `hermes skills trust` once in the repository |
+| DeepSeek Harness | `.agents/skills/` | No step |
+| CodeWhale | `.agents/skills/` and `.claude/skills/` | Run `/trust on --save` once in the repository |
+
+CodeWhale is the current name of deepseek-tui. Hermes Agent and CodeWhale do not load the skills of a repository until the user trusts the repository. `AGENTS.md` carries the rules in the meantime.
+
+Some of these tools also have a folder of their own, such as `.github/skills/`, `.opencode/skills/`, `.hermes/skills/`, `.dsh/skills/` and `.codewhale/skills/`. The tool `dtrust-agents` writes no copy there, because each of these tools would then have two copies of the same skill to choose from.
+
+### Marked sections
 
 A marked section sits between `<!-- dtrust-agents:begin -->` and `<!-- dtrust-agents:end -->`. The tool replaces only the text between the markers and keeps the product team's own text in the file.
 
 For a tool that takes pasted instructions only, such as ChatGPT in a browser, `npx dtrust-agents print rules` or `npx dtrust-agents print guidance` writes the text to standard output.
 
-The file names were checked against the documentation of each tool on 2026-12-16. When a tool changes the files it reads, the Engineering Lead (core) updates the tool and this table in the same change.
+The file names were checked against the documentation of each tool on 2026-12-20. The files have not been tried inside each tool. When a tool changes the files it reads, the Engineering Lead (core) updates the tool and this table in the same change.
 
 ## Use in a product repository
 
@@ -71,7 +92,7 @@ npx dtrust-agents init
 
 | Command | Effect |
 |---|---|
-| `init`, `update` | Writes or refreshes every file above. Running it twice gives the same result. |
+| `init`, `update` | Writes or refreshes every file above and prints which tools read the skill and which need a step first. Running it twice gives the same result. |
 | `check` | Exits with code 1 when a written file differs from the installed version of `@balxor/agents`. Products add it to their CI. |
 | `remove` | Deletes the files the tool owns and the marked sections, and keeps the rest of each file. |
 | `print rules`, `print guidance`, `print skill` | Writes one part to standard output. |
@@ -96,6 +117,7 @@ CI runs `node scripts/agents/build.mjs --check` in the documentation workflow (`
 - the committed guidance matches a fresh build,
 - the component index names every export of `@balxor/react`,
 - the skill has a name and a description,
+- the skill is written to the shared folder and to no folder of a single tool, and this document names every tool in the list that `init` prints,
 - `init` writes every file, keeps the product team's text and gives the same result when run twice,
 - `check` reports an edited section, a missing file and a changed document,
 - the Hermes section is written only when `.hermes.md` exists,

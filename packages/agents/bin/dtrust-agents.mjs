@@ -29,9 +29,21 @@ export function targets() {
     { id: 'gemini', file: 'GEMINI.md', kind: 'block', content: IMPORT },
     { id: 'copilot', file: '.github/copilot-instructions.md', kind: 'block', content: rules() },
     { id: 'skills', file: '.agents/skills/dtrust/SKILL.md', kind: 'file', content: skill },
+    { id: 'skills', file: '.agents/skills/dtrust/agents/openai.yaml', kind: 'file', content: read(path.join(PKG, 'src/openai.yaml')) },
     { id: 'hermes', file: '.hermes.md', kind: 'block', content: rules(), ifExists: true },
   ];
 }
+// How each tool reaches the shared skill in .agents/skills/dtrust. A copy in a tool's own folder would give that tool the skill twice.
+export const SKILL_TOOLS = [
+  ['OpenAI Codex', 'no extra step'],
+  ['OpenCode', 'no extra step'],
+  ['GitHub Copilot', 'no extra step'],
+  ['Hermes Agent', 'run `hermes skills trust` once in the repository'],
+  ['DeepSeek Harness', 'no extra step'],
+  ['CodeWhale', 'run `/trust on --save` once in the repository'],
+];
+const skillNote = () => `\nThe skill in .agents/skills/dtrust is read by:\n${SKILL_TOOLS.map(([tool, step]) => `  ${tool}: ${step}`).join('\n')}`;
+
 export const TARGET_IDS = ['agents', 'claude', 'gemini', 'copilot', 'skills', 'hermes'];
 
 const blockText = (content, eol) => [BEGIN, NOTE, '', content, '', END].join('\n').replace(/\n/g, eol);
@@ -136,7 +148,7 @@ function main(argv) {
   switch (command) {
     case 'init':
     case 'update':
-      console.log(`@balxor/agents ${VERSION} wrote:\n${install(dir, { skip }).map((f) => `  ${f}`).join('\n')}`);
+      console.log(`@balxor/agents ${VERSION} wrote:\n${install(dir, { skip }).map((f) => `  ${f}`).join('\n')}${skip.includes('skills') ? '' : `\n${skillNote()}`}`);
       return 0;
     case 'check': {
       const stale = check(dir, { skip });

@@ -1,0 +1,7 @@
+# Written by @balxor/agents. Do not edit. Run `npx dtrust-agents update` to refresh.
+interface:
+  display_name: "DTrust Design System"
+  short_description: "Build and review user interface with DTrust components, tokens and rules"
+  default_prompt: "Use $dtrust to build or review this screen with the DTrust Design System."
+policy:
+  allow_implicit_invocation: true

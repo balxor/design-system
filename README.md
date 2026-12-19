@@ -150,12 +150,19 @@ Product teams that write interface code with a coding agent install `@balxor/age
 
    | File | Read by |
    |---|---|
-   | `AGENTS.md` | OpenAI Codex, OpenCode, GitHub Copilot, Hermes Agent and DeepSeek harnesses |
+   | `AGENTS.md` | OpenAI Codex, OpenCode, GitHub Copilot, Hermes Agent, DeepSeek Harness and CodeWhale |
    | `CLAUDE.md` and `.claude/skills/dtrust/SKILL.md` | Claude Code |
    | `GEMINI.md` | Gemini CLI |
    | `.github/copilot-instructions.md` | GitHub Copilot in VS Code |
-   | `.agents/skills/dtrust/SKILL.md` | Agents that read the shared skills folder |
+   | `.agents/skills/dtrust/` | The same skill for OpenAI Codex, OpenCode, GitHub Copilot, Hermes Agent, DeepSeek Harness, CodeWhale and Gemini CLI |
    | `.dtrust/DTRUST.md` and `.dtrust/docs/` | Every agent, through the files above: the full guidance, the component index and a copy of the DTrust documents |
+
+   Two tools load the skills of a repository only after you trust it. Run the command once in the repository:
+
+   | Tool | Command |
+   |---|---|
+   | Hermes Agent | `hermes skills trust` |
+   | CodeWhale | `/trust on --save` |
 
 3. Ask the agent for the screen as usual, for example "Build the contracts overview page". It reads the guidance before it writes interface code. Review its work against the delivery gate in [QA-004](docs/04-quality/QA-004-design-brief-and-delivery-gate.md), as for any other change.
 
