@@ -1,11 +1,11 @@
 ---
 id: PAT-008
 title: Dialogs
-version: 1.1.0
+version: 1.1.1
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [PAT-002@1.3.0, DOC-004@1.4.0, QA-001@1.6.0]
+last_reviewed: 2026-12-20
+depends_on: [PAT-002@1.4.0, DOC-004@1.4.0, QA-001@1.6.0]
 related: [CMP-002, CMP-015, CMP-020, CMP-021, CMP-022, CMP-030, GOV-004, PAT-006, PAT-007, PAT-009]
 ---
 

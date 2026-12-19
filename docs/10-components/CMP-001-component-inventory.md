@@ -1,7 +1,7 @@
 ---
 id: CMP-001
 title: Component inventory
-version: 2.36.0
+version: 2.37.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
@@ -88,6 +88,7 @@ All 56 components are in Preview. Labs holds no component, and `@balxor/react/la
 | DEC-046 | 2026-12-16 | CMP-024, 031, 032, 033, 034, 035 | Security overview pilot (DEC-037) |
 | DEC-059 | 2026-12-16 | CMP-038 to CMP-051; the combo box and multiselect (CMP-005), text area (CMP-004), header user menu (CMP-014), toast (CMP-015) and advanced data table (CMP-017) variants | Security overview pilot (DEC-037) and Service health pilot (DEC-053) |
 | DEC-064 | 2026-12-20 | The dropdown (CMP-005), loading for a region or a page (CMP-016), selectable and operational tag (CMP-018), clickable, selectable and expandable tile (CMP-019) and context menu (CMP-023) variants | Storybook; not used in a pilot yet |
+| DEC-068 | 2026-12-20 | Additions to tabs (CMP-010), data table (CMP-017), menu (CMP-023), date picker (CMP-028), tree view (CMP-035), chart (CMP-036) and slider (CMP-051) | Storybook; not used in a pilot yet |
 | DEC-066 | 2026-12-20 | CMP-052 to CMP-057 | Maintenance schedule pilot (DEC-065) |
 
 For every decision:

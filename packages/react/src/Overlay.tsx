@@ -1,6 +1,6 @@
-import { cloneElement, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
+import { cloneElement, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronDown, EllipsisVertical, Info, X } from '@balxor/icons';
+import { Check, ChevronDown, ChevronRight, EllipsisVertical, Info, X } from '@balxor/icons';
 import { Button, type ButtonKind } from './Button';
 import type { TagColor } from './Display';
 import { cx, useDtId, type ControlSize } from './util';
@@ -195,7 +195,7 @@ export function SidePanel({ open, onClose, title, subtitle, size = 'md', variant
 function useDismiss(open: boolean, close: (returnFocus: boolean) => void, refs: RefObject<HTMLElement | null>[]) {
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: PointerEvent) => {
+    const onDown = (e: globalThis.PointerEvent) => {
       if (!refs.some((r) => r.current?.contains(e.target as Node))) close(false);
     };
     document.addEventListener('pointerdown', onDown);
@@ -363,6 +363,12 @@ export interface MenuItem {
   /** Draws a divider above the item. */
   divider?: boolean;
   shortcut?: string;
+  /** Opens a submenu with these items. Use one level. */
+  items?: MenuItem[];
+  /** An option that is on or off. A check mark shows that it is on. Leave it out for an action. */
+  checked?: boolean;
+  /** With `checked`: one choice out of several, such as a sort order. */
+  radio?: boolean;
 }
 
 interface MenuProps {
@@ -376,7 +382,9 @@ function useMenu(items: MenuItem[], contextual = false) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
-  const focusAt = (i: number) => list.current?.querySelectorAll<HTMLElement>('[role="menuitem"]')[i]?.focus();
+  // Only the items of this menu, not those of an open submenu.
+  const itemNodes = () => [...(list.current?.querySelectorAll<HTMLElement>(':scope > li > [role^="menuitem"]') ?? [])];
+  const focusAt = (i: number) => itemNodes()[i]?.focus();
   const enabled = items.map((it, i) => (it.disabled ? -1 : i)).filter((i) => i >= 0);
   const close = (returnFocus: boolean) => {
     setOpen(false);
@@ -384,8 +392,10 @@ function useMenu(items: MenuItem[], contextual = false) {
   };
   useDismiss(open, close, contextual ? [list] : [trigger, list]);
   const pending = useRef<'first' | 'last' | null>(null);
-  const openAt = (which: 'first' | 'last') => {
-    pending.current = which;
+  /** Without a position, the menu opens and focus stays where it is, as for a submenu under the pointer. */
+  const openAt = (which: 'first' | 'last' | null) => {
+    if (open && which) focusAt(which === 'first' ? enabled[0] : enabled[enabled.length - 1]);
+    pending.current = open ? null : which;
     setOpen(true);
   };
   useEffect(() => {
@@ -403,7 +413,7 @@ function useMenu(items: MenuItem[], contextual = false) {
     }
   };
   const onMenuKey = (e: KeyboardEvent) => {
-    const nodes = [...(list.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+    const nodes = itemNodes();
     const at = nodes.indexOf(document.activeElement as HTMLElement);
     const pos = enabled.indexOf(at);
     const move = (p: number) => focusAt(enabled[(p + enabled.length) % enabled.length]);
@@ -427,25 +437,140 @@ function useMenu(items: MenuItem[], contextual = false) {
   return { open, openAt, trigger, list, close, onTriggerKey, onMenuKey };
 }
 
-function MenuList({ id, labelledBy, label, items, size, align, list, onKey, close, inline = false }: MenuProps & { id: string; labelledBy?: string; label?: string; list: RefObject<HTMLUListElement | null>; onKey: (e: KeyboardEvent) => void; close: (r: boolean) => void; inline?: boolean }) {
+/** An item that opens a submenu: on a click, with Right or Enter, or after the pointer rests on it. */
+function SubmenuItem({ item, className, leading, size, active, onActive, closeAll }: { item: MenuItem; className: string; leading: ReactNode; size?: ControlSize; active: boolean; onActive: (active: boolean) => void; closeAll: (r: boolean) => void }) {
+  const id = useDtId('submenu');
+  const m = useMenu(item.items ?? []);
+  const [side, setSide] = useState<'end' | 'start'>('end');
+  const [lift, setLift] = useState(0);
+  useEffect(() => {
+    if (active) m.openAt(null);
+    else m.close(false);
+  }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Opens to the other side, or higher, when the submenu does not fit in the window.
+  useLayoutEffect(() => {
+    if (!m.open) {
+      setSide('end');
+      setLift(0);
+      return;
+    }
+    const box = m.list.current?.getBoundingClientRect();
+    if (!box) return;
+    if (box.right > window.innerWidth) setSide('start');
+    if (box.bottom > window.innerHeight) setLift(Math.min(box.bottom - window.innerHeight, box.top));
+  }, [m.open]); // eslint-disable-line react-hooks/exhaustive-deps
+  const open = () => {
+    m.openAt('first');
+    onActive(true);
+  };
+  const onKey = (e: KeyboardEvent) => {
+    // The menu that holds this one must not act on the same key.
+    e.stopPropagation();
+    if (e.key === 'ArrowLeft' || e.key === 'Escape') {
+      e.preventDefault();
+      m.close(true);
+      onActive(false);
+    } else if (e.key === 'Tab') closeAll(false);
+    else m.onMenuKey(e);
+  };
   return (
-    <ul ref={list} id={id} role="menu" aria-labelledby={labelledBy} aria-label={label} className={cx('dt--menu', !inline && 'dt--floating', !inline && `dt--floating--${align ?? 'end'}`)} onKeyDown={onKey}>
-      {items.map((item) => {
+    <>
+      <button
+        ref={m.trigger}
+        id={`${id}-trigger`}
+        type="button"
+        role="menuitem"
+        tabIndex={-1}
+        className={cx(className, m.open && 'dt--menu__item--open')}
+        aria-haspopup="menu"
+        aria-expanded={m.open}
+        aria-controls={m.open ? id : undefined}
+        aria-disabled={item.disabled || undefined}
+        onClick={() => !item.disabled && open()}
+        onKeyDown={(e) => {
+          if (e.key !== 'ArrowRight' || item.disabled) return;
+          e.preventDefault();
+          e.stopPropagation();
+          open();
+        }}
+      >
+        {leading}
+        <ChevronRight size={16} aria-hidden />
+      </button>
+      {m.open && (
+        <MenuList
+          id={id}
+          labelledBy={`${id}-trigger`}
+          items={item.items ?? []}
+          size={size}
+          list={m.list}
+          onKey={onKey}
+          close={closeAll}
+          className={cx('dt--floating dt--menu--sub', side === 'start' && 'dt--menu--sub-start')}
+          style={lift ? { marginBlockStart: -lift } : undefined}
+          inline
+        />
+      )}
+    </>
+  );
+}
+
+const HOVER_DELAY = 150;
+
+function MenuList({ id, labelledBy, label, items, size, align, list, onKey, close, inline = false, className: menuClass, style }: MenuProps & { id: string; labelledBy?: string; label?: string; list: RefObject<HTMLUListElement | null>; onKey: (e: KeyboardEvent) => void; close: (r: boolean) => void; inline?: boolean; className?: string; style?: CSSProperties }) {
+  const [submenu, setSubmenu] = useState<number | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const hasSubmenu = items.some((i) => i.items);
+  // When one item can have a check mark, every label leaves room for it, so the labels line up.
+  const hasChecks = items.some((i) => i.checked !== undefined);
+  return (
+    <ul ref={list} id={id} role="menu" aria-labelledby={labelledBy} aria-label={label} style={style} className={cx('dt--menu', !inline && 'dt--floating', !inline && `dt--floating--${align ?? 'end'}`, menuClass)} onKeyDown={onKey}>
+      {items.map((item, i) => {
         const className = cx('dt--menu__item', `dt--size-${size ?? 'md'}`, item.danger && 'dt--menu__item--danger');
         const select = () => {
           if (item.disabled) return;
           close(true);
           item.onSelect?.();
         };
+        const text = hasChecks ? (
+          <span className="dt--menu__label">
+            <span className="dt--menu__check">{item.checked && <Check size={16} aria-hidden />}</span>
+            {item.label}
+          </span>
+        ) : (
+          <span>{item.label}</span>
+        );
+        const hover = hasSubmenu
+          ? {
+              onPointerEnter: (e: PointerEvent) => {
+                if (e.pointerType !== 'mouse') return;
+                clearTimeout(timer.current);
+                timer.current = setTimeout(() => setSubmenu(item.items && !item.disabled ? i : null), HOVER_DELAY);
+              },
+              onPointerLeave: () => clearTimeout(timer.current),
+              onFocus: () => submenu !== null && submenu !== i && setSubmenu(null),
+            }
+          : undefined;
         return (
-          <li key={item.label} role="none" className={cx(item.divider && 'dt--menu__divider')}>
-            {item.href && !item.disabled ? (
+          <li key={item.label} role="none" className={cx(item.divider && 'dt--menu__divider', item.items && 'dt--menu__parent')} {...hover}>
+            {item.items ? (
+              <SubmenuItem item={item} className={className} leading={text} size={size} active={submenu === i} onActive={(on) => setSubmenu(on ? i : null)} closeAll={close} />
+            ) : item.href && !item.disabled ? (
               <a role="menuitem" tabIndex={-1} className={className} href={item.href} onClick={() => close(false)}>
-                {item.label}
+                {hasChecks ? text : item.label}
               </a>
             ) : (
-              <button type="button" role="menuitem" tabIndex={-1} className={className} aria-disabled={item.disabled || undefined} onClick={select}>
-                <span>{item.label}</span>
+              <button
+                type="button"
+                role={item.checked === undefined ? 'menuitem' : item.radio ? 'menuitemradio' : 'menuitemcheckbox'}
+                aria-checked={item.checked}
+                tabIndex={-1}
+                className={className}
+                aria-disabled={item.disabled || undefined}
+                onClick={select}
+              >
+                {text}
                 {item.shortcut && <kbd className="dt--menu__shortcut">{item.shortcut}</kbd>}
               </button>
             )}

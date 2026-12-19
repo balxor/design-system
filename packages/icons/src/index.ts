@@ -49,6 +49,8 @@ import {
   OctagonAlert as LucideOctagonAlert,
   PanelLeftClose as LucidePanelLeftClose,
   PanelLeftOpen as LucidePanelLeftOpen,
+  Pencil as LucidePencil,
+  Pin as LucidePin,
   Plus as LucidePlus,
   RefreshCw as LucideRefreshCw,
   Router as LucideRouter,
@@ -134,3 +136,5 @@ export const Inbox = dtrustIcon(LucideInbox, 'Inbox');
 export const Lock = dtrustIcon(LucideLock, 'Lock');
 export const SearchX = dtrustIcon(LucideSearchX, 'SearchX');
 export const Wrench = dtrustIcon(LucideWrench, 'Wrench');
+export const Pencil = dtrustIcon(LucidePencil, 'Pencil');
+export const Pin = dtrustIcon(LucidePin, 'Pin');

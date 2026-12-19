@@ -1,12 +1,12 @@
 ---
 id: PAT-002
 title: Save and collection patterns
-version: 1.3.0
+version: 1.4.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-20
 depends_on: [CON-002@1.5.0, DOC-004@1.4.0, QA-003@2.1.0]
-related: [FND-004, PAT-001, PAT-005]
+related: [CMP-017, FND-004, PAT-001, PAT-005]
 ---
 
 # Save and collection patterns
@@ -74,17 +74,17 @@ A collection shows many records. The component is chosen by the user's task, not
 | Read one record on its own, without column headers | Yes | No | No |
 | Use on mobile with reflowing layout | Yes | No | No |
 | Show badges, avatars or status indicators per record | Yes | Yes | No |
-| Edit one record at a time | No | Yes | No |
+| Edit one record, or one cell now and then | No | Yes | No |
 | Edit many cells across the data set frequently | No | No | Yes |
 | Work mainly with the keyboard | No | Yes | Yes |
 | Work with hierarchical data or nested headers | No | Partly | Yes |
 | Totals that update when values change | No | No | Yes |
 
-When two components fit, choose the one with the lower learning cost unless the user works with the collection every day, in which case choose the more efficient one.
+When two components fit, choose the one with the lower learning cost unless the user works with the collection every day, in which case choose the more efficient one. The data table (CMP-017) supports rows nested below a row and editing in single cells.
 
 ## Saved views
 
-A saved view stores how a user looks at a collection: filters, sort order, visible columns, column order, grouping and row size (FND-004). A collection that users filter or rearrange regularly offers saved views. The view selector sits above the collection and shows the name of the current view.
+A saved view stores how a user looks at a collection: filters, sort order, visible columns, column order, column widths, pinned columns, grouping and row size (FND-004). A collection that users filter or rearrange regularly offers saved views. The view selector sits above the collection and shows the name of the current view.
 
 | View | Set by | Who can change it |
 |---|---|---|

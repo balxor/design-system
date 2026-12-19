@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { fireEvent } from 'storybook/test';
 import { preview_MenuButton as MenuButton, preview_OverflowMenu as OverflowMenu, type MenuItem } from '../index';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -26,6 +28,50 @@ export const Default: Story = {
       <MenuButton label="Bulk actions" items={ITEMS} />
     </div>
   ),
+};
+
+const SEVERITIES = ['Critical', 'High', 'Medium', 'Low'];
+/** The menu is open in the story, so its submenu and check marks show in the visual tests. */
+export const Submenu: Story = {
+  render: () => (
+    <div style={{ minBlockSize: '22rem' }}>
+      <MenuButton
+        label="Alert actions"
+        items={[
+          { label: 'Assign to me' },
+          { label: 'Change severity', items: SEVERITIES.map((label) => ({ label, checked: label === 'High', radio: true })) },
+          { label: 'Export', items: [{ label: 'CSV' }, { label: 'JSON' }] },
+          { label: 'Close as false positive', danger: true, divider: true },
+        ]}
+      />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await fireEvent.click(canvas.getByRole('button', { name: 'Alert actions' }));
+    await fireEvent.click(canvas.getByRole('menuitem', { name: 'Change severity' }));
+  },
+};
+
+export const CheckMarks: Story = {
+  render: function Render() {
+    const [on, setOn] = useState({ acknowledged: true, resolved: false });
+    const [sort, setSort] = useState('Newest first');
+    return (
+      <div style={{ minBlockSize: '20rem' }}>
+        <MenuButton
+          label="View options"
+          items={[
+            { label: 'Show acknowledged alerts', checked: on.acknowledged, onSelect: () => setOn((v) => ({ ...v, acknowledged: !v.acknowledged })) },
+            { label: 'Show resolved alerts', checked: on.resolved, onSelect: () => setOn((v) => ({ ...v, resolved: !v.resolved })) },
+            ...['Newest first', 'Highest risk first'].map((label, i) => ({ label, checked: sort === label, radio: true, divider: i === 0, onSelect: () => setSort(label) })),
+          ]}
+        />
+      </div>
+    );
+  },
+  play: async ({ canvas }) => {
+    await fireEvent.click(canvas.getByRole('button', { name: 'View options' }));
+  },
 };
 
 export const Playground: Story = {};

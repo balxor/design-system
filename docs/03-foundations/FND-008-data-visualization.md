@@ -1,10 +1,10 @@
 ---
 id: FND-008
 title: Data visualization
-version: 1.4.1
+version: 1.4.2
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
+last_reviewed: 2026-12-20
 depends_on: [FND-001@1.5.0, FND-002@1.7.0, FND-003@1.5.0, FND-005@1.6.1, QA-001@1.6.0, QA-003@2.1.0]
 related: [CMP-017, CMP-019, CMP-022, CMP-036, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, ENG-002, FND-006, FND-007, GOV-003, GOV-004, PAT-001, PAT-004]
 ---
@@ -26,9 +26,9 @@ A chart answers one question that the user has, and its title states the answer 
 | How do values compare across categories? | Bar chart. Horizontal bars when category labels are long or there are more than about seven categories. |
 | How does a value change over time? | Line chart. Area chart when the volume under the line matters. Step chart for values that change at points in time, such as a configuration. |
 | What share does each part have of a whole? | Stacked bar chart. A donut chart only for five parts or fewer, with the total in the center. |
-| How are values distributed? | Histogram or box plot. |
+| How are values distributed? | Histogram or box plot (CMP-036). |
 | When is a value high across two dimensions, such as hour and day? | Heatmap, with sequential color and a legend of the color steps. |
-| How do two measures relate? | Scatter plot. Bubble chart when a third measure sets the size. |
+| How do two measures relate? | Scatter plot (CMP-036). Bubble chart when a third measure sets the size. |
 | How far is a value from its target or limit? | Meter or bullet chart. |
 | What is the trend in a small space, such as a table cell or a tile? | Sparkline, without axes, with the latest value as text next to it. |
 

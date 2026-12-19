@@ -1,11 +1,11 @@
 ---
 id: CMP-002
 title: Button
-version: 1.8.5
+version: 1.8.6
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-003, CMP-016, CON-002, DOC-004, ENG-002, FND-001, FND-003, GOV-004, PAT-002, PAT-005, QA-002, QA-003, REL-001]
 ---
 

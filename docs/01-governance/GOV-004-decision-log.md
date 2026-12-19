@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.66.0
+version: 1.67.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
@@ -815,6 +815,24 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Decision: the Design System Lead, Betha Morrison, releases version 0.4.0 of the five packages at once, without a prerelease. It adds the six components and five icons (FND-007). The heatmap (CMP-042) scrolls inside its frame below the `lg` breakpoint. No export is removed or renamed.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: none.
+
+### DEC-068 Ten features added to components in Preview
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: a review of the components found ten features that products for monitoring and security need and that seven components in Preview did not have. Betha asked for them on 2026-12-20.
+- Options: build each feature as a new component in Labs; add the features to the existing components in Preview.
+- Decision: the features are added to the existing components, as DEC-063 did for the specified variants. Each one is used only when the product asks for it, with one exception: the scroll buttons of the tabs appear on their own when the tabs do not fit.
+  - Data table (CMP-017): columns that the user resizes, reorders and pins; virtual rows for thousands of records; grouped and nested rows; editing in cells.
+  - Date picker (CMP-028): dates in the format of the user's locale, which replaces the limit to ISO dates of DEC-038, and a month variant.
+  - Chart (CMP-036): bars and lines in one chart with one shared axis, a range band, a scatter plot and a box plot.
+  - Tabs (CMP-010): icons, closable tabs and scroll buttons. Menu (CMP-023): submenus and items with a check mark. Tree view (CMP-035): selection of several nodes. Slider (CMP-051): a range with two handles.
+  - Two icons are added: `Pencil` and `Pin` (FND-007).
+  - One fault is corrected: the header of a right-aligned column in the data table is now right-aligned, as CMP-017 requires.
+  - The automated tests pass. The design review and the screen reader test of the new features by a person are open. The features are in Storybook and not yet used in a pilot.
+- Principle applied (DS-002): P5 Consistency.
+- Documents changed: CMP-001, CMP-010, CMP-017, CMP-023, CMP-028, CMP-035, CMP-036, CMP-051, FND-007, FND-008, PAT-002.
 
 ## Open decisions
 

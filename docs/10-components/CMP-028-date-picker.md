@@ -1,11 +1,11 @@
 ---
 id: CMP-028
 title: Date picker
-version: 1.5.5
+version: 1.6.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-004, CMP-022, CON-002, DOC-004, FND-003, GOV-004, PAT-006, PAT-007, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-004, CMP-022, CON-002, DOC-004, FND-003, GOV-004, PAT-006, PAT-007
 
 A date picker lets the user type a date or choose it from a calendar. It is used for dates the user knows or plans, such as a due date or a reporting period (PAT-006).
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-042. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-042. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037). The formats of the user's locale and the month variant were added with DEC-068. The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 
@@ -32,6 +32,16 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-042. The React component 
 | Simple | A text field without calendar, for dates the user knows by heart, such as a date of birth. |
 | Single | One date, typed or chosen in the calendar. |
 | Range | A start and an end date, in two linked fields and one calendar. |
+| Month | A whole month, such as a reporting month. The calendar shows the twelve months of a year. |
+
+Each variant can follow the locale of the user. The locale sets the order and separators of the date, the names of the months and weekdays, and the first day of the week. The calendar is always Gregorian. The product receives ISO dates (YYYY-MM-DD, or YYYY-MM for a month) in every locale.
+
+| Locale | Example | First day of the week |
+|---|---|---|
+| None | 2026-12-18 | Monday |
+| Indonesian, `id-ID` | 18/12/2026 | Sunday |
+| English (United States), `en-US` | 12/18/2026 | Sunday |
+| German, `de-DE` | 18.12.2026 | Monday |
 
 ## States
 
@@ -74,17 +84,18 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 
 ## Accessibility
 
-- The field accepts typed dates; the calendar is an aid, not the only way to enter a date. The first version accepts the ISO format YYYY-MM-DD, named in the helper text; locale formats follow when a product needs them (GOV-004 DEC-038).
+- The field accepts typed dates; the calendar is an aid, not the only way to enter a date. The helper text names the format: that of the locale, or YYYY-MM-DD when the product sets no locale. The field also accepts other separators, numbers without a leading zero, and the ISO format in every locale.
 - The calendar is a dialog with a grid; the selected date and today's date are announced.
 - The format is in the label or helper text, not only in the placeholder.
+- The names of months and weekdays carry the language of the locale, so a screen reader pronounces them correctly.
 
 Keyboard:
 
 | Key | Action |
 |---|---|
-| Arrow keys | Move one day or one week in the calendar |
-| Page Up, Page Down | Previous or next month |
-| Home, End | First or last day of the week |
+| Arrow keys | Move one day or one week in the calendar; one month or one row of months in the month variant |
+| Page Up, Page Down | Previous or next month; previous or next year in the month variant |
+| Home, End | First or last day of the week; January or December in the month variant |
 | Enter | Selects the focused date and closes the calendar |
 | Escape | Closes the calendar and returns focus to the field |
 

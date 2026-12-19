@@ -35,4 +35,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const Multiple: Story = {
+  render: function Render(args) {
+    const [ids, setIds] = useState(['h1', 'h4', 'h9', 'h12']);
+    return (
+      <div style={{ maxInlineSize: '20rem' }}>
+        <TreeView {...args} defaultExpanded={['dc', 'r4', 'office']} multiple selectedIds={ids} onSelectedIdsChange={setIds} />
+        <p>{ids.length} chosen</p>
+      </div>
+    );
+  },
+};
 export const Playground: Story = {};

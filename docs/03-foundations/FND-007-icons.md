@@ -1,12 +1,12 @@
 ---
 id: FND-007
 title: Icons
-version: 2.14.0
+version: 2.15.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
 depends_on: [FND-001@1.5.0, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0, ENG-002@1.21.2]
-related: [CMP-002, CMP-004, CMP-006, CMP-009, CMP-011, CMP-012, CMP-014, CMP-015, CMP-017, CMP-019, CMP-022, CMP-023, CMP-025, CMP-027, CMP-028, CMP-031, CMP-032, CMP-033, CMP-037, CMP-038, CMP-043, CMP-044, CMP-048, CMP-049, CMP-054, CMP-055, CON-001, GOV-004, PAT-004, QA-003]
+related: [CMP-002, CMP-004, CMP-006, CMP-009, CMP-011, CMP-012, CMP-014, CMP-015, CMP-017, CMP-019, CMP-022, CMP-023, CMP-025, CMP-027, CMP-028, CMP-031, CMP-032, CMP-033, CMP-035, CMP-037, CMP-038, CMP-043, CMP-044, CMP-048, CMP-049, CMP-054, CMP-055, CON-001, GOV-004, PAT-004, QA-003]
 ---
 
 # Icons
@@ -51,7 +51,9 @@ The package exports these icons:
 | `ArrowRight` | The whole tile is a link (CMP-019) |
 | `List`, `LayoutGrid` | Shows a collection as a list or as a grid (CMP-011) |
 | `Search` | Search field and the command palette trigger (CMP-009, CMP-025) |
-| `Check`, `Minus` | Selected and partly selected mark of a checkbox (CMP-006) |
+| `Check`, `Minus` | Selected and partly selected mark of a checkbox (CMP-006) and of a tree node (CMP-035). `Check` also marks the options that are on in a menu (CMP-023). |
+| `Pencil` | Edit the value of a table cell (CMP-017) |
+| `Pin` | Keep a table column in view (CMP-017) |
 | `OctagonAlert`, `TriangleAlert`, `Diamond`, `CircleArrowDown` | Critical, High, Medium and Low severity (CMP-027) |
 | `Calendar`, `ChevronLeft`, `ChevronRight` | Opens the calendar of a date picker and moves between months (CMP-028) |
 | `Bell` | Opens the notification panel from the UI shell header (CMP-037) |

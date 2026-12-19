@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight } from '@balxor/icons';
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode } from 'react';
+import { ChevronLeft, ChevronRight, X } from '@balxor/icons';
 import { OverflowMenu } from './Overlay';
 import { cx, useDtId, type ControlSize } from './util';
 
@@ -8,6 +8,10 @@ import { cx, useDtId, type ControlSize } from './util';
 export interface TabItem {
   id: string;
   label: string;
+  /** Shown before the label. Give every tab of the list an icon, or none. */
+  icon?: ComponentType<{ size?: number; 'aria-hidden'?: boolean }>;
+  /** Adds a close button, for tabs that the user opened. Needs onClose. */
+  closable?: boolean;
   disabled?: boolean;
   content: ReactNode;
 }
@@ -22,9 +26,11 @@ export interface TabsProps {
   onChange?: (id: string) => void;
   /** Automatic selects a tab when it gets focus. Manual waits for Enter or Space, for panels that load slowly. */
   activation?: 'automatic' | 'manual';
+  /** Called when the user closes a tab. The product removes the tab, or keeps it when the user cancels. */
+  onClose?: (id: string) => void;
 }
 
-export function Tabs({ label, tabs, variant = 'line', selectedId, defaultSelectedId, onChange, activation = 'automatic' }: TabsProps) {
+export function Tabs({ label, tabs, variant = 'line', selectedId, defaultSelectedId, onChange, activation = 'automatic', onClose }: TabsProps) {
   const id = useDtId('tabs');
   const firstEnabled = tabs.find((t) => !t.disabled)?.id ?? '';
   const [inner, setInner] = useState(defaultSelectedId ?? firstEnabled);
@@ -35,35 +41,133 @@ export function Tabs({ label, tabs, variant = 'line', selectedId, defaultSelecte
     onChange?.(tid);
   };
   const enabled = tabs.filter((t) => !t.disabled);
+  const focusTab = (tid: string) => list.current?.querySelector<HTMLElement>(`[data-tab="${tid}"]`)?.focus();
+
+  // When the product has removed a closed tab, focus goes to the next tab, or to the one before it at the end of the list.
+  const closing = useRef<{ id: string; next?: string } | null>(null);
+  const close = (t: TabItem) => {
+    if (!t.closable || t.disabled || !onClose) return;
+    const at = enabled.findIndex((x) => x.id === t.id);
+    closing.current = { id: t.id, next: (enabled[at + 1] ?? enabled[at - 1])?.id };
+    onClose(t.id);
+  };
+  useEffect(() => {
+    const c = closing.current;
+    if (!c || tabs.some((t) => t.id === c.id)) return;
+    closing.current = null;
+    if (!c.next) return;
+    if (c.id === current) select(c.next);
+    focusTab(c.next);
+  }, [tabs]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Scroll buttons appear only when the tabs do not fit.
+  const bar = useRef<HTMLDivElement>(null);
+  const [overflow, setOverflow] = useState(false);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const measure = () => {
+    const el = list.current;
+    if (!el || !bar.current) return;
+    setOverflow(el.scrollWidth > bar.current.clientWidth + 1);
+    setEdge({ start: el.scrollLeft <= 1, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 });
+  };
+  /** Brings the selected tab into view without moving the page. */
+  const reveal = () => {
+    const el = list.current;
+    const tab = el?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!el || !tab || el.scrollWidth <= el.clientWidth) return;
+    const start = tab.offsetLeft - el.offsetLeft;
+    const left = start < el.scrollLeft ? start : Math.max(el.scrollLeft, start + tab.offsetWidth - el.clientWidth);
+    if (left !== el.scrollLeft) el.scrollTo({ left, behavior: 'instant' });
+  };
+  // The bar changes with the window, and a tab changes when its font loads or when it is selected.
+  useLayoutEffect(() => {
+    measure();
+    if (!bar.current || !list.current || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      reveal();
+      measure();
+    });
+    [bar.current, list.current, ...list.current.children].forEach((el) => ro.observe(el));
+    return () => ro.disconnect();
+  }, [tabs]);
+  useLayoutEffect(() => {
+    reveal();
+    measure();
+  }, [current, overflow]);
+  const scroll = (by: 1 | -1) => {
+    const el = list.current;
+    if (el) el.scrollLeft += by * el.clientWidth * 0.75;
+  };
+
   const onKey = (e: KeyboardEvent) => {
     const at = enabled.findIndex((t) => t.id === (document.activeElement as HTMLElement)?.dataset.tab);
+    if (e.key === 'Delete' && enabled[at]) {
+      e.preventDefault();
+      close(enabled[at]);
+      return;
+    }
     const next = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: enabled.length - 1 }[e.key];
     if (next === undefined) return;
     e.preventDefault();
     const target = enabled[(next + enabled.length) % enabled.length];
-    list.current?.querySelector<HTMLElement>(`[data-tab="${target.id}"]`)?.focus();
+    focusTab(target.id);
     if (activation === 'automatic') select(target.id);
   };
+  const closable = !!onClose && tabs.some((t) => t.closable);
+  // Not in the tab order: the arrow keys already reach every tab.
+  const scrollButton = (by: 1 | -1, Icon: typeof ChevronLeft, disabled: boolean) => (
+    <button type="button" className="dt--tabs__scroll" aria-hidden tabIndex={-1} disabled={disabled} onClick={() => scroll(by)}>
+      <Icon size={16} aria-hidden />
+    </button>
+  );
   return (
     <div className={cx('dt--tabs', `dt--tabs--${variant}`)}>
-      <div ref={list} role="tablist" aria-label={label} className="dt--tabs__list" onKeyDown={onKey}>
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            id={`${id}-${t.id}`}
-            data-tab={t.id}
-            className="dt--tabs__tab"
-            aria-selected={t.id === current}
-            aria-controls={`${id}-${t.id}-panel`}
-            tabIndex={t.id === current ? 0 : -1}
-            disabled={t.disabled}
-            onClick={() => select(t.id)}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div ref={bar} className={cx('dt--tabs__bar', overflow && 'dt--tabs__bar--overflow')}>
+        {overflow && scrollButton(-1, ChevronLeft, edge.start)}
+        <div ref={list} role="tablist" aria-label={label} className="dt--tabs__list" onKeyDown={onKey} onScroll={measure}>
+          {tabs.map((t) => {
+            const closes = !!onClose && t.closable && !t.disabled;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                id={`${id}-${t.id}`}
+                data-tab={t.id}
+                className={cx('dt--tabs__tab', (t.icon || closes) && 'dt--tabs__tab--parts')}
+                aria-selected={t.id === current}
+                aria-controls={`${id}-${t.id}-panel`}
+                aria-describedby={closes ? `${id}-close` : undefined}
+                aria-keyshortcuts={closes ? 'Delete' : undefined}
+                tabIndex={t.id === current ? 0 : -1}
+                disabled={t.disabled}
+                onClick={() => select(t.id)}
+              >
+                {t.icon && <t.icon size={16} aria-hidden />}
+                {t.label}
+                {closes && (
+                  <span
+                    className="dt--tabs__close"
+                    title={`Close ${t.label}`}
+                    aria-hidden
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      close(t);
+                    }}
+                  >
+                    <X size={16} aria-hidden />
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        {overflow && scrollButton(1, ChevronRight, edge.end)}
+        {closable && (
+          <span id={`${id}-close`} hidden>
+            Press Delete to close the tab
+          </span>
+        )}
       </div>
       {tabs.map((t) => (
         <div key={t.id} role="tabpanel" id={`${id}-${t.id}-panel`} aria-labelledby={`${id}-${t.id}`} className="dt--tabs__panel" tabIndex={0} hidden={t.id !== current}>

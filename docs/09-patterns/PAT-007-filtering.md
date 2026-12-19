@@ -1,11 +1,11 @@
 ---
 id: PAT-007
 title: Filtering
-version: 1.1.1
+version: 1.1.2
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [PAT-002@1.3.0, DOC-004@1.4.0, QA-001@1.6.0]
+depends_on: [PAT-002@1.4.0, DOC-004@1.4.0, QA-001@1.6.0]
 related: [CMP-005, CMP-006, CMP-007, CMP-009, CMP-017, CMP-018, CMP-021, CMP-054, FND-008, GOV-004, PAT-001, PAT-004, PAT-006]
 ---
 

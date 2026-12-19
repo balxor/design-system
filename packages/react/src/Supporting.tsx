@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType, type DragEvent, type KeyboardEvent, type ReactNode } from 'react';
-import { ChevronDown, ChevronRight, Circle, CircleCheck, CircleDot, Copy, OctagonAlert, Upload, X } from '@balxor/icons';
+import { Check, ChevronDown, ChevronRight, Circle, CircleCheck, CircleDot, Copy, Minus, OctagonAlert, Upload, X } from '@balxor/icons';
 import { Button } from './Button';
 import { InlineLoading } from './Loading';
 import { cx, useDtId, type ControlSize } from './util';
@@ -308,7 +308,15 @@ export interface TreeViewProps {
   selectedId?: string;
   onSelect?: (node: TreeNode) => void;
   defaultExpanded?: string[];
+  /** Lets the user choose several nodes with checkboxes. Choosing a parent chooses everything below it. */
+  multiple?: boolean;
+  /** With `multiple`: the chosen nodes at the lowest level. A parent follows from its children. */
+  selectedIds?: string[];
+  onSelectedIdsChange?: (ids: string[]) => void;
 }
+
+/** The nodes at the lowest level that a choice of this node changes. A node whose children are not loaded counts as one. */
+const leavesOf = (node: TreeNode): string[] => (node.disabled ? [] : node.children?.length ? node.children.flatMap(leavesOf) : [node.id]);
 
 function visible(nodes: TreeNode[], expanded: string[], parent: string | null = null, out: Array<{ node: TreeNode; parent: string | null }> = []) {
   for (const node of nodes) {
@@ -318,7 +326,7 @@ function visible(nodes: TreeNode[], expanded: string[], parent: string | null = 
   return out;
 }
 
-export function TreeView({ label, nodes, selectedId, onSelect, defaultExpanded = [] }: TreeViewProps) {
+export function TreeView({ label, nodes, selectedId, onSelect, defaultExpanded = [], multiple = false, selectedIds = [], onSelectedIdsChange }: TreeViewProps) {
   const id = useDtId('tree');
   const [expanded, setExpanded] = useState<string[]>(defaultExpanded);
   const flat = visible(nodes, expanded);
@@ -330,7 +338,34 @@ export function TreeView({ label, nodes, selectedId, onSelect, defaultExpanded =
   };
   const toggle = (nid: string, open: boolean) => setExpanded(open ? [...expanded, nid] : expanded.filter((e) => e !== nid));
 
+  const chosen = new Set(selectedIds);
+  const stateOf = (node: TreeNode): boolean | 'mixed' => {
+    const leaves = leavesOf(node);
+    if (!leaves.length) return chosen.has(node.id);
+    const count = leaves.filter((l) => chosen.has(l)).length;
+    return count === leaves.length ? true : count > 0 && 'mixed';
+  };
+  const choose = (node: TreeNode) => {
+    if (node.disabled) return;
+    if (!multiple) {
+      onSelect?.(node);
+      return;
+    }
+    const leaves = leavesOf(node);
+    onSelectedIdsChange?.(stateOf(node) === true ? selectedIds.filter((s) => !leaves.includes(s)) : [...new Set([...selectedIds, ...leaves])]);
+  };
+  /** Chooses every node, or none when every node is chosen. */
+  const chooseAll = () => {
+    const leaves = nodes.flatMap(leavesOf);
+    onSelectedIdsChange?.(leaves.every((l) => chosen.has(l)) ? selectedIds.filter((s) => !leaves.includes(s)) : [...new Set([...selectedIds, ...leaves])]);
+  };
+
   const onKey = (e: KeyboardEvent) => {
+    if (multiple && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      chooseAll();
+      return;
+    }
     const at = flat.findIndex((f) => f.node.id === active);
     if (at < 0) return;
     const { node, parent } = flat[at];
@@ -359,7 +394,7 @@ export function TreeView({ label, nodes, selectedId, onSelect, defaultExpanded =
         break;
       case 'Enter':
       case ' ':
-        if (!node.disabled) onSelect?.(node);
+        choose(node);
         break;
       default:
         if (e.key.length === 1 && /\S/.test(e.key)) {
@@ -378,13 +413,15 @@ export function TreeView({ label, nodes, selectedId, onSelect, defaultExpanded =
       const hasKids = !!node.children?.length || node.loading;
       const isOpen = expanded.includes(node.id);
       const Icon = node.icon;
+      const state = multiple && stateOf(node);
       return (
         <li
           key={node.id}
           role="treeitem"
           data-node={node.id}
           aria-expanded={hasKids ? isOpen : undefined}
-          aria-selected={selectedId === node.id}
+          aria-selected={multiple ? undefined : selectedId === node.id}
+          aria-checked={multiple ? state : undefined}
           aria-disabled={node.disabled || undefined}
           aria-labelledby={`${id}-${node.id}`}
           tabIndex={active === node.id ? 0 : -1}
@@ -395,18 +432,23 @@ export function TreeView({ label, nodes, selectedId, onSelect, defaultExpanded =
           }}
         >
           <div
-            className={cx('dt--tree__row', selectedId === node.id && 'dt--tree__row--selected', node.disabled && 'dt--tree__row--disabled')}
+            className={cx('dt--tree__row', !multiple && selectedId === node.id && 'dt--tree__row--selected', node.disabled && 'dt--tree__row--disabled')}
             style={{ paddingInlineStart: `calc(${depth} * var(--dt-spacing-05) + var(--dt-spacing-03))` }}
             onClick={(e) => {
               e.stopPropagation();
               setActive(node.id);
               if (hasKids && (e.target as HTMLElement).closest('.dt--tree__toggle')) return toggle(node.id, !isOpen);
-              if (!node.disabled) onSelect?.(node);
+              choose(node);
             }}
           >
             <span className="dt--tree__toggle" aria-hidden onClick={(e) => (e.stopPropagation(), hasKids && toggle(node.id, !isOpen))}>
               {hasKids && <ChevronRight size={16} className={cx('dt--tree__chevron', isOpen && 'dt--tree__chevron--open')} />}
             </span>
+            {multiple && (
+              <span className={cx('dt--tree__check', state && 'dt--tree__check--on')} aria-hidden>
+                {state === 'mixed' ? <Minus /> : state && <Check />}
+              </span>
+            )}
             {Icon && <Icon size={16} aria-hidden className="dt--tree__icon" />}
             <span id={`${id}-${node.id}`} className="dt--tree__label" title={node.label}>
               {node.label}
@@ -429,7 +471,7 @@ export function TreeView({ label, nodes, selectedId, onSelect, defaultExpanded =
     });
 
   return (
-    <ul ref={ref} role="tree" aria-label={label} className="dt--tree" onKeyDown={onKey}>
+    <ul ref={ref} role="tree" aria-label={label} aria-multiselectable={multiple || undefined} className="dt--tree" onKeyDown={onKey}>
       {renderNodes(nodes, 0)}
     </ul>
   );

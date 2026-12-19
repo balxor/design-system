@@ -1,11 +1,11 @@
 ---
 id: CMP-036
 title: Chart
-version: 1.5.5
+version: 1.6.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, FND-008@1.4.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, FND-008@1.4.2, QA-001@1.6.0]
 related: [CMP-002, CMP-016, CMP-017, CMP-019, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-044, CON-002, CON-004, DOC-004, FND-003, GOV-004, PAT-001, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-002, CMP-016, CMP-017, CMP-019, CMP-038, CMP-039, CMP-040, CMP-041
 
 A chart shows how values compare across categories or change over time. It applies the data visualization rules in FND-008: the title states the insight, color comes from the data visualization tokens, every chart has a text summary and a table view, and the chart works with the keyboard. Dashboards place charts in tiles (CMP-019, PAT-001).
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-042. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-042. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037). The combination, scatter and box plot variants and the range band were added with DEC-068; the scatter plot and the box plot are exported as `preview_ScatterPlot` and `preview_BoxPlot`. The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 
@@ -38,8 +38,13 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-042. The React component 
 | Bar | Values across categories, starting at zero. Several series are grouped side by side. |
 | Stacked bar | Parts of a total across categories. The tooltip gives the total. |
 | Histogram | How values are distributed, such as requests by response time. One series; bars touch. |
+| Combination | Bars with one or more lines, such as new alerts as bars and closed alerts as a line. Every series has the same unit and uses the same axis (FND-008). |
+| Scatter plot | How two measures relate, with one point for each object, such as memory use and response time per host. Each series has its own color and its own shape. |
+| Box plot | How values are spread in each category: the median, the quartiles, the lowest and highest values, and outliers as separate circles. |
 
-Every variant can add:
+The line and step variants can add a range band: a shaded area between a low and a high value, such as the 50th to the 95th percentile around a median. The legend, the tooltip and the table name the band and its values.
+
+Every variant except the scatter plot and the box plot can add:
 
 - Thresholds: labeled dashed lines for a limit, such as an SLO, in the error or warning alert color.
 - Events: labeled vertical markers on the time axis, such as a deploy or an incident. The tooltip names the event.
@@ -54,6 +59,7 @@ The sparkline (CMP-039), meter (CMP-040), donut chart (CMP-041) and heatmap (CMP
 - Default
 - Span selected for zoom: the selected categories are highlighted
 - Hover and keyboard focus on a category: the band is highlighted and the tooltip lists every series
+- Hover and keyboard focus on a point of a scatter plot: the point grows and gets an outline, and the tooltip gives its name and both values
 - Legend item hover and focus: the other series fade to 30%
 - Legend item selected: only that series is shown; selecting it again shows all series
 - Table view
@@ -75,6 +81,8 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 | Zero line and grid lines | `border-strong-01`, `border-subtle-01` |
 | Hovered band | `layer-hover-01` |
 | Zoom selection | `highlight` |
+| Median of a box plot, outline of the active point | `text-primary` |
+| Edge of a line that crosses bars | `background` |
 | Thresholds | `data-viz-alert-01`, `data-viz-alert-02` |
 | Event markers | `border-strong-01`, `text-primary` |
 | Tooltip | `background-inverse`, `text-inverse` |
@@ -86,7 +94,7 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 ## Accessibility
 
 - The plot is an image with the title as its name and the summary as its description.
-- The plot takes focus. The arrow keys move between categories; the values of the focused category are shown in the tooltip and announced.
+- The plot takes focus. The arrow keys move between categories; the values of the focused category are shown in the tooltip and announced. In a scatter plot the arrow keys move between the points from left to right.
 - "View as table" shows the same data in a data table (CMP-017).
 - Legend items are toggle buttons with `aria-pressed`.
 
@@ -94,8 +102,8 @@ Keyboard:
 
 | Key | Action |
 |---|---|
-| Arrow Left, Arrow Right | Moves to the previous or next category |
-| Home, End | Moves to the first or last category |
+| Arrow Left, Arrow Right | Moves to the previous or next category, or point |
+| Home, End | Moves to the first or last category, or point |
 | Shift with Arrow Left or Arrow Right | Extends the span selected for zoom, when the product offers zoom |
 | Enter | Zooms to the selected span |
 | Escape | Hides the tooltip and clears the selection |

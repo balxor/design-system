@@ -1,11 +1,11 @@
 ---
 id: CMP-044
 title: Widget
-version: 1.2.5
+version: 1.2.6
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CMP-016@1.8.3, CMP-019@1.10.3, CMP-020@1.7.5, CMP-023@1.7.3, CON-003@1.10.3, FND-008@1.4.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CMP-016@1.8.4, CMP-019@1.10.4, CMP-020@1.7.6, CMP-023@1.8.0, CON-003@1.10.3, FND-008@1.4.2, QA-001@1.6.0]
 related: [CMP-036, CMP-038, CMP-043, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-007, GOV-004, PAT-004, QA-002, REL-001]
 ---
 

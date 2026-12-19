@@ -1,11 +1,11 @@
 ---
 id: CMP-017
 title: Data table
-version: 1.12.5
+version: 1.13.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-006, CMP-009, CMP-013, CMP-023, CON-002, ENG-002, FND-003, GOV-004, PAT-002, PAT-004, QA-002, QA-003, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-006, CMP-009, CMP-013, CMP-023, CON-002, ENG-002, FND-003, GOV-004
 
 A data table shows records in rows and columns so that the user can scan, compare and act on them. PAT-002 decides between a list, a table and a data grid.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The selectable, expandable, filterable and paginated variants, column settings and the sticky header are in Preview as `preview_DataTableAdvanced` (GOV-004, DEC-059). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The selectable, expandable, filterable and paginated variants, column settings and the sticky header are in Preview as `preview_DataTableAdvanced` (GOV-004, DEC-059). Columns that the user arranges, virtual rows, grouped and nested rows, and editing in cells were added to it with DEC-068. The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 
@@ -37,6 +37,13 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component 
 | With column settings | The user shows or hides columns. Columns the record cannot be read without stay shown. |
 | Paginated | Pagination (CMP-013) below the rows, for more rows than fit one screen. |
 | Sticky header | The rows scroll inside a fixed height and the header stays visible, for tables inside a dashboard widget. |
+| Resizable columns | The user drags the edge of a column header, or moves it with the arrow keys. The last column takes the space that is left. |
+| Columns in another order | The user moves columns up or down in the column settings. |
+| Pinned columns | Columns at the start of the table stay in view while the others scroll sideways. The product pins them, or the user does in the column settings. |
+| Virtual rows | For thousands of rows in a fixed height. Only the rows in view are in the page. Every row has the same height. |
+| Grouped | Rows with the same value in one column are placed under a heading with the number of rows. Each group can be collapsed. |
+| Nested | A row opens to show the rows below it, such as the interfaces of a device, in the same columns. |
+| Editable cells | The user changes a value in the cell, as text, a number or a choice from a list. For frequent editing of many cells, PAT-002 calls for a data grid. |
 | With saved views | A view selector above the toolbar (PAT-002). |
 
 ## States
@@ -44,6 +51,8 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component 
 - Row hover
 - Row selected
 - Sorted column, ascending or descending
+- Group or nested row open, or closed
+- Cell being edited, and cell with a value that cannot be saved
 - Loading (skeleton rows)
 - Empty
 - Error
@@ -58,7 +67,9 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component 
 
 Heights are control sizes (FND-004). `md` is the default. `lg` is for forms on public-facing screens and touch use; `sm` is for dense data screens. Row heights. A dense table may also use an extra small row of 24px, only on data screens where the user compares many rows.
 
-When the table is wider than its container, as on the small breakpoint (FND-004), the table scrolls horizontally inside the data table. The title, description and toolbar stay at the container width, and the page does not scroll sideways.
+When the table is wider than its container, as on the small breakpoint (FND-004), the table scrolls horizontally inside the data table. The title, description and toolbar stay at the container width, and the page does not scroll sideways. On the small breakpoint pinned columns scroll with the others, because they would cover them.
+
+When columns can be resized or pinned, and with virtual rows, each column has a fixed width: 160px unless the product sets another, and from 64px to 960px when the user changes it. A value that does not fit is cut off with an ellipsis and shown in full in a tooltip.
 
 ## Tokens
 
@@ -73,6 +84,10 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 | Sort and row icons | `icon-primary`, `icon-secondary` |
 | Selected row marker | `border-interactive` |
 | Selected row hover | `layer-selected-hover-01` |
+| Group heading | `layer-accent-01`, `text-secondary` |
+| Column edge | `border-strong-01`, `focus` |
+| Pinned column in the column settings | `background-selected` |
+| Editable cell, field and error | `field-hover-02`, `field-02`, `support-error`, `text-error` |
 | Batch action bar | `background-brand`, `button-primary`, `button-primary-hover`, `text-on-color`, `focus-inverse` |
 | Focus | `focus` |
 | Corner radius | `radius-none` (FND-004) |
@@ -86,7 +101,12 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 - Each row checkbox is named after the row, such as "Select host-sample-01". The header checkbox selects every row that matches the search, on all pages, and is mixed when only some are selected. The number selected is announced.
 - When a row is selected, the batch action bar replaces the toolbar. It is a region named "Batch actions" and ends with Cancel, which clears the selection.
 - The expand button is named after the row ("Show details of host-sample-01"), holds `aria-expanded` and controls the detail row below it.
-- A table with a sticky header is a scrollable region that takes focus, so it scrolls by keyboard.
+- A table with a sticky header, or with columns of a fixed width, is a scrollable region that takes focus, so it scrolls by keyboard.
+- The edge of a resizable column is a `separator` named after the column, with its width as the value.
+- In the column settings, each button names its column, such as "Move Host up". The new position is announced and focus stays on the button.
+- With virtual rows, `aria-rowcount` and `aria-rowindex` give the length of the whole table and the position of each row. The row that holds focus stays in the page when it scrolls out of view.
+- The button of a group or of a nested row holds `aria-expanded`. A nested row gives its level in hidden text.
+- An editable cell is a button that gives the value and the action: "40, edit CPU of host-sample-01". After saving or canceling, focus returns to it and the change is announced. An error is announced, and the field stays open.
 
 Keyboard:
 
@@ -94,11 +114,15 @@ Keyboard:
 |---|---|
 | Tab | Moves through the toolbar, the headers and the row controls in order |
 | Enter, Space | Sorts by the focused header, or activates a row control |
+| Left, Right on a column edge | Makes the column 16px narrower or wider |
+| Home, End on a column edge | Sets the smallest or largest width |
+| Enter in a cell field | Saves the value. Leaving the field also saves it. |
+| Esc in a cell field | Closes the field without saving |
 
 ## Content
 
 - Column headers are short nouns. Units go in the header: "Value (IDR)".
-- Numbers are right-aligned; text is left-aligned.
+- Numbers are right-aligned, with their header; text is left-aligned.
 
 ## Related rules
 

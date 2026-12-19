@@ -83,6 +83,7 @@ The table lists every component that `@balxor/react` exports, with its specifica
 | CMP-029 Number input, CMP-028 Date picker, CMP-030 Form | Preview | `@balxor/react` | `preview_NumberInput`, `preview_DatePicker`, `preview_Form`, `preview_FormGroup` |
 | CMP-015 Notification banner, CMP-037 Notification panel | Preview | `@balxor/react` | `preview_Banner`, `preview_NotificationPanel` |
 | CMP-036 Chart | Preview | `@balxor/react` | `preview_Chart` |
+| CMP-036 Chart | Preview | `@balxor/react` | `preview_ScatterPlot`, `preview_BoxPlot` |
 | CMP-020 Modal, CMP-021 Side panel, CMP-022 Popover, tooltip and toggletip, CMP-023 Menu | Preview | `@balxor/react` | `preview_Modal`, `preview_SidePanel`, `preview_Tooltip`, `preview_Toggletip`, `preview_Popover`, `preview_OverflowMenu`, `preview_MenuButton` |
 | CMP-010 Tabs, CMP-012 Breadcrumb, CMP-013 Pagination | Preview | `@balxor/react` | `preview_Tabs`, `preview_Breadcrumb`, `preview_Pagination` |
 | CMP-024 Accordion, CMP-032 Progress indicator, CMP-033 Code snippet, CMP-034 Structured list, CMP-035 Tree view, CMP-031 File uploader | Preview | `@balxor/react` | `preview_Accordion`, `preview_ProgressIndicator`, `preview_CodeSnippet`, `preview_PropertyList`, `preview_StructuredList`, `preview_TreeView`, `preview_FileUploader`, `preview_formatFileSize` |
@@ -96,7 +97,7 @@ The table lists every component that `@balxor/react` exports, with its specifica
 | CMP-048 Service map, CMP-049 Network topology | Preview | `@balxor/react` | `preview_ServiceMap`, `preview_NetworkTopology` |
 | CMP-050 Uptime bar | Preview | `@balxor/react` | `preview_UptimeBar`, `preview_UptimeLegend` |
 | CMP-017 Data table | Preview | `@balxor/react` | `preview_DataTableAdvanced` |
-| CMP-015 Notification toast, CMP-004 Text input text area, CMP-051 Slider | Preview | `@balxor/react` | `preview_ToastProvider`, `preview_useToast`, `preview_TextArea`, `preview_Slider` |
+| CMP-015 Notification toast, CMP-004 Text input text area, CMP-051 Slider | Preview | `@balxor/react` | `preview_ToastProvider`, `preview_useToast`, `preview_TextArea`, `preview_Slider`, `preview_RangeSlider` |
 | CMP-014 UI shell user menu | Preview | `@balxor/react` | `preview_HeaderUserMenu` |
 | CMP-005 Select and dropdown dropdown variant | Preview | `@balxor/react` | `preview_Dropdown` |
 | CMP-016 Loading indicators variant for a region or a page | Preview | `@balxor/react` | `preview_Loading` |

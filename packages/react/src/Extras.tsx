@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode, type TextareaHTMLAttributes } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { CircleCheck, CircleX, Info, TriangleAlert, X } from '@balxor/icons';
 import { cx, useDtId } from './util';
 import type { NotificationKind } from './Notification';
@@ -300,6 +300,159 @@ export function Slider({ label, min, max, step = 1, value, defaultValue, onChang
       {invalid && (
         <div className="dt--error-text" id={`${id}-error`}>
           {`Enter a value from ${formatValue(min)} to ${formatValue(max)}.`}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export interface RangeSliderProps {
+  label: string;
+  min: number;
+  max: number;
+  step?: number;
+  /** The lower and the upper value. */
+  value?: [number, number];
+  defaultValue?: [number, number];
+  onChange?: (value: [number, number]) => void;
+  /** Writes a value for people, such as "70%". */
+  formatValue?: (value: number) => string;
+  helperText?: ReactNode;
+  disabled?: boolean;
+  /** Hides the number fields. Leave them shown when the exact values matter. */
+  hideInputs?: boolean;
+}
+
+const ENDS = ['from', 'to'] as const;
+
+/** Slider with two handles, for a range such as 20 to 80 percent. */
+export function RangeSlider({ label, min, max, step = 1, value, defaultValue, onChange, formatValue = String, helperText, disabled = false, hideInputs = false }: RangeSliderProps) {
+  const id = useDtId('range');
+  const [inner, setInner] = useState<[number, number]>(defaultValue ?? [min, max]);
+  const current = value ?? inner;
+  const [drafts, setDrafts] = useState<[string | null, string | null]>([null, null]);
+  const track = useRef<HTMLDivElement>(null);
+  const dragging = useRef<0 | 1 | null>(null);
+  // Each handle stops at the other one.
+  const limits = (end: 0 | 1): [number, number] => (end === 0 ? [min, current[1]] : [current[0], max]);
+  const set = (end: 0 | 1, v: number) => {
+    const [low, high] = limits(end);
+    const snapped = Number((Math.round((v - min) / step) * step + min).toPrecision(12));
+    const next: [number, number] = [...current];
+    next[end] = Math.min(high, Math.max(low, snapped));
+    if (next[end] === current[end]) return;
+    if (value === undefined) setInner(next);
+    onChange?.(next);
+  };
+  const setDraft = (end: 0 | 1, text: string | null) => setDrafts((d) => (end === 0 ? [text, d[1]] : [d[0], text]));
+  const invalidAt = (end: 0 | 1) => {
+    const text = drafts[end];
+    const [low, high] = limits(end);
+    return text !== null && (text.trim() === '' || Number.isNaN(Number(text)) || Number(text) < low || Number(text) > high);
+  };
+  const wrong = ([0, 1] as const).find(invalidAt);
+  const pct = (v: number) => ((v - min) / (max - min)) * 100;
+  const valueAt = (x: number) => {
+    const box = track.current!.getBoundingClientRect();
+    return min + ((x - box.left) / (box.width || 1)) * (max - min);
+  };
+  // A press on the track moves the nearest handle. The handles themselves are native inputs.
+  const onPress = (e: PointerEvent<HTMLDivElement>) => {
+    if (disabled || e.target !== e.currentTarget) return;
+    e.preventDefault();
+    const v = valueAt(e.clientX);
+    const end = Math.abs(v - current[0]) < Math.abs(v - current[1]) || (current[0] === current[1] && v < current[0]) ? 0 : 1;
+    dragging.current = end;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    e.currentTarget.querySelectorAll<HTMLElement>('input')[end]?.focus();
+    setDraft(end, null);
+    set(end, v);
+  };
+  const release = () => {
+    dragging.current = null;
+  };
+  const field = (end: 0 | 1) => (
+    <input
+      type="number"
+      className={cx('dt--input dt--slider__input', invalidAt(end) && 'dt--slider__input--invalid')}
+      min={limits(end)[0]}
+      max={limits(end)[1]}
+      step={step}
+      value={drafts[end] ?? String(current[end])}
+      disabled={disabled}
+      aria-label={`${label}, ${ENDS[end]}`}
+      aria-invalid={invalidAt(end) || undefined}
+      aria-describedby={invalidAt(end) ? `${id}-error` : undefined}
+      onChange={(e) => {
+        const text = e.target.value;
+        setDraft(end, text);
+        const [low, high] = limits(end);
+        if (text.trim() !== '' && Number(text) >= low && Number(text) <= high) set(end, Number(text));
+      }}
+      onBlur={() => !invalidAt(end) && setDraft(end, null)}
+    />
+  );
+  return (
+    <div role="group" aria-labelledby={`${id}-label`} aria-describedby={helperText ? `${id}-helper` : undefined} className={cx('dt--slider', disabled && 'dt--slider--disabled')}>
+      <span className="dt--label" id={`${id}-label`}>
+        {label}
+      </span>
+      <div className="dt--slider__row dt--slider__row--range">
+        <div className="dt--slider__scale">
+          <span className="dt--slider__limit" aria-hidden>
+            {formatValue(min)}
+          </span>
+          <div
+            ref={track}
+            className="dt--slider__track"
+            style={{ '--slider-from': `${pct(current[0])}%`, '--slider-to': `${pct(current[1])}%` } as CSSProperties}
+            onPointerDown={onPress}
+            onPointerMove={(e) => dragging.current !== null && set(dragging.current, valueAt(e.clientX))}
+            onPointerUp={release}
+            onPointerCancel={release}
+          >
+            {([0, 1] as const).map((end) => (
+              <input
+                key={end}
+                type="range"
+                // Where both handles meet at the far end, the lower one is on top, because only it can move.
+                className={cx('dt--slider__range dt--slider__range--multi', end === 0 && pct(current[0]) > 50 && 'dt--slider__range--top')}
+                min={min}
+                max={max}
+                step={step}
+                value={current[end]}
+                disabled={disabled}
+                aria-label={`${label}, ${ENDS[end]}`}
+                aria-valuetext={formatValue(current[end])}
+                onChange={(e) => {
+                  setDraft(end, null);
+                  set(end, Number(e.target.value));
+                }}
+              />
+            ))}
+          </div>
+          <span className="dt--slider__limit" aria-hidden>
+            {formatValue(max)}
+          </span>
+        </div>
+        {!hideInputs && (
+          <div className="dt--slider__fields">
+            {field(0)}
+            <span className="dt--slider__limit" aria-hidden>
+              to
+            </span>
+            {field(1)}
+          </div>
+        )}
+      </div>
+      {helperText && (
+        <div className="dt--helper" id={`${id}-helper`}>
+          {helperText}
+        </div>
+      )}
+      {wrong !== undefined && (
+        <div className="dt--error-text" id={`${id}-error`}>
+          {`Enter a value from ${formatValue(limits(wrong)[0])} to ${formatValue(limits(wrong)[1])}.`}
         </div>
       )}
     </div>

@@ -2,7 +2,7 @@
   "$description": "Component tokens for the button component (CMP-002), one group per theme. Only this component uses them (FND-001).",
   "$extensions": {
     "dtrust": {
-      "document": "CMP-002@1.8.5"
+      "document": "CMP-002@1.8.6"
     }
   },
   "white": {

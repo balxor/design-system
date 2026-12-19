@@ -1,11 +1,11 @@
 ---
 id: CMP-008
 title: Toggle
-version: 1.4.5
+version: 1.4.6
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-006, CON-002, FND-003, GOV-004, PAT-003, PAT-010, QA-002, REL-001]
 ---
 

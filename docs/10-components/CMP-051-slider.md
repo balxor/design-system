@@ -1,11 +1,11 @@
 ---
 id: CMP-051
 title: Slider
-version: 1.2.5
+version: 1.3.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CMP-004@1.11.3, CON-003@1.10.3, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CMP-004@1.11.4, CON-003@1.10.3, QA-001@1.6.0]
 related: [CMP-003, CMP-040, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, GOV-004, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-003, CMP-040, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005
 
 A slider sets one number within a range, such as an alert threshold, a sample rate or a retention period, when the position in the range matters more than an exact value. A number field next to the slider takes an exact value. When the user only types a number, use a number input (CMP-004). A meter (CMP-040) shows a value and cannot be changed.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-059. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037) or the Service health pilot (DEC-053). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-059. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037) or the Service health pilot (DEC-053). The range variant was added with DEC-068 as `preview_RangeSlider`. The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 
@@ -33,6 +33,7 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-059. The React component 
 |---|---|
 | With number field | The default. The user drags the handle or types the value. |
 | Without number field | When an approximate value is enough, such as a sample rate. The value is still read by screen readers. |
+| Range | Two handles set the lowest and the highest value of a range, such as a risk score from 60 to 90. With or without number fields. |
 
 ## States
 
@@ -40,10 +41,11 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-059. The React component 
 - Dragging
 - Disabled
 - Invalid: the number field holds a value outside the range; the slider keeps the last valid value
+- Range: a handle stops at the other handle, so the lower value is never above the upper value
 
 ## Sizes
 
-One size. The track takes the space left in the row, with a minimum width; the number field has a fixed width.
+One size. The track takes the space left in the row, with a minimum width; the number field has a fixed width. On the small breakpoint (FND-004) the two number fields of a range are below the track.
 
 ## Tokens
 
@@ -66,6 +68,7 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 
 - The slider is a native range input and the number field a native number input. Both are named by the visible label.
 - The slider gives its value in words through `aria-valuetext`, such as "70%", so the unit is read.
+- A range is a group named by the visible label. Its controls are named "Risk score, from" and "Risk score, to". A press on the track moves the nearest handle.
 - A value outside the range in the number field sets `aria-invalid` and shows the error "Enter a value from 50% to 90%."
 - In forced colors mode the browser draws the slider.
 

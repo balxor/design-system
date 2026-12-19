@@ -1,11 +1,11 @@
 ---
 id: CMP-046
 title: Log viewer
-version: 1.2.5
+version: 1.2.6
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CMP-023@1.7.3, CMP-033@1.4.5, CON-003@1.10.3, FND-002@1.7.0, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CMP-023@1.8.0, CMP-033@1.4.6, CON-003@1.10.3, FND-002@1.7.0, QA-001@1.6.0]
 related: [CMP-002, CMP-017, CMP-038, CMP-045, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, FND-007, GOV-004, PAT-007, PAT-011, QA-002, REL-001]
 ---
 

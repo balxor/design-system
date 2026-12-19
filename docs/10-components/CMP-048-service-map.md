@@ -1,11 +1,11 @@
 ---
 id: CMP-048
 title: Service map
-version: 1.5.5
+version: 1.5.6
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CMP-017@1.12.5, CON-003@1.10.3, FND-008@1.4.1, PAT-001@1.5.0, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CMP-017@1.13.0, CON-003@1.10.3, FND-008@1.4.2, PAT-001@1.5.0, QA-001@1.6.0]
 related: [CMP-002, CMP-036, CMP-047, CON-002, CON-004, DOC-004, ENG-002, FND-002, FND-003, FND-004, FND-007, GOV-004, QA-002, REL-001]
 ---
 

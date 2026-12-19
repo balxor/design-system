@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Calendar, ChevronLeft, ChevronRight, CircleX, Minus, Plus } from '@balxor/icons';
 import { InlineNotification } from './Notification';
 import { cx, useDtId, type ControlSize } from './util';
@@ -164,7 +164,7 @@ export function NumberInput({
   );
 }
 
-// CMP-028 Date picker. Dates are ISO strings, "2026-12-15". Typed dates use the same format, which the label or helper text states.
+// CMP-028 Date picker. Values are ISO strings, "2026-12-15" or "2026-12" for a month. The field shows and reads them in the format of the locale.
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const toIso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -180,21 +180,76 @@ const addMonths = (d: Date, n: number) => {
   const last = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
   return new Date(target.getFullYear(), target.getMonth(), Math.min(d.getDate(), last));
 };
-const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
-const WEEKDAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+/** How one locale writes a date and starts its week. Without a locale, dates are written as YYYY-MM-DD and weeks start on Monday. */
+interface DateFormat {
+  /** Order of the parts and the characters between them, such as day "/" month "/" year. */
+  parts: { type: 'year' | 'month' | 'day' | 'literal'; value: string }[];
+  /** BCP 47 tag for the names of months and days. */
+  tag: string;
+  /** 0 is Sunday. */
+  firstDay: number;
+}
+
+function dateFormat(locale: string | undefined, month: boolean): DateFormat {
+  if (!locale) {
+    const iso = ['year', '-', 'month', '-', 'day'].slice(0, month ? 3 : 5);
+    return { tag: 'en-GB', firstDay: 1, parts: iso.map((v) => (v === '-' ? { type: 'literal', value: v } : { type: v as 'year', value: '' })) };
+  }
+  // The calendar picks days of the Gregorian calendar and the field takes the digits 0 to 9.
+  const tag = new Intl.Locale(locale, { calendar: 'gregory', numberingSystem: 'latn' }).toString();
+  const parts = new Intl.DateTimeFormat(tag, { year: 'numeric', month: '2-digit', day: month ? undefined : '2-digit' })
+    .formatToParts(new Date(2026, 11, 15))
+    .filter((p) => ['year', 'month', 'day', 'literal'].includes(p.type)) as DateFormat['parts'];
+  return { tag, parts, firstDay: firstDayOf(locale) };
+}
+
+/** Intl gives the first day of the week in some browsers only. The regions below start on Sunday or Saturday; most others on Monday. */
+function firstDayOf(locale: string) {
+  const l = new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } };
+  const info = l.getWeekInfo?.() ?? l.weekInfo;
+  if (info) return info.firstDay % 7;
+  const region = l.maximize().region ?? '';
+  if (['US', 'CA', 'MX', 'BR', 'JP', 'KR', 'TW', 'HK', 'IN', 'ID', 'PH', 'TH', 'SG', 'IL', 'SA', 'ZA'].includes(region)) return 0;
+  return ['AE', 'EG', 'IR', 'DZ', 'IQ', 'JO', 'KW', 'QA', 'SY'].includes(region) ? 6 : 1;
+}
+
+const LETTERS = { year: 'YYYY', month: 'MM', day: 'DD' };
+/** The format in letters, such as "DD/MM/YYYY". */
+const formatName = (f: DateFormat) => f.parts.map((p) => (p.type === 'literal' ? p.value : LETTERS[p.type])).join('');
+/** Writes an ISO date, or an ISO month, in the format. */
+const write = (iso: string, f: DateFormat) => {
+  const [year, month, day] = iso.split('-');
+  if (!year || !month) return iso;
+  return f.parts.map((p) => (p.type === 'literal' ? p.value : { year, month, day: day ?? '' }[p.type])).join('');
+};
+/** Reads a typed date. Any character between the numbers is accepted, and so is the ISO format. */
+const read = (text: string, f: DateFormat, month: boolean): string | null => {
+  const t = text.trim();
+  const iso = month ? `${t}-01` : t;
+  if (fromIso(iso)) return t;
+  const numbers = t.split(/\D+/).filter(Boolean);
+  const order = f.parts.filter((p) => p.type !== 'literal').map((p) => p.type);
+  if (numbers.length !== order.length) return null;
+  const got = Object.fromEntries(order.map((o, i) => [o, numbers[i]])) as Record<string, string>;
+  if (got.year.length !== 4) return null;
+  const full = `${got.year}-${got.month.padStart(2, '0')}-${(got.day ?? '1').padStart(2, '0')}`;
+  return fromIso(full) ? (month ? full.slice(0, 7) : full) : null;
+};
 
 export interface DatePickerProps {
   label: string;
-  /** Simple: a field only. Single: one date with a calendar. Range: start and end dates. */
-  variant?: 'simple' | 'single' | 'range';
-  /** ISO date, or for a range the start date. */
+  /** Simple: a field only. Single: one date with a calendar. Range: start and end dates. Month: a whole month. */
+  variant?: 'simple' | 'single' | 'range' | 'month';
+  /** Locale of the user, such as "id-ID". It sets how dates are written and typed, the names of months and days, and the first day of the week. Values stay ISO. */
+  locale?: string;
+  /** ISO date, or for a range the start date. A month is "2026-12". */
   value?: string;
   /** End date of a range. */
   endValue?: string;
   defaultValue?: string;
   defaultEndValue?: string;
   onChange?: (value: string, endValue?: string) => void;
-  /** Earliest and latest allowed dates, ISO. */
+  /** Earliest and latest allowed dates or months, ISO. */
   min?: string;
   max?: string;
   helperText?: ReactNode;
@@ -209,6 +264,7 @@ export interface DatePickerProps {
 export function DatePicker({
   label,
   variant = 'single',
+  locale,
   value,
   endValue,
   defaultValue = '',
@@ -216,7 +272,7 @@ export function DatePicker({
   onChange,
   min,
   max,
-  helperText = 'Format: YYYY-MM-DD',
+  helperText,
   invalidText,
   size = 'md',
   disabled = false,
@@ -225,24 +281,32 @@ export function DatePicker({
 }: DatePickerProps) {
   const id = useDtId('date');
   const range = variant === 'range';
+  const month = variant === 'month';
+  const format = useMemo(() => dateFormat(locale, month), [locale, month]);
+  const formatLetters = formatName(format);
+  const helper = helperText === undefined ? `Format: ${formatLetters}` : helperText;
+  const dateOf = (iso: string) => fromIso(month ? `${iso}-01` : iso);
   const [innerStart, setInnerStart] = useState(defaultValue);
   const [innerEnd, setInnerEnd] = useState(defaultEndValue);
   const start = value ?? innerStart;
   const end = endValue ?? innerEnd;
-  const [startText, setStartText] = useState(start);
-  const [endText, setEndText] = useState(end);
+  const [startText, setStartText] = useState(write(start, format));
+  const [endText, setEndText] = useState(write(end, format));
   const [error, setError] = useState<string>();
   const [open, setOpen] = useState(false);
   const [picking, setPicking] = useState<'start' | 'end'>('start');
   const trigger = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => setStartText(start), [start]);
-  useEffect(() => setEndText(end), [end]);
+  useEffect(() => setStartText(write(start, format)), [start, format]);
+  useEffect(() => setEndText(write(end, format)), [end, format]);
 
   const todayDate = (today && fromIso(today)) || new Date();
-  const minDate = min ? fromIso(min) : null;
-  const maxDate = max ? fromIso(max) : null;
-  const allowed = (d: Date) => (!minDate || d >= minDate) && (!maxDate || d <= maxDate);
+  const minDate = min ? fromIso(month ? `${min.slice(0, 7)}-01` : min) : null;
+  const maxDate = max ? fromIso(month ? `${max.slice(0, 7)}-01` : max) : null;
+  const allowed = (day: Date) => {
+    const d = month ? new Date(day.getFullYear(), day.getMonth(), 1) : day;
+    return (!minDate || d >= minDate) && (!maxDate || d <= maxDate);
+  };
 
   const commit = (s: string, e?: string) => {
     if (value === undefined) setInnerStart(s);
@@ -250,25 +314,42 @@ export function DatePicker({
     onChange?.(s, range ? e : undefined);
   };
 
-  const check = (s: string, e: string) => {
+  const thing = month ? 'a month' : 'a date';
+  const limit = (iso: string) => write(month ? iso.slice(0, 7) : iso, format);
+  /** The dates as ISO, or the message for the first problem. */
+  const check = (s: string, e: string): { values: string[] } | { problem: string } => {
+    const values: string[] = [];
     for (const t of range ? [s, e] : [s]) {
-      if (!t) continue;
-      const d = fromIso(t);
-      if (!d) return 'Enter a date as YYYY-MM-DD';
-      if (!allowed(d)) return min && max ? `Enter a date from ${min} to ${max}` : min ? `Enter a date on or after ${min}` : `Enter a date on or before ${max}`;
+      if (!t.trim()) {
+        values.push('');
+        continue;
+      }
+      const iso = read(t, format, month);
+      if (!iso) return { problem: `Enter ${thing} as ${formatLetters}` };
+      if (!allowed(dateOf(iso)!)) {
+        return { problem: min && max ? `Enter ${thing} from ${limit(min)} to ${limit(max)}` : min ? `Enter ${thing} on or after ${limit(min)}` : `Enter ${thing} on or before ${limit(max!)}` };
+      }
+      values.push(iso);
     }
-    if (range && s && e && e < s) return 'The end date must be on or after the start date';
-    return undefined;
+    if (range && values[0] && values[1] && values[1] < values[0]) return { problem: 'The end date must be on or after the start date' };
+    return { values };
   };
 
   const validate = () => {
-    const problem = check(startText.trim(), endText.trim());
-    setError(problem);
-    if (!problem) commit(startText.trim(), endText.trim());
+    const result = check(startText, endText);
+    if ('problem' in result) {
+      setError(result.problem);
+      return;
+    }
+    setError(undefined);
+    commit(result.values[0], result.values[1] ?? '');
+    // A date typed in another form, such as 5/1/2027, is shown in the format of the field.
+    setStartText(write(result.values[0], format));
+    if (range) setEndText(write(result.values[1], format));
   };
 
   const select = (d: Date) => {
-    const iso = toIso(d);
+    const iso = month ? toIso(d).slice(0, 7) : toIso(d);
     if (!range) {
       setError(undefined);
       commit(iso);
@@ -304,13 +385,13 @@ export function DatePicker({
           id={fid}
           className={cx('dt--input', `dt--size-${size}`)}
           value={text}
-          placeholder="YYYY-MM-DD"
+          placeholder={formatLetters}
           onChange={(e) => (which === 'start' ? setStartText(e.target.value) : setEndText(e.target.value))}
           onBlur={validate}
           disabled={disabled}
           readOnly={readOnly}
           aria-invalid={shownError ? true : undefined}
-          aria-describedby={describedBy(id, helperText, shownError)}
+          aria-describedby={describedBy(id, helper, shownError)}
           autoComplete="off"
         />
       </div>
@@ -342,9 +423,25 @@ export function DatePicker({
           </button>
         )}
       </div>
-      <FieldMessages id={id} helperText={helperText} error={shownError} />
-      {open && (
+      <FieldMessages id={id} helperText={helper} error={shownError} />
+      {open && month && (
+        <MonthDialog
+          label={`Choose ${label.toLowerCase()}`}
+          tag={format.tag}
+          lang={locale}
+          initial={dateOf(start) ?? (allowed(todayDate) ? todayDate : minDate ?? todayDate)}
+          today={todayDate}
+          selected={dateOf(start)}
+          allowed={allowed}
+          onSelect={select}
+          onClose={close}
+        />
+      )}
+      {open && !month && (
         <CalendarDialog
+          tag={format.tag}
+          lang={locale}
+          firstDay={format.firstDay}
           label={`Choose ${label.toLowerCase()}`}
           initial={fromIso(picking === 'end' ? end || start : start) ?? (allowed(todayDate) ? todayDate : minDate ?? todayDate)}
           today={todayDate}
@@ -359,7 +456,20 @@ export function DatePicker({
   );
 }
 
-function CalendarDialog({ label, initial, today, start, end, allowed, onSelect, onClose }: { label: string; initial: Date; today: Date; start: Date | null; end: Date | null; allowed: (d: Date) => boolean; onSelect: (d: Date) => void; onClose: () => void }) {
+interface CalendarBaseProps {
+  label: string;
+  /** Locale for the names of months and days. */
+  tag: string;
+  /** Language of those names when it differs from the page. */
+  lang?: string;
+  initial: Date;
+  today: Date;
+  allowed: (d: Date) => boolean;
+  onSelect: (d: Date) => void;
+  onClose: () => void;
+}
+
+function CalendarDialog({ label, tag, lang, firstDay, initial, today, start, end, allowed, onSelect, onClose }: CalendarBaseProps & { firstDay: number; start: Date | null; end: Date | null }) {
   const [focus, setFocus] = useState(initial);
   const grid = useRef<HTMLTableElement>(null);
   const headingId = useDtId('calendar');
@@ -369,15 +479,20 @@ function CalendarDialog({ label, initial, today, start, end, allowed, onSelect, 
   }, [focus]);
 
   const first = new Date(focus.getFullYear(), focus.getMonth(), 1);
-  const offset = (first.getDay() + 6) % 7;
+  const offset = (first.getDay() + 7 - firstDay) % 7;
   const gridStart = addDays(first, -offset);
   const weeks = Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_, d) => addDays(gridStart, w * 7 + d)));
   const same = (a: Date | null, b: Date) => !!a && toIso(a) === toIso(b);
   const inRange = (d: Date) => !!start && !!end && d > start && d < end;
-  const monthName = focus.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  const monthName = focus.toLocaleDateString(tag, { month: 'long', year: 'numeric' });
+  // 4 January 1970 was a Sunday.
+  const weekdays = Array.from({ length: 7 }, (_, i) => {
+    const day = new Date(1970, 0, 4 + firstDay + i);
+    return { short: lang ? day.toLocaleDateString(tag, { weekday: 'short' }) : day.toLocaleDateString(tag, { weekday: 'long' }).slice(0, 2), long: day.toLocaleDateString(tag, { weekday: 'long' }) };
+  });
 
   const onKey = (e: KeyboardEvent) => {
-    const weekday = (focus.getDay() + 6) % 7;
+    const weekday = (focus.getDay() + 7 - firstDay) % 7;
     const moves: Record<string, () => Date> = {
       ArrowLeft: () => addDays(focus, -1),
       ArrowRight: () => addDays(focus, 1),
@@ -403,19 +518,19 @@ function CalendarDialog({ label, initial, today, start, end, allowed, onSelect, 
         <button type="button" className="dt--calendar__nav" aria-label="Previous month" onClick={() => setFocus(addMonths(focus, -1))}>
           <ChevronLeft size={16} aria-hidden />
         </button>
-        <span className="dt--calendar__month" id={headingId} aria-live="polite">
+        <span className="dt--calendar__month" id={headingId} lang={lang} aria-live="polite">
           {monthName}
         </span>
         <button type="button" className="dt--calendar__nav" aria-label="Next month" onClick={() => setFocus(addMonths(focus, 1))}>
           <ChevronRight size={16} aria-hidden />
         </button>
       </div>
-      <table className="dt--calendar__grid" role="grid" aria-labelledby={headingId} ref={grid}>
+      <table className="dt--calendar__grid" role="grid" aria-labelledby={headingId} lang={lang} ref={grid}>
         <thead>
           <tr>
-            {WEEKDAYS.map((d, i) => (
-              <th key={d} scope="col" abbr={WEEKDAY_NAMES[i]}>
-                {d}
+            {weekdays.map((d) => (
+              <th key={d.long} scope="col" abbr={d.long}>
+                {d.short}
               </th>
             ))}
           </tr>
@@ -433,7 +548,7 @@ function CalendarDialog({ label, initial, today, start, end, allowed, onSelect, 
                       type="button"
                       tabIndex={same(focus, d) ? 0 : -1}
                       className={cx('dt--calendar__day', outside && 'dt--calendar__day--outside', selected && 'dt--calendar__day--selected', inRange(d) && 'dt--calendar__day--range', same(today, d) && 'dt--calendar__day--today')}
-                      aria-label={d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (same(today, d) ? ', today' : '')}
+                      aria-label={d.toLocaleDateString(tag, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (same(today, d) && !lang ? ', today' : '')}
                       aria-current={same(today, d) ? 'date' : undefined}
                       disabled={!ok}
                       onClick={() => onSelect(d)}
@@ -448,6 +563,66 @@ function CalendarDialog({ label, initial, today, start, end, allowed, onSelect, 
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+function MonthDialog({ label, tag, lang, initial, today, selected, allowed, onSelect, onClose }: CalendarBaseProps & { selected: Date | null }) {
+  const [focus, setFocus] = useState(new Date(initial.getFullYear(), initial.getMonth(), 1));
+  const grid = useRef<HTMLDivElement>(null);
+  const headingId = useDtId('calendar');
+  useEffect(() => {
+    grid.current?.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus();
+  }, [focus]);
+  const year = focus.getFullYear();
+  const same = (a: Date | null, m: number) => !!a && a.getFullYear() === year && a.getMonth() === m;
+  const onKey = (e: KeyboardEvent) => {
+    const moves: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3, PageUp: -12, PageDown: 12, Home: -focus.getMonth(), End: 11 - focus.getMonth() };
+    if (e.key in moves) {
+      e.preventDefault();
+      setFocus(addMonths(focus, moves[e.key]));
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      onClose();
+    }
+  };
+  return (
+    <div className="dt--calendar" role="dialog" aria-modal="false" aria-label={label} onKeyDown={onKey}>
+      <div className="dt--calendar__header">
+        <button type="button" className="dt--calendar__nav" aria-label="Previous year" onClick={() => setFocus(addMonths(focus, -12))}>
+          <ChevronLeft size={16} aria-hidden />
+        </button>
+        <span className="dt--calendar__month" id={headingId} aria-live="polite">
+          {year}
+        </span>
+        <button type="button" className="dt--calendar__nav" aria-label="Next year" onClick={() => setFocus(addMonths(focus, 12))}>
+          <ChevronRight size={16} aria-hidden />
+        </button>
+      </div>
+      <div className="dt--calendar__months" role="grid" aria-labelledby={headingId} lang={lang} ref={grid}>
+        {[0, 3, 6, 9].map((row) => (
+          <div key={row} role="row">
+            {[row, row + 1, row + 2].map((m) => {
+              const d = new Date(year, m, 1);
+              return (
+                <div key={m} role="gridcell" aria-selected={same(selected, m) || undefined}>
+                  <button
+                    type="button"
+                    tabIndex={focus.getMonth() === m ? 0 : -1}
+                    className={cx('dt--calendar__day', same(selected, m) && 'dt--calendar__day--selected', same(today, m) && 'dt--calendar__day--today')}
+                    aria-label={d.toLocaleDateString(tag, { month: 'long', year: 'numeric' })}
+                    aria-current={same(today, m) ? 'date' : undefined}
+                    disabled={!allowed(d)}
+                    onClick={() => onSelect(d)}
+                  >
+                    {d.toLocaleDateString(tag, { month: 'short' })}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

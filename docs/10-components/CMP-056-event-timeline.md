@@ -1,11 +1,11 @@
 ---
 id: CMP-056
 title: Event timeline
-version: 1.0.2
+version: 1.0.3
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CON-003@1.10.3, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CON-003@1.10.3, QA-001@1.6.0]
 related: [CMP-027, CMP-036, CMP-046, CON-002, CON-004, DOC-004, FND-002, FND-003, FND-004, FND-005, FND-006, GOV-004, QA-002, REL-001]
 ---
 

@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_Button as Button, preview_Header as Header } from '../index';
 import {
   preview_HeaderUserMenu as HeaderUserMenu,
+  preview_RangeSlider as RangeSlider,
   preview_Slider as Slider,
   preview_TextArea as TextArea,
   preview_ToastProvider as ToastProvider,
@@ -64,6 +65,16 @@ export const Toast: Story = {
 };
 export const TextAreaField: Story = { name: 'Text area', render: () => <TextAreaDemo /> };
 export const SliderField: Story = { name: 'Slider', render: () => <SliderDemo /> };
+export const RangeSliderField: Story = {
+  name: 'Range slider',
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--dt-spacing-07)', maxInlineSize: '40rem' }}>
+      <RangeSlider label="Risk score" min={0} max={100} step={5} defaultValue={[60, 90]} helperText="Shows alerts with a risk score in this range." />
+      <RangeSlider label="CPU use" min={0} max={100} defaultValue={[20, 80]} formatValue={(x) => `${x}%`} hideInputs />
+      <RangeSlider label="Retention (days)" min={7} max={90} defaultValue={[14, 30]} disabled />
+    </div>
+  ),
+};
 export const UserMenu: Story = {
   name: 'Header user menu',
   render: () => (

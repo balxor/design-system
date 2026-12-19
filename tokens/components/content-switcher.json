@@ -2,7 +2,7 @@
   "$description": "Component tokens for the content switcher component (CMP-011), one group per theme. Only this component uses them (FND-001).",
   "$extensions": {
     "dtrust": {
-      "document": "CMP-011@2.8.3"
+      "document": "CMP-011@2.8.4"
     }
   },
   "white": {

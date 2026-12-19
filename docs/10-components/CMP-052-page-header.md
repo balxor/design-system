@@ -1,11 +1,11 @@
 ---
 id: CMP-052
 title: Page header
-version: 1.0.1
+version: 1.0.2
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CON-003@1.10.3, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CON-003@1.10.3, QA-001@1.6.0]
 related: [CMP-010, CMP-011, CMP-012, CMP-014, CMP-018, CMP-023, CMP-027, CMP-053, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, GOV-004, PAT-001, QA-002, QA-003, REL-001]
 ---
 

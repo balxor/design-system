@@ -1,11 +1,11 @@
 ---
 id: CMP-057
 title: Gantt schedule
-version: 1.0.1
+version: 1.0.2
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CON-003@1.10.3, QA-001@1.6.0]
+depends_on: [CMP-001@2.37.0, CON-003@1.10.3, QA-001@1.6.0]
 related: [CMP-011, CMP-021, CMP-047, CMP-055, CMP-056, CON-002, CON-004, DOC-004, FND-002, FND-003, FND-004, FND-005, GOV-004, PAT-001, QA-002, REL-001]
 ---
 

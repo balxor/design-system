@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight, Columns3 } from '@balxor/icons';
 import { Button } from './Button';
 import { Search } from './Fields';
@@ -6,11 +6,13 @@ import { SkeletonText } from './Loading';
 import { Pagination } from './Navigation';
 import { Popover } from './Overlay';
 import { Checkbox, CheckboxGroup } from './Selection';
+import { ColumnSettings, EditableCell, MAX_WIDTH, MIN_WIDTH, ResizeHandle, Spacer, type CellEditor, type DataTableColumnLayout } from './TableParts';
 import { sortRows, type DataTableHeader, type DataTableProps, type Direction } from './DataTable';
 import { cx, useDtId } from './util';
 
 // CMP-017 Data table, advanced variants: selectable with batch actions, expandable, filterable, column settings,
-// pagination and a sticky header. The default and sortable table stays in DataTable.tsx.
+// pagination, a sticky header, resizable, reorderable and pinned columns, virtual rows, grouped and nested rows, and
+// editing in cells. The default and sortable table stays in DataTable.tsx.
 
 export interface BatchAction {
   label: string;
@@ -23,6 +25,12 @@ export interface DataTableAdvancedHeader<Row> extends DataTableHeader<Row> {
   required?: boolean;
   /** Hidden until the user shows it in the column settings. */
   hiddenByDefault?: boolean;
+  /** Width in pixels when columns can be resized or pinned. Defaults to 160. */
+  width?: number;
+  /** Keeps the column in view at the start of the table while the other columns scroll sideways. */
+  pinned?: boolean;
+  /** Lets the user change the value in the cell. The table calls onCellEdit, and the product updates the row. */
+  edit?: CellEditor<Row>;
 }
 
 export interface DataTableAdvancedProps<Row extends { id: string }> extends Omit<DataTableProps<Row>, 'headers'> {
@@ -45,7 +53,35 @@ export interface DataTableAdvancedProps<Row extends { id: string }> extends Omit
   pageSizes?: number[];
   /** Keeps the header visible while the rows scroll inside this height, such as "24rem". */
   scrollHeight?: string;
+  /** Adds a handle to each column header that changes the column width. */
+  resizableColumns?: boolean;
+  /** Lets the user change the order of the columns in the column settings. */
+  reorderColumns?: boolean;
+  /** Lets the user pin columns in the column settings. */
+  pinColumns?: boolean;
+  /** The arrangement to start with, such as the one of a saved view (PAT-002). */
+  initialLayout?: DataTableColumnLayout[];
+  /** Called when the user changes the order, width, pinning or visibility of a column. */
+  onLayoutChange?: (layout: DataTableColumnLayout[]) => void;
+  /** Draws only the rows in view, for thousands of rows of one height. Needs scrollHeight. Not used with renderExpanded or pageSizes. */
+  virtual?: boolean;
+  /** Puts rows with the same value of this column under one heading that can be collapsed. Not used with pageSizes. */
+  groupBy?: keyof Row & string;
+  /** Returns the rows below a row, such as the interfaces of a device. */
+  getSubRows?: (row: Row) => Row[] | undefined;
+  /** Called when the user saves a cell that has `edit`. */
+  onCellEdit?: (row: Row, key: keyof Row & string, value: string) => void;
 }
+
+type Node<Row> = { row: Row; children: Node<Row>[] };
+type Item<Row> = { kind: 'group'; value: string; count: number; open: boolean } | { kind: 'row'; row: Row; level: number; children: number; open: boolean };
+
+const DEFAULT_WIDTH = 160;
+const CONTROL_WIDTH = 48; // control-size-lg
+const ROW_HEIGHT = { sm: 32, md: 40, lg: 48 };
+const OVERSCAN = 8;
+
+const layoutOf = <Row,>(h: DataTableAdvancedHeader<Row>): DataTableColumnLayout => ({ key: h.key, hidden: !!h.hiddenByDefault && !h.required, pinned: h.pinned, width: h.width });
 
 export function DataTableAdvanced<Row extends { id: string }>({
   title,
@@ -67,6 +103,15 @@ export function DataTableAdvanced<Row extends { id: string }>({
   columnSettings = false,
   pageSizes,
   scrollHeight,
+  resizableColumns = false,
+  reorderColumns = false,
+  pinColumns = false,
+  initialLayout,
+  onLayoutChange,
+  virtual = false,
+  groupBy,
+  getSubRows,
+  onCellEdit,
 }: DataTableAdvancedProps<Row>) {
   const id = useDtId('table');
   const [sort, setSort] = useState<{ key: string; direction: Direction }>(initialSort ?? { key: '', direction: 'none' });
@@ -79,31 +124,103 @@ export function DataTableAdvanced<Row extends { id: string }>({
   };
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState('');
-  const [hidden, setHidden] = useState<Set<string>>(() => new Set(headers.filter((h) => h.hiddenByDefault && !h.required).map((h) => h.key)));
+  const [stored, setStored] = useState<DataTableColumnLayout[]>(() => initialLayout ?? headers.map(layoutOf));
+  const [closedGroups, setClosedGroups] = useState<Set<string>>(new Set());
+  const [openRows, setOpenRows] = useState<Set<string>>(new Set());
+  const [editing, setEditing] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(pageSizes?.[0] ?? Number.POSITIVE_INFINITY);
 
-  const columns = headers.filter((h) => !hidden.has(h.key));
+  // The stored arrangement, without columns that are gone and with columns that are new. Pinned columns come first.
+  const layout = useMemo(() => {
+    const known = stored.filter((l) => headers.some((h) => h.key === l.key));
+    const all = [...known, ...headers.filter((h) => !known.some((l) => l.key === h.key)).map(layoutOf)];
+    return [...all.filter((l) => l.pinned), ...all.filter((l) => !l.pinned)];
+  }, [stored, headers]);
+  const arrange = (next: DataTableColumnLayout[], message?: string) => {
+    setStored(next);
+    onLayoutChange?.(next);
+    if (message) setAnnouncement(message);
+  };
+  const headerOf = (key: string) => headers.find((h) => h.key === key)!;
+  const shownLayout = layout.filter((l) => !l.hidden || headerOf(l.key).required);
+  const columns = shownLayout.map((l) => headerOf(l.key));
+  const hasPinned = shownLayout.some((l) => l.pinned);
+  const isVirtual = virtual && !!scrollHeight && !renderExpanded && !pageSizes;
+  // Widths are fixed when the user can change them or when the position of a pinned column depends on them.
+  const fixed = resizableColumns || pinColumns || hasPinned || isVirtual;
+  const widthOf = (l: DataTableColumnLayout) => l.width ?? headerOf(l.key).width ?? DEFAULT_WIDTH;
   const selectable = !!batchActions?.length;
   const textOf = (r: Row) => (searchText ? searchText(r) : headers.map((h) => String(r[h.key] ?? '')).join(' '));
-  const filtered = useMemo(() => {
+  const searching = query.trim() !== '';
+  // Rows that match the search, or have a match below them, sorted within each level.
+  const sorted = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? rows.filter((r) => textOf(r).toLowerCase().includes(q)) : rows;
-  }, [rows, query]); // eslint-disable-line react-hooks/exhaustive-deps
-  const sorted = useMemo(() => sortRows(filtered, headers, sort), [filtered, headers, sort]);
+    const build = (list: Row[], all: boolean): Node<Row>[] =>
+      sortRows(list, headers, sort).flatMap((row) => {
+        const match = all || textOf(row).toLowerCase().includes(q);
+        const children = build(getSubRows?.(row) ?? [], match);
+        return match || children.length ? [{ row, children }] : [];
+      });
+    return build(rows, q === '');
+  }, [rows, query, headers, sort]); // eslint-disable-line react-hooks/exhaustive-deps
+  const paged = !!pageSizes && !groupBy;
   const pages = Math.max(1, Math.ceil(sorted.length / pageSize));
   const current = Math.min(page, pages);
-  const shown = pageSizes ? sorted.slice((current - 1) * pageSize, current * pageSize) : sorted;
+  const items = useMemo(() => {
+    const out: Item<Row>[] = [];
+    const add = (nodes: Node<Row>[], level: number) => {
+      for (const { row, children } of nodes) {
+        const open = children.length > 0 && (openRows.has(row.id) || searching);
+        out.push({ kind: 'row', row, level, children: children.length, open });
+        if (open) add(children, level + 1);
+      }
+    };
+    if (!groupBy) {
+      add(paged ? sorted.slice((current - 1) * pageSize, current * pageSize) : sorted, 1);
+      return out;
+    }
+    const groups = new Map<string, Node<Row>[]>();
+    for (const n of sorted) {
+      const value = String(n.row[groupBy] ?? '');
+      if (!groups.has(value)) groups.set(value, []);
+      groups.get(value)!.push(n);
+    }
+    const direction = sort.key === groupBy && sort.direction !== 'none' ? sort.direction : 'ascending';
+    for (const first of sortRows([...groups.values()].map((g) => g[0].row), headers, { key: groupBy, direction })) {
+      const value = String(first[groupBy] ?? '');
+      const open = !closedGroups.has(value);
+      out.push({ kind: 'group', value, count: groups.get(value)!.length, open });
+      if (open) add(groups.get(value)!, 1);
+    }
+    return out;
+  }, [sorted, groupBy, paged, current, pageSize, openRows, closedGroups, searching, headers, sort]);
 
   useEffect(() => setPage(1), [query]);
   // Rows that disappear from the data are no longer selected.
   useEffect(() => {
-    const ids = new Set(rows.map((r) => r.id));
+    const ids = new Set<string>();
+    const collect = (list: Row[]) =>
+      list.forEach((r) => {
+        ids.add(r.id);
+        collect(getSubRows?.(r) ?? []);
+      });
+    collect(rows);
     if (selected.some((s) => !ids.has(s))) setSelected(selected.filter((s) => ids.has(s)));
   }, [rows]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const visibleIds = sorted.map((r) => r.id);
-  const selectedVisible = visibleIds.filter((v) => selected.includes(v));
+  const visibleIds = useMemo(() => {
+    const ids: string[] = [];
+    const collect = (nodes: Node<Row>[]) =>
+      nodes.forEach((n) => {
+        ids.push(n.row.id);
+        collect(n.children);
+      });
+    collect(sorted);
+    return ids;
+  }, [sorted]);
+  const selectedSet = useMemo(() => new Set(selected), [selected]);
+  const selectedVisible = visibleIds.filter((v) => selectedSet.has(v));
   const allSelected = visibleIds.length > 0 && selectedVisible.length === visibleIds.length;
   const select = (ids: string[], message: string) => {
     setSelected(ids);
@@ -111,13 +228,11 @@ export function DataTableAdvanced<Row extends { id: string }>({
   };
   const toggleRow = (row: Row) =>
     select(selected.includes(row.id) ? selected.filter((s) => s !== row.id) : [...selected, row.id], `${selected.includes(row.id) ? selected.length - 1 : selected.length + 1} ${itemName} selected`);
-  const toggleAll = () =>
-    allSelected
-      ? select(
-          selected.filter((s) => !visibleIds.includes(s)),
-          `0 ${itemName} selected`,
-        )
-      : select([...new Set([...selected, ...visibleIds])], `${new Set([...selected, ...visibleIds]).size} ${itemName} selected`);
+  const toggleAll = () => {
+    const visible = new Set(visibleIds);
+    const next = allSelected ? selected.filter((s) => !visible.has(s)) : [...new Set([...selected, ...visibleIds])];
+    select(next, `${next.length} ${itemName} selected`);
+  };
 
   const toggleSort = (h: DataTableHeader<Row>) => {
     const next: Direction = sort.key !== h.key || sort.direction === 'none' ? 'ascending' : sort.direction === 'ascending' ? 'descending' : 'none';
@@ -132,9 +247,63 @@ export function DataTableAdvanced<Row extends { id: string }>({
       return n;
     });
 
-  const empty = !loading && shown.length === 0;
+  const toggleIn = (set: typeof setOpenRows, key: string) =>
+    set((x) => {
+      const n = new Set(x);
+      if (n.has(key)) n.delete(key);
+      else n.add(key);
+      return n;
+    });
+
+  // Virtual rows: only the rows near the visible part are in the document, and the row that holds focus.
+  const scroller = useRef<HTMLDivElement>(null);
+  const [scrollTop, setScrollTop] = useState(0);
+  const [viewHeight, setViewHeight] = useState(480);
+  const [rowHeight, setRowHeight] = useState(ROW_HEIGHT[size]);
+  const [focusedRow, setFocusedRow] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (!isVirtual || !el) return;
+    if (el.clientHeight) setViewHeight(el.clientHeight);
+    const measured = el.querySelector<HTMLElement>('tr[data-row]')?.getBoundingClientRect().height;
+    if (measured && editing === null && Math.abs(measured - rowHeight) > 0.1) setRowHeight(measured);
+  });
+  useEffect(() => {
+    if (isVirtual && scroller.current) scroller.current.scrollTop = 0;
+    setScrollTop(0);
+  }, [query, sort, isVirtual]);
+  const drawn = useMemo(() => {
+    if (!isVirtual) return items.map((_, i) => i);
+    const from = Math.max(0, Math.min(Math.floor(scrollTop / rowHeight), items.length - 1) - OVERSCAN);
+    const to = Math.min(items.length, Math.ceil((scrollTop + viewHeight) / rowHeight) + OVERSCAN);
+    const list = Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
+    if (focusedRow === null || focusedRow >= items.length || list.includes(focusedRow)) return list;
+    return focusedRow < from ? [focusedRow, ...list] : [...list, focusedRow];
+  }, [isVirtual, items, scrollTop, viewHeight, rowHeight, focusedRow]);
+
+  const resize = (key: string, width: number, done: boolean) => {
+    const next = layout.map((l) => (l.key === key ? { ...l, width: Math.round(Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, width))) } : l));
+    if (done) arrange(next);
+    else setStored(next);
+  };
+
+  const empty = !loading && items.length === 0;
   const colCount = columns.length + (selectable ? 1 : 0) + (renderExpanded ? 1 : 0);
   const batchOpen = selectable && selected.length > 0;
+  const controls = (renderExpanded ? 1 : 0) + (selectable ? 1 : 0);
+  const tableWidth = controls * CONTROL_WIDTH + shownLayout.reduce((sum, l) => sum + widthOf(l), 0);
+  /** Class and position of a pinned cell. A number is the index of a visible column. */
+  const pin = (index: number | 'expand' | 'select'): { className?: string; style?: { insetInlineStart: number } } => {
+    if (!hasPinned || (typeof index === 'number' && !shownLayout[index].pinned)) return {};
+    if (typeof index !== 'number') return { className: 'dt--table__cell--pinned', style: { insetInlineStart: index === 'expand' ? 0 : (controls - 1) * CONTROL_WIDTH } };
+    return {
+      className: cx('dt--table__cell--pinned', !shownLayout[index + 1]?.pinned && 'dt--table__cell--pinned-last'),
+      style: { insetInlineStart: controls * CONTROL_WIDTH + shownLayout.slice(0, index).reduce((sum, l) => sum + widthOf(l), 0) },
+    };
+  };
+  const nameOf = (row: Row) => String(row[headers[0]?.key] ?? row.id);
+  const settings = columnSettings || reorderColumns || pinColumns;
+  const scrolls = !!scrollHeight || fixed;
 
   return (
     <section className={cx('dt--data-table', `dt--data-table--${size}`, scrollHeight && 'dt--data-table--sticky')} aria-labelledby={`${id}-title`}>
@@ -169,7 +338,7 @@ export function DataTableAdvanced<Row extends { id: string }>({
           </div>
         </div>
       ) : (
-        (toolbar || searchLabel || columnSettings) && (
+        (toolbar || searchLabel || settings) && (
           <div className="dt--data-table__toolbar dt--table-toolbar">
             {searchLabel && (
               <Search
@@ -185,48 +354,65 @@ export function DataTableAdvanced<Row extends { id: string }>({
               />
             )}
             {toolbar}
-            {columnSettings && (
+            {settings && (
               <Popover label="Columns" icon={Columns3} align="end" size={size}>
-                <CheckboxGroup legend="Show columns">
-                  {headers.map((h) => (
-                    <Checkbox
-                      key={h.key}
-                      label={h.header}
-                      checked={!hidden.has(h.key)}
-                      disabled={h.required}
-                      onChange={() =>
-                        setHidden((x) => {
-                          const n = new Set(x);
-                          if (n.has(h.key)) n.delete(h.key);
-                          else n.add(h.key);
-                          return n;
-                        })
-                      }
-                    />
-                  ))}
-                </CheckboxGroup>
+                {reorderColumns || pinColumns ? (
+                  <ColumnSettings layout={layout} headers={headers} canHide={columnSettings} canMove={reorderColumns} canPin={pinColumns} onChange={arrange} />
+                ) : (
+                  <CheckboxGroup legend="Show columns">
+                    {headers.map((h) => (
+                      <Checkbox
+                        key={h.key}
+                        label={h.header}
+                        checked={columns.includes(h)}
+                        disabled={h.required}
+                        onChange={() => arrange(layout.map((l) => (l.key === h.key ? { ...l, hidden: !l.hidden } : l)))}
+                      />
+                    ))}
+                  </CheckboxGroup>
+                )}
               </Popover>
             )}
           </div>
         )
       )}
       <div
-        className="dt--data-table__content"
+        ref={scroller}
+        className={cx('dt--data-table__content', scrolls && 'dt--data-table__content--scrolls')}
+        onScroll={isVirtual ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
         style={scrollHeight ? { maxBlockSize: scrollHeight } : undefined}
-        tabIndex={scrollHeight ? 0 : undefined}
-        role={scrollHeight ? 'region' : undefined}
-        aria-labelledby={scrollHeight ? `${id}-title` : undefined}
+        tabIndex={scrolls ? 0 : undefined}
+        role={scrolls ? 'region' : undefined}
+        aria-label={scrolls ? `${title}, table` : undefined}
       >
-        <table className="dt--table" aria-labelledby={`${id}-title`} aria-describedby={description ? `${id}-desc` : undefined} aria-busy={loading || undefined}>
+        <table
+          className={cx('dt--table', fixed && 'dt--table--fixed')}
+          style={fixed ? { minInlineSize: tableWidth } : undefined}
+          aria-labelledby={`${id}-title`}
+          aria-describedby={description ? `${id}-desc` : undefined}
+          aria-busy={loading || undefined}
+          aria-rowcount={isVirtual ? items.length + 1 : undefined}
+        >
+          {fixed && (
+            <colgroup>
+              {Array.from({ length: controls }, (_, i) => (
+                <col key={i} style={{ inlineSize: CONTROL_WIDTH }} />
+              ))}
+              {/* The last column takes the space that is left. */}
+              {shownLayout.map((l, i) => (
+                <col key={l.key} style={i < shownLayout.length - 1 ? { inlineSize: widthOf(l) } : undefined} />
+              ))}
+            </colgroup>
+          )}
           <thead>
-            <tr>
+            <tr aria-rowindex={isVirtual ? 1 : undefined}>
               {renderExpanded && (
-                <th scope="col" className="dt--table__control">
+                <th scope="col" style={pin('expand').style} className={cx('dt--table__control', pin('expand').className)}>
                   <span className="dt--visually-hidden">Details</span>
                 </th>
               )}
               {selectable && (
-                <th scope="col" className="dt--table__control">
+                <th scope="col" style={pin('select').style} className={cx('dt--table__control', pin('select').className)}>
                   <Checkbox
                     label={<span className="dt--visually-hidden">{`Select all ${visibleIds.length} ${itemName}`}</span>}
                     checked={allSelected}
@@ -236,11 +422,17 @@ export function DataTableAdvanced<Row extends { id: string }>({
                   />
                 </th>
               )}
-              {columns.map((h) => {
+              {columns.map((h, ci) => {
                 const direction: Direction = sort.key === h.key ? sort.direction : 'none';
                 const Icon = direction === 'ascending' ? ArrowUp : direction === 'descending' ? ArrowDown : ArrowUpDown;
                 return (
-                  <th key={h.key} scope="col" aria-sort={h.sortable && direction !== 'none' ? direction : undefined} className={cx(h.align === 'end' && 'dt--table__cell--end')}>
+                  <th
+                    key={h.key}
+                    scope="col"
+                    aria-sort={h.sortable && direction !== 'none' ? direction : undefined}
+                    style={pin(ci).style}
+                    className={cx(h.align === 'end' && 'dt--table__cell--end', pin(ci).className)}
+                  >
                     {h.sortable ? (
                       <button type="button" className="dt--table__sort" onClick={() => toggleSort(h)} disabled={loading || empty}>
                         <span>{h.header}</span>
@@ -249,6 +441,7 @@ export function DataTableAdvanced<Row extends { id: string }>({
                     ) : (
                       h.header
                     )}
+                    {resizableColumns && ci < columns.length - 1 && <ResizeHandle label={`Width of ${h.header}`} width={widthOf(shownLayout[ci])} onResize={(w, done) => resize(h.key, w, done)} />}
                   </th>
                 );
               })}
@@ -264,15 +457,63 @@ export function DataTableAdvanced<Row extends { id: string }>({
                 </tr>
               ))}
             {!loading &&
-              shown.map((row) => {
-                const isSelected = selected.includes(row.id);
+              drawn.map((at, di) => {
+                const item = items[at];
+                const gap = at - (di ? drawn[di - 1] + 1 : 0);
+                const rowProps = isVirtual ? { 'data-row': true, 'aria-rowindex': at + 2, onFocus: () => setFocusedRow(at), onBlur: () => setFocusedRow(null) } : {};
+                const spacer = gap > 0 && <Spacer height={gap * rowHeight} colSpan={colCount} />;
+                if (item.kind === 'group') {
+                  return (
+                    <Fragment key={`group-${item.value}`}>
+                      {spacer}
+                      <tr className="dt--table__group" {...rowProps}>
+                        <td colSpan={colCount}>
+                          <button type="button" className="dt--table__group-toggle" aria-expanded={item.open} onClick={() => toggleIn(setClosedGroups, item.value)}>
+                            <ChevronRight size={16} aria-hidden className={cx('dt--table__chevron', item.open && 'dt--table__chevron--open')} />
+                            <span>{item.value}</span>
+                            <span className="dt--table__group-count" aria-hidden>
+                              {item.count}
+                            </span>
+                            <span className="dt--visually-hidden">{`, ${item.count} ${itemName}`}</span>
+                          </button>
+                        </td>
+                      </tr>
+                    </Fragment>
+                  );
+                }
+                const { row } = item;
+                const isSelected = selectedSet.has(row.id);
                 const isOpen = expanded.has(row.id);
-                const first = String(row[columns[0]?.key] ?? row.id);
+                const first = nameOf(row);
+                const cellContent = (h: DataTableAdvancedHeader<Row>) => {
+                  const text = String(row[h.key] ?? '');
+                  const value = h.render ? h.render(row) : text;
+                  if (!h.edit || !onCellEdit) return value;
+                  const cell = `${row.id}/${h.key}`;
+                  return (
+                    <EditableCell
+                      label={`${h.header} of ${first}`}
+                      value={text}
+                      editor={h.edit}
+                      row={row}
+                      editing={editing === cell}
+                      onOpen={() => setEditing(cell)}
+                      onClose={() => setEditing((e) => (e === cell ? null : e))}
+                      onSave={(next) => {
+                        onCellEdit(row, h.key, next);
+                        setAnnouncement(`${h.header} of ${first} changed to ${next}`);
+                      }}
+                    >
+                      {value}
+                    </EditableCell>
+                  );
+                };
                 return (
                   <Fragment key={row.id}>
-                    <tr className={cx(isSelected && 'dt--table__row--selected', isOpen && 'dt--table__row--expanded')} aria-selected={selectable ? isSelected : undefined}>
+                    {spacer}
+                    <tr className={cx(isSelected && 'dt--table__row--selected', isOpen && 'dt--table__row--expanded')} aria-selected={selectable ? isSelected : undefined} {...rowProps}>
                       {renderExpanded && (
-                        <td className="dt--table__control">
+                        <td style={pin('expand').style} className={cx('dt--table__control', pin('expand').className)}>
                           <Button
                             kind="ghost"
                             size="sm"
@@ -288,13 +529,41 @@ export function DataTableAdvanced<Row extends { id: string }>({
                         </td>
                       )}
                       {selectable && (
-                        <td className="dt--table__control">
+                        <td style={pin('select').style} className={cx('dt--table__control', pin('select').className)}>
                           <Checkbox label={<span className="dt--visually-hidden">{`Select ${first}`}</span>} checked={isSelected} onChange={() => toggleRow(row)} />
                         </td>
                       )}
-                      {columns.map((h) => (
-                        <td key={h.key} className={cx(h.align === 'end' && 'dt--table__cell--end')}>
-                          {h.render ? h.render(row) : String(row[h.key] ?? '')}
+                      {columns.map((h, ci) => (
+                        <td
+                          key={h.key}
+                          style={pin(ci).style}
+                          className={cx(h.align === 'end' && 'dt--table__cell--end', pin(ci).className)}
+                          title={fixed && !h.render && !h.edit ? String(row[h.key] ?? '') : undefined}
+                        >
+                          {ci === 0 && getSubRows ? (
+                            <span className="dt--table__nested" style={{ paddingInlineStart: `calc(${item.level - 1} * var(--dt-spacing-06))` }}>
+                              {item.children > 0 ? (
+                                <button
+                                  type="button"
+                                  className="dt--table__nested-toggle"
+                                  aria-expanded={item.open}
+                                  aria-label={`Rows below ${first}, ${item.children}`}
+                                  disabled={searching}
+                                  onClick={() => toggleIn(setOpenRows, row.id)}
+                                >
+                                  <ChevronRight size={16} aria-hidden className={cx('dt--table__chevron', item.open && 'dt--table__chevron--open')} />
+                                </button>
+                              ) : (
+                                <span className="dt--table__nested-space" />
+                              )}
+                              <span className="dt--table__nested-text">
+                                {cellContent(h)}
+                                {item.level > 1 && <span className="dt--visually-hidden">{`, level ${item.level}`}</span>}
+                              </span>
+                            </span>
+                          ) : (
+                            cellContent(h)
+                          )}
                         </td>
                       ))}
                     </tr>
@@ -306,6 +575,7 @@ export function DataTableAdvanced<Row extends { id: string }>({
                   </Fragment>
                 );
               })}
+            {!loading && drawn.length > 0 && drawn[drawn.length - 1] < items.length - 1 && <Spacer height={(items.length - 1 - drawn[drawn.length - 1]) * rowHeight} colSpan={colCount} />}
             {empty && (
               <tr>
                 <td colSpan={colCount} className="dt--table__empty">
@@ -316,7 +586,7 @@ export function DataTableAdvanced<Row extends { id: string }>({
           </tbody>
         </table>
       </div>
-      {pageSizes && !loading && sorted.length > 0 && (
+      {pageSizes && paged && !loading && sorted.length > 0 && (
         <Pagination
           totalItems={sorted.length}
           page={current}
@@ -331,7 +601,7 @@ export function DataTableAdvanced<Row extends { id: string }>({
         />
       )}
       <div className="dt--visually-hidden" role="status">
-        {loading ? `Loading ${title.toLowerCase()}` : query && !announcement ? `${sorted.length} ${itemName} match` : announcement}
+        {loading ? `Loading ${title.toLowerCase()}` : query && !announcement ? `${visibleIds.length} ${itemName} match` : announcement}
       </div>
     </section>
   );

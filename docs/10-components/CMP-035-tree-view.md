@@ -1,12 +1,12 @@
 ---
 id: CMP-035
 title: Tree view
-version: 1.3.5
+version: 1.4.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.36.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
-related: [CMP-009, CMP-014, CMP-016, CON-002, DOC-004, FND-003, FND-007, GOV-004, QA-002, REL-001]
+depends_on: [CMP-001@2.37.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+related: [CMP-006, CMP-009, CMP-014, CMP-016, CON-002, DOC-004, FND-003, FND-007, GOV-004, QA-002, REL-001]
 ---
 
 # Tree view
@@ -15,13 +15,14 @@ related: [CMP-009, CMP-014, CMP-016, CON-002, DOC-004, FND-003, FND-007, GOV-004
 
 A tree view shows a hierarchy the user moves through and selects from, such as environments, clusters and services, or folders and files. Page navigation uses the side navigation of the UI shell (CMP-014), not a tree view.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-046. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-046. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037). The selection of several nodes was added with DEC-068. The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 
 1. Node row: expand and collapse chevron, optional icon (FND-007), label
 2. Child nodes, indented one level per depth
-3. Optional count or status after the label
+3. Checkbox, in the variant for several nodes
+4. Optional count or status after the label
 
 ## Variants
 
@@ -29,6 +30,7 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-046. The React component 
 |---|---|
 | Default | Labels only. |
 | With icons | Each node type has its own icon, such as a server or a folder. |
+| Several nodes | Each node has a checkbox, for choosing a set such as the hosts of a maintenance window. Choosing a parent chooses every node below it that is not disabled. |
 
 ## States
 
@@ -36,6 +38,7 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-046. The React component 
 - Expanded
 - Hover
 - Selected
+- Partly selected: a parent of which only some nodes are chosen
 - Focus
 - Disabled node
 - Loading children: inline loading in place of the child rows (CMP-016)
@@ -57,6 +60,7 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 | Node label and icon | `text-secondary`, `icon-secondary` |
 | Hover | `layer-hover-01` |
 | Selected node | `layer-selected-01`, `text-primary`, `icon-primary`, `border-interactive` |
+| Checkbox and its mark | `icon-primary`, `icon-inverse` |
 | Disabled | `text-disabled`, `icon-disabled` |
 | Focus | `focus` |
 | Type | `body-compact-01` |
@@ -64,6 +68,7 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 ## Accessibility
 
 - Uses the ARIA tree pattern: `tree`, `treeitem` and `group`, with `aria-expanded` on parent nodes and `aria-selected` on the selected node.
+- With several nodes, the tree has `aria-multiselectable` and each node has `aria-checked`: true, false or mixed.
 - The tree is one tab stop; arrow keys move within it.
 
 Keyboard:
@@ -74,7 +79,8 @@ Keyboard:
 | Arrow Right | Expands a collapsed node, or moves to its first child |
 | Arrow Left | Collapses an expanded node, or moves to its parent |
 | Home, End | Moves to the first or last visible node |
-| Enter | Selects the focused node |
+| Enter, Space | Selects the focused node. With several nodes, adds it to the selection or removes it. |
+| Ctrl+A | With several nodes, chooses every node, or none when every node is chosen |
 | A character key | Moves to the next node whose label starts with it |
 
 ## Content
