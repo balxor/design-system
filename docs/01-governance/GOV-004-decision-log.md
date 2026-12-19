@@ -1,12 +1,12 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.63.0
+version: 1.64.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
 depends_on: [GOV-002@1.1.0]
-related: [CMP-001, CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CON-001, CON-002, CON-003, CON-004, DOC-001, DOC-002, DOC-003, DOC-004, DS-001, DS-002, ENG-001, ENG-002, ENG-003, FND-001, FND-002, FND-003, FND-004, FND-005, FND-006, FND-007, FND-008, GLO-001, GOV-001, GOV-003, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-001, QA-002, QA-003, QA-004, REL-001, REL-002, REL-004]
+related: [CMP-001, CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CMP-052, CMP-053, CMP-054, CMP-055, CMP-056, CMP-057, CON-001, CON-002, CON-003, CON-004, DOC-001, DOC-002, DOC-003, DOC-004, DS-001, DS-002, ENG-001, ENG-002, ENG-003, FND-001, FND-002, FND-003, FND-004, FND-005, FND-006, FND-007, FND-008, GLO-001, GOV-001, GOV-003, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-001, QA-002, QA-003, QA-004, REL-001, REL-002, REL-004]
 ---
 
 # Decision log
@@ -777,6 +777,17 @@ This log holds every decision record required by GOV-002. Records are never dele
   - Business impact: as stated in DEC-017.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-001, CMP-005, CMP-016, CMP-018, CMP-019, CMP-023, ENG-002.
+
+### DEC-065 Six components for page structure, schedules and history
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: a review of the components against the page templates and patterns found parts that the documents name and the system did not have. PAT-001 describes a page header, anchor navigation for long forms, and a Schedule template with a Gantt chart and a bottom drawer. PAT-004 and QA-003 DQ-04 require empty and error states. Incident pages need the history of an incident. The pilots built the page header and the empty state by hand.
+- Options: leave these parts to the products; use a separate Gantt library; build them with DTrust tokens and the keyboard model of the existing tree grids.
+- Decision: six components are Preview candidates in `@balxor/react/labs`: page header (CMP-052), anchor navigation (CMP-053), empty state and error page (CMP-054), bottom drawer (CMP-055), event timeline (CMP-056) and Gantt schedule (CMP-057). The schedule shows dates and does not change them by dragging: tasks are edited in a form, which also works with the keyboard. A fourth pilot page, Maintenance schedule, uses all six, and the pilot shows the error page for an unknown address. FND-007 adds five icons. The stakeholder teams and business value are those of DEC-017. The heatmap (CMP-042) now scrolls inside its frame below the `lg` breakpoint, because it still made the Security overview pilot wider than the window between the `md` and `lg` breakpoints.
+- Principle applied (DS-002): P3 Accessible by default.
+- Documents changed: CMP-052 to CMP-057 (new), CMP-001, CMP-012, CMP-021, CMP-042, ENG-002, FND-007, PAT-001, PAT-004, PAT-007.
 
 ## Open decisions
 

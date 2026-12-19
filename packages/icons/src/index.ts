@@ -14,6 +14,7 @@ import {
   ChevronDown as LucideChevronDown,
   ChevronLeft as LucideChevronLeft,
   ChevronRight as LucideChevronRight,
+  ChevronUp as LucideChevronUp,
   Circle as LucideCircle,
   CircleArrowDown as LucideCircleArrowDown,
   CircleCheck as LucideCircleCheck,
@@ -32,12 +33,14 @@ import {
   Globe as LucideGlobe,
   GripVertical as LucideGripVertical,
   HardDrive as LucideHardDrive,
+  Inbox as LucideInbox,
   Info as LucideInfo,
   Layers as LucideLayers,
   LayoutDashboard as LucideLayoutDashboard,
   LayoutGrid as LucideLayoutGrid,
   List as LucideList,
   ListChecks as LucideListChecks,
+  Lock as LucideLock,
   Maximize2 as LucideMaximize2,
   Menu as LucideMenu,
   Minus as LucideMinus,
@@ -50,12 +53,14 @@ import {
   RefreshCw as LucideRefreshCw,
   Router as LucideRouter,
   Search as LucideSearch,
+  SearchX as LucideSearchX,
   Server as LucideServer,
   ShieldAlert as LucideShieldAlert,
   Siren as LucideSiren,
   TriangleAlert as LucideTriangleAlert,
   Upload as LucideUpload,
   Wifi as LucideWifi,
+  Wrench as LucideWrench,
   X as LucideX,
 } from 'lucide-react';
 
@@ -124,3 +129,8 @@ export const LayoutDashboard = dtrustIcon(LucideLayoutDashboard, 'LayoutDashboar
 export const ListChecks = dtrustIcon(LucideListChecks, 'ListChecks');
 export const ShieldAlert = dtrustIcon(LucideShieldAlert, 'ShieldAlert');
 export const Siren = dtrustIcon(LucideSiren, 'Siren');
+export const ChevronUp = dtrustIcon(LucideChevronUp, 'ChevronUp');
+export const Inbox = dtrustIcon(LucideInbox, 'Inbox');
+export const Lock = dtrustIcon(LucideLock, 'Lock');
+export const SearchX = dtrustIcon(LucideSearchX, 'SearchX');
+export const Wrench = dtrustIcon(LucideWrench, 'Wrench');

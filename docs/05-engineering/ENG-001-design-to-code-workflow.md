@@ -1,11 +1,11 @@
 ---
 id: ENG-001
 title: Design-to-code workflow
-version: 1.9.1
+version: 1.9.2
 status: approved
 owner: Engineering Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [FND-001@1.5.0, FND-003@1.5.0, ENG-002@1.21.1, CON-002@1.5.0]
+depends_on: [FND-001@1.5.0, FND-003@1.5.0, ENG-002@1.21.2, CON-002@1.5.0]
 related: [CMP-001, CON-003, DOC-003, FND-002, GOV-004, QA-002, REL-002]
 ---
 

@@ -46,3 +46,6 @@
 @media (min-width: 66rem) { .pilot-split { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
 .pilot-uptime { display: grid; gap: var(--dt-spacing-06); }
 .pilot-settings { display: grid; gap: var(--dt-spacing-06); max-inline-size: calc(var(--dt-spacing-13) * 3); }
+.pilot-section { display: grid; gap: var(--dt-spacing-05); min-inline-size: 0; scroll-margin-block-start: var(--dt-spacing-10); }
+.pilot-work { display: flex; flex-direction: column; min-inline-size: 0; }
+.pilot-work > main { flex: 1; }

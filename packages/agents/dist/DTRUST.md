@@ -104,6 +104,12 @@ The table lists every component that `@balxor/react` exports, with its specifica
 | CMP-018 Tag operational variant | Preview | `@balxor/react` | `preview_OperationalTag` |
 | CMP-019 Tile clickable, selectable and expandable variants | Preview | `@balxor/react` | `preview_ClickableTile`, `preview_TileGroup`, `preview_ExpandableTile` |
 | CMP-023 Menu context menu variant | Preview | `@balxor/react` | `preview_ContextMenu` |
+| CMP-052 Page header | Preview candidate | `@balxor/react/labs` | `PageHeader` |
+| CMP-053 Anchor navigation | Preview candidate | `@balxor/react/labs` | `AnchorNav` |
+| CMP-054 Empty state and error page | Preview candidate | `@balxor/react/labs` | `EmptyState`, `ErrorPage` |
+| CMP-055 Bottom drawer | Preview candidate | `@balxor/react/labs` | `BottomDrawer` |
+| CMP-056 Event timeline | Preview candidate | `@balxor/react/labs` | `EventTimeline` |
+| CMP-057 Gantt schedule | Preview candidate | `@balxor/react/labs` | `Schedule` |
 
 ## Documents
 
@@ -259,3 +265,9 @@ The DTrust documents are in `.dtrust/docs/`. Read the specification of a compone
 | CMP-049 | Network topology | `.dtrust/docs/10-components/CMP-049-network-topology.md` |
 | CMP-050 | Uptime bar | `.dtrust/docs/10-components/CMP-050-uptime-bar.md` |
 | CMP-051 | Slider | `.dtrust/docs/10-components/CMP-051-slider.md` |
+| CMP-052 | Page header | `.dtrust/docs/10-components/CMP-052-page-header.md` |
+| CMP-053 | Anchor navigation | `.dtrust/docs/10-components/CMP-053-anchor-navigation.md` |
+| CMP-054 | Empty state and error page | `.dtrust/docs/10-components/CMP-054-empty-state.md` |
+| CMP-055 | Bottom drawer | `.dtrust/docs/10-components/CMP-055-bottom-drawer.md` |
+| CMP-056 | Event timeline | `.dtrust/docs/10-components/CMP-056-event-timeline.md` |
+| CMP-057 | Gantt schedule | `.dtrust/docs/10-components/CMP-057-gantt-schedule.md` |

@@ -1,11 +1,11 @@
 ---
 id: REL-004
 title: Deprecation and migration
-version: 1.2.2
+version: 1.2.3
 status: approved
 owner: Engineering Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [REL-001@1.3.2, REL-003@1.1.2, CON-002@1.5.0]
+depends_on: [REL-001@1.3.3, REL-003@1.1.3, CON-002@1.5.0]
 related: [GOV-003, GOV-004]
 ---
 

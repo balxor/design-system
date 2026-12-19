@@ -1,12 +1,12 @@
 ---
 id: PAT-001
 title: Page templates
-version: 1.4.0
+version: 1.5.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-20
 depends_on: [CON-002@1.5.0, FND-004@1.13.0, QA-003@2.1.0]
-related: [CON-003, ENG-002, FND-008, PAT-002, PAT-004, PAT-005, QA-004, REL-001]
+related: [CMP-010, CMP-021, CMP-052, CMP-053, CMP-055, CMP-057, CON-003, ENG-002, FND-008, PAT-002, PAT-004, PAT-005, QA-004, REL-001]
 ---
 
 # Page templates
@@ -37,10 +37,10 @@ Each template has a default control size (FND-004). A product may raise it to `l
 | Detail | Item overview | Key information about the object stays visible in a side panel while the user works in the main area. | `md` |
 | Detail | Foldout | An object overview plus two to eight panels, each for one category of related information. | `md` |
 | Detail | Flow and topology | Nodes and links of a process, network or system, laid out automatically (ENG-002 supporting libraries), with a detail drawer for the selected node. | `md` |
-| Transactional | Create and edit | An object with many attributes. Sections are revealed progressively, using tabs or anchor navigation for long forms. | `md` |
+| Transactional | Create and edit | An object with many attributes. Sections are revealed progressively, using tabs (CMP-010) or anchor navigation (CMP-053) for long forms. | `md` |
 | Transactional | Guided process | A complex process split into 2 to 25 steps, with a step overview, step status, and the option to save and resume. | `md` |
 | Transactional | Data management | Large data collections edited as part of a transaction, with detail drawers. | `sm` |
-| Transactional | Schedule | Work planned and tracked on a timeline (Gantt chart) with a detail drawer and a bottom drawer. | `sm` |
+| Transactional | Schedule | Work planned and tracked on a Gantt schedule (CMP-057) with a detail drawer (CMP-021) and a bottom drawer (CMP-055). | `sm` |
 | Transactional | Collection detail | A list on one side and the selected item's details on the other, with actions on the item. | `md` |
 | Transactional | Create and edit drawer | A short create or edit task that opens over the current page so the user keeps context. Sizes small, medium, large and extra large. | `md` |
 
@@ -60,7 +60,7 @@ Every page template has a specification with these sections. The specification i
 |---|---|
 | User goal | The goal in one sentence, written from the user's view. |
 | Roles | The roles that use the page and, for each role, the default arrangement of regions and collections (role presets, PAT-002). |
-| Regions | Header, main area, side panels and drawers, with the components allowed in each. |
+| Regions | Page header (CMP-052), main area, side panels and drawers, with the components allowed in each. |
 | Required elements | Elements that must be present, such as title, the one primary action and Cancel (QA-003 DQ-26). |
 | Configurations | Optional elements and their limits, such as one to four contextual fields or up to ten secondary actions, and the settings placed behind a disclosure. |
 | Layout and size | Supported layout types and the control size, from FND-004 and the catalog above. |

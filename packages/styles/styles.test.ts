@@ -32,6 +32,7 @@ describe('@balxor/styles', () => {
     const defined = new Set([...tokensCss.matchAll(/(--dt-[a-z0-9-]+):/g)].map((m) => m[1]));
     defined.add('--dt-control-height'); // Set by the size classes in this file.
     defined.add('--dt-toggle-height').add('--dt-toggle-width'); // Set by the toggle size classes in this file.
+    for (const part of ['days', 'day', 'name', 'dates']) defined.add(`--dt-schedule-${part}`); // Set by the schedule classes and its React component.
     const used = [...new Set([...css.matchAll(/var\((--dt-[a-z0-9-]+)\)/g)].map((m) => m[1]))];
     expect(used.filter((u) => !defined.has(u))).toEqual([]);
   });

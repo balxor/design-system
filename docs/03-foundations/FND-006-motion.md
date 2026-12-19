@@ -1,11 +1,11 @@
 ---
 id: FND-006
 title: Motion
-version: 1.4.2
+version: 1.4.3
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [QA-004@2.1.2, FND-001@1.5.0, QA-001@1.6.0]
+depends_on: [QA-004@2.1.3, FND-001@1.5.0, QA-001@1.6.0]
 related: [PAT-004, QA-003]
 ---
 

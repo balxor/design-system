@@ -1,7 +1,7 @@
 ---
 id: ENG-002
 title: Package architecture
-version: 1.21.1
+version: 1.21.2
 status: approved
 owner: Engineering Lead (core)
 last_reviewed: 2026-12-20
@@ -21,7 +21,7 @@ All core packages live in one monorepo. Packages are versioned and published tog
 |---|---|
 | `@balxor/tokens` | Token outputs generated from `tokens/` (ENG-001): `dist/css/tokens.css` with all four themes, `dist/scss/_tokens.scss`, `dist/js/tokens.js` with `tokens.d.ts`, and `dist/tailwind/theme.css`, the Tailwind CSS theme. Located in `packages/tokens/`. |
 | `@balxor/styles` | CSS for all components, built on the tokens, with the IBM Plex font files (FND-005). Located in `packages/styles/`. |
-| `@balxor/react` | React components, the only component package. Located in `packages/react/`; the components it covers are listed in CMP-001. Core components in Discovery are exported from its `@balxor/react/labs` entry point until they reach Preview (GOV-004 DEC-036); that entry point is empty since DEC-064. |
+| `@balxor/react` | React components, the only component package. Located in `packages/react/`; the components it covers are listed in CMP-001. Core components in Discovery are exported from its `@balxor/react/labs` entry point until they reach Preview (GOV-004 DEC-036); CMP-001 lists the ones it holds at present. |
 | `@balxor/icons` | Icon set as React components, built on `lucide-react` with a fixed 1.5px line; the icons, sizes and usage rules are in FND-007. Located in `packages/icons/`. |
 | `@balxor/agents` | The guidance for coding agents and the `dtrust-agents` tool that writes it into a product repository (ENG-003). Located in `packages/agents/`. A development dependency of products; no other package depends on it. |
 | `@balxor/upgrade` | Codemods for migrations (REL-004) |

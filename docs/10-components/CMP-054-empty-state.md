@@ -1,0 +1,82 @@
+---
+id: CMP-054
+title: Empty state and error page
+version: 1.0.0
+status: approved
+owner: Design Lead (core)
+last_reviewed: 2026-12-20
+depends_on: [CMP-001@2.35.0, CON-003@1.10.3, QA-001@1.6.0]
+related: [CMP-015, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, FND-007, GOV-004, PAT-004, PAT-007, QA-002, QA-003, REL-001]
+---
+
+# Empty state and error page
+
+## Purpose
+
+An empty state stands where content is missing. It says why the area is empty and what the user can do. An error page replaces a whole page that cannot be shown.
+
+Lifecycle status: Preview candidate (CON-002), since GOV-004 DEC-065. The React component is exported from `@balxor/react/labs` (REL-001) and used in the Maintenance schedule pilot (GOV-004, DEC-065). The inventory in CMP-001 tracks the status.
+
+## Anatomy
+
+1. Icon (optional in an empty state)
+2. Title
+3. Text
+4. One action, and at most one more
+5. Reference for support (error page, optional)
+
+## Variants
+
+| Variant | Use |
+|---|---|
+| First use | Nothing has been added yet. The action adds the first item. |
+| No results | A search or filter matches nothing. The text lists the applied filters and the action clears them (PAT-007). |
+| Nothing to do | The list is empty because the work is done. No action is needed. |
+| Error page: not found | The address leads to no page. |
+| Error page: no access | The user is signed in but may not see the page. |
+| Error page: failed | The page exists but could not be loaded. |
+| Error page: maintenance | The product is closed for planned work. |
+
+## States
+
+- Default. The controls inside have their own states.
+
+## Sizes
+
+An empty state has the sizes `sm`, for a tile, a widget, a panel or a table, and `md`, for a section or a page. The error page has one size.
+
+## Tokens
+
+Color tokens resolve in every theme (FND-003). The token check compares this table with the token source (QA-002).
+
+| Part | Tokens |
+|---|---|
+| Icon | `icon-secondary` |
+| Title | `text-primary` |
+| Text | `text-secondary` |
+| Type: empty state | `heading-compact-02`, `heading-03`, `body-compact-01`, `body-01` |
+| Type: error page | `heading-05`, `body-01`, `helper-text-01`, `code-01` |
+
+## Accessibility
+
+- The title of an empty state is a heading at the level that fits the page. The title of an error page is its `h1`.
+- The icon is decorative and hidden from assistive technology.
+- An empty state does not announce itself. The collection announces the number of results after a search or filter (PAT-007).
+
+Keyboard:
+
+| Key | Action |
+|---|---|
+| Tab | Moves to the actions |
+
+## Content
+
+- The title states the fact: "No alerts match the filters". It does not apologize or joke.
+- The text gives the next step (DOC-004). Each kind of error page has a standard title and text, which the product replaces when it knows more, such as the end of the maintenance.
+- An error page always offers a way on: a link to the home page, or "Try again".
+- The text of "no access" does not confirm that a page with sensitive contents exists. A product that must hide this shows "not found".
+
+## Related rules
+
+- One icon of 32px at most (FND-007, QA-003 DQ-17). PAT-004 describes empty states as part of onboarding.
+- An error in one area of a page is an inline notification (CMP-015), not an error page.

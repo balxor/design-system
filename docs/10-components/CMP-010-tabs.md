@@ -1,11 +1,11 @@
 ---
 id: CMP-010
 title: Tabs
-version: 1.4.3
+version: 1.4.4
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.34.0, CON-003@1.10.2, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.35.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CON-002, FND-003, GOV-004, PAT-001, QA-002, REL-001]
 ---
 

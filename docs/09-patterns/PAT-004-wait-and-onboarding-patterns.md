@@ -1,12 +1,12 @@
 ---
 id: PAT-004
 title: Wait and onboarding patterns
-version: 1.4.2
+version: 1.4.3
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [DOC-004@1.4.0, QA-001@1.6.0, FND-006@1.4.2]
-related: [CON-003, FND-007, PAT-002, PAT-003, QA-003, QA-004]
+depends_on: [DOC-004@1.4.0, QA-001@1.6.0, FND-006@1.4.3]
+related: [CMP-054, CON-003, FND-007, PAT-002, PAT-003, QA-003, QA-004]
 ---
 
 # Wait and onboarding patterns
@@ -65,7 +65,7 @@ Onboarding is the guidance a product shows on first use, after a significant cha
 
 ### Empty states
 
-An empty state is the first thing a user sees in a new view, so it does the work of onboarding at the point of use.
+An empty state is the first thing a user sees in a new view, so it does the work of onboarding at the point of use. The component is CMP-054.
 
 1. The text states why the view is empty and the action that fills it (DOC-004, QA-003 DQ-04).
 2. One illustration or one 32px icon (FND-007) may show what the view will contain (QA-003 DQ-17).

@@ -2,7 +2,7 @@
   "$description": "Motion tokens. Each easing token has a productive and an expressive variant.",
   "$extensions": {
     "dtrust": {
-      "document": "FND-006@1.4.2"
+      "document": "FND-006@1.4.3"
     }
   },
   "easing-standard-productive": {

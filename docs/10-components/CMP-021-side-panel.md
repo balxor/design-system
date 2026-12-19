@@ -1,12 +1,12 @@
 ---
 id: CMP-021
 title: Side panel
-version: 1.7.3
+version: 1.7.4
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.34.0, CON-003@1.10.2, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0, FND-006@1.4.2]
-related: [CMP-020, CON-002, FND-003, GOV-004, PAT-001, PAT-002, PAT-008, QA-002, REL-001]
+depends_on: [CMP-001@2.35.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0, FND-006@1.4.3]
+related: [CMP-020, CMP-055, CON-002, FND-003, GOV-004, PAT-001, PAT-002, PAT-008, QA-002, REL-001]
 ---
 
 # Side panel
@@ -80,4 +80,5 @@ Keyboard:
 
 ## Related rules
 
+- Wide details, such as a table, go in a bottom drawer (CMP-055).
 - Corners on the screen edge stay square (FND-004). Unsaved changes follow PAT-002.

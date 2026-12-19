@@ -1,11 +1,11 @@
 ---
 id: CON-003
 title: Definition of done
-version: 1.10.2
+version: 1.10.3
 status: approved
 owner: Design System Core Team
 last_reviewed: 2026-12-20
-depends_on: [QA-003@2.1.0, QA-004@2.1.2, DOC-004@1.4.0, ENG-002@1.21.1, CON-002@1.5.0, FND-001@1.5.0, QA-001@1.6.0, QA-002@1.16.1, DOC-001@1.4.0, ENG-001@1.9.1]
+depends_on: [QA-003@2.1.0, QA-004@2.1.3, DOC-004@1.4.0, ENG-002@1.21.2, CON-002@1.5.0, FND-001@1.5.0, QA-001@1.6.0, QA-002@1.16.2, DOC-001@1.4.0, ENG-001@1.9.2]
 related: [CMP-001, FND-002, FND-003, FND-004, FND-005, FND-006, GOV-004, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-010, REL-004]
 ---
 

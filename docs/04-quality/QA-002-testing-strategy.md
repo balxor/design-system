@@ -1,11 +1,11 @@
 ---
 id: QA-002
 title: Testing strategy
-version: 1.16.1
+version: 1.16.2
 status: approved
 owner: Engineering Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [QA-001@1.6.0, ENG-002@1.21.1]
+depends_on: [QA-001@1.6.0, ENG-002@1.21.2]
 related: [CMP-001, CON-003, DOC-003, ENG-001, ENG-003, FND-002, FND-006, GOV-004, PAT-003, QA-003, QA-004, REL-002]
 ---
 

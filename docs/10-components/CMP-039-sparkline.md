@@ -1,11 +1,11 @@
 ---
 id: CMP-039
 title: Sparkline
-version: 1.3.3
+version: 1.3.4
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.34.0, CON-003@1.10.2, FND-008@1.4.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.35.0, CON-003@1.10.3, FND-008@1.4.1, QA-001@1.6.0]
 related: [CMP-017, CMP-019, CMP-036, CON-002, CON-004, DOC-004, FND-003, GOV-004, QA-002, REL-001]
 ---
 

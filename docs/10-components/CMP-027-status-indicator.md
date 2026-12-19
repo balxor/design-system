@@ -1,11 +1,11 @@
 ---
 id: CMP-027
 title: Status indicator
-version: 1.8.3
+version: 1.8.4
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.34.0, CON-003@1.10.2, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.35.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-015, CMP-017, CMP-018, CON-002, ENG-002, FND-003, FND-007, GOV-004, QA-002, QA-003, REL-001]
 ---
 

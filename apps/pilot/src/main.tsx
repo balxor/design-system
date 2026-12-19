@@ -1,12 +1,31 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@balxor/styles';
 import './pilot.css';
+import { preview_Link as Link } from '@balxor/react';
+import { ErrorPage } from '@balxor/react/labs';
 import { ContractsOverview } from './ContractsOverview';
+import { MaintenanceSchedule } from './MaintenanceSchedule';
 import { SecurityOverview } from './SecurityOverview';
 import { ServiceHealth } from './ServiceHealth';
 
-// Three pilot pages. The Security overview is the default; `?page=contracts` opens the Contracts overview and `?page=services` the Service health page.
-const page = new URLSearchParams(location.search).get('page');
+// Four pilot pages, chosen with `?page=`. The Security overview is the default. Any other name opens the error page.
+const PAGES = { security: SecurityOverview, contracts: ContractsOverview, services: ServiceHealth, maintenance: MaintenanceSchedule };
 
-createRoot(document.getElementById('root')!).render(<StrictMode>{page === 'contracts' ? <ContractsOverview /> : page === 'services' ? <ServiceHealth /> : <SecurityOverview />}</StrictMode>);
+function NotFound() {
+  useEffect(() => document.documentElement.setAttribute('data-dt-theme', 'g100'), []);
+  return (
+    <main>
+      <ErrorPage kind="not-found" actions={<Link href="?page=security">Go to the Security overview</Link>} />
+    </main>
+  );
+}
+
+const name = new URLSearchParams(location.search).get('page') ?? 'security';
+const Page = Object.hasOwn(PAGES, name) ? PAGES[name as keyof typeof PAGES] : NotFound;
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Page />
+  </StrictMode>,
+);
