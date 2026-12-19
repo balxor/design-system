@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.67.0
+version: 1.68.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
@@ -833,6 +833,17 @@ This log holds every decision record required by GOV-002. Records are never dele
   - The automated tests pass. The design review and the screen reader test of the new features by a person are open. The features are in Storybook and not yet used in a pilot.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-001, CMP-010, CMP-017, CMP-023, CMP-028, CMP-035, CMP-036, CMP-051, FND-007, FND-008, PAT-002.
+
+### DEC-069 Version 0.5.0
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: version 0.4.0 in the registry does not contain the ten features that DEC-068 added to components in Preview. Betha reported on 2026-12-20 that the design review in Storybook and the NVDA screen reader test of these features passed, which closes the two open checks of DEC-068.
+- Options: follow the two week cadence of REL-002 with a prerelease; release version 0.5.0 at once.
+- Decision: the Design System Lead, Betha Morrison, releases version 0.5.0 of the five packages at once, without a prerelease. It adds the features of DEC-068 and two icons (FND-007). The features stay in Preview with the components they belong to. No export is removed or renamed.
+- Principle applied (DS-002): P5 Consistency.
+- Documents changed: none.
 
 ## Open decisions
 

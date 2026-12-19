@@ -1,6 +1,6 @@
 {
   "name": "@balxor/react",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "React implementations of DTrust components. Reference implementation (ENG-002).",
   "repository": {
     "type": "git",
@@ -17,8 +17,8 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@balxor/icons": "0.4.0",
-    "@balxor/styles": "0.4.0",
+    "@balxor/icons": "0.5.0",
+    "@balxor/styles": "0.5.0",
     "elkjs": "0.12.2"
   }
 }
