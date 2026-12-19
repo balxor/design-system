@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.65.0
+version: 1.66.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
@@ -804,6 +804,17 @@ This log holds every decision record required by GOV-002. Records are never dele
   - Business impact: as stated in DEC-017.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-001, CMP-052 to CMP-057.
+
+### DEC-067 Version 0.4.0
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: version 0.3.0 in the registry does not contain the page header (CMP-052), anchor navigation (CMP-053), empty state and error page (CMP-054), bottom drawer (CMP-055), event timeline (CMP-056) and Gantt schedule (CMP-057), which moved to Preview with DEC-066.
+- Options: follow the two week cadence of REL-002 with a prerelease; release version 0.4.0 at once.
+- Decision: the Design System Lead, Betha Morrison, releases version 0.4.0 of the five packages at once, without a prerelease. It adds the six components and five icons (FND-007). The heatmap (CMP-042) scrolls inside its frame below the `lg` breakpoint. No export is removed or renamed.
+- Principle applied (DS-002): P5 Consistency.
+- Documents changed: none.
 
 ## Open decisions
 
