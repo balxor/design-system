@@ -1,6 +1,6 @@
 import { cloneElement, useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronDown, EllipsisVertical, Info, X } from '@dtrust/icons';
+import { ChevronDown, EllipsisVertical, Info, X } from '@balxor/icons';
 import { Button, type ButtonKind } from './Button';
 import { cx, useDtId, type ControlSize } from './util';
 

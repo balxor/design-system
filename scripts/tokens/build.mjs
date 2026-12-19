@@ -170,7 +170,7 @@ function buildTailwind(base, semanticNames) {
     }
   }
   if (!tok('breakpoint-md')) throw new Error('breakpoint tokens missing');
-  return `/* ${HEADER} */\n/* Tailwind CSS v4 theme for DTrust. Use: @import "tailwindcss"; @import "@dtrust/tokens/css"; @import "@dtrust/tokens/tailwind"; */\n\n@theme inline {\n${lines.map((l) => `  ${l}`).join('\n')}\n}\n`;
+  return `/* ${HEADER} */\n/* Tailwind CSS v4 theme for DTrust. Use: @import "tailwindcss"; @import "@balxor/tokens/css"; @import "@balxor/tokens/tailwind"; */\n\n@theme inline {\n${lines.map((l) => `  ${l}`).join('\n')}\n}\n`;
 }
 
 export async function buildAll() {

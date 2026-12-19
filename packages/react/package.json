@@ -1,9 +1,24 @@
 {
-  "name": "@dtrust/react",
-  "version": "0.1.0",
+  "name": "@balxor/react",
+  "version": "0.2.0",
   "description": "React implementations of DTrust components. Reference implementation (ENG-002).",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/balxor/design-system.git",
+    "directory": "packages/react"
+  },
   "type": "module",
-  "exports": { ".": "./src/index.ts", "./labs": "./src/labs.ts" },
-  "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
-  "dependencies": { "@dtrust/icons": "0.2.0", "@dtrust/styles": "0.1.0", "elkjs": "0.12.2" }
+  "exports": {
+    ".": "./src/index.ts",
+    "./labs": "./src/labs.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@balxor/icons": "0.2.0",
+    "@balxor/styles": "0.2.0",
+    "elkjs": "0.12.2"
+  }
 }

@@ -1,11 +1,11 @@
 ---
 id: CMP-043
 title: Dashboard grid
-version: 1.2.0
+version: 1.2.1
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [CMP-001@2.32.0, CMP-023@1.6.0, CON-003@1.10.0, FND-004@1.13.0, PAT-001@1.4.0, QA-001@1.6.0]
+last_reviewed: 2026-12-19
+depends_on: [CMP-001@2.32.1, CMP-023@1.6.1, CON-003@1.10.1, FND-004@1.13.0, PAT-001@1.4.0, QA-001@1.6.0]
 related: [CMP-019, CMP-044, CON-002, CON-004, DOC-004, FND-003, FND-007, FND-008, GOV-004, PAT-002, QA-002, REL-001]
 ---
 

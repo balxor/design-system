@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
-import { Calendar, ChevronLeft, ChevronRight, CircleX, Minus, Plus } from '@dtrust/icons';
+import { Calendar, ChevronLeft, ChevronRight, CircleX, Minus, Plus } from '@balxor/icons';
 import { InlineNotification } from './Notification';
 import { cx, useDtId, type ControlSize } from './util';
 

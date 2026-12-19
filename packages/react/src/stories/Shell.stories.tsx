@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Search as SearchIcon } from '@dtrust/icons';
+import { Search as SearchIcon } from '@balxor/icons';
 import {
   preview_Button as Button,
   preview_Content as Content,

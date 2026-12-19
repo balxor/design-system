@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Search as SearchIcon } from '@dtrust/icons';
+import { Search as SearchIcon } from '@balxor/icons';
 import { cx, useDtId } from './util';
 
 // CMP-025 Command palette. Behavior: PAT-005.

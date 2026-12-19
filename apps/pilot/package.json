@@ -1,10 +1,10 @@
 {
-  "name": "@dtrust/pilot",
+  "name": "@balxor/pilot",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@dtrust/react": "0.1.0",
-    "@dtrust/styles": "0.1.0"
+    "@balxor/react": "0.2.0",
+    "@balxor/styles": "0.2.0"
   }
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CircleArrowDown, CircleCheck, CircleX, Diamond, Info, OctagonAlert, TriangleAlert, X } from '@dtrust/icons';
+import { CircleArrowDown, CircleCheck, CircleX, Diamond, Info, OctagonAlert, TriangleAlert, X } from '@balxor/icons';
 import { cx } from './util';
 
 // CMP-018 Tag: categories and filter values only. Status uses StatusIndicator (QA-003 DQ-23).

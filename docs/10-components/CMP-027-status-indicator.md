@@ -1,11 +1,11 @@
 ---
 id: CMP-027
 title: Status indicator
-version: 1.8.0
+version: 1.8.1
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [CMP-001@2.32.0, CON-003@1.10.0, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.0, QA-001@1.6.0]
+last_reviewed: 2026-12-19
+depends_on: [CMP-001@2.32.1, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-015, CMP-017, CMP-018, CON-002, ENG-002, FND-003, FND-007, GOV-004, QA-002, QA-003, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-015, CMP-017, CMP-018, CON-002, ENG-002, FND-003, FND-007, GOV-004
 
 A status indicator shows the state of an item, such as a sensor that is offline or an alert under investigation, with an icon and a text label. Its severity variant ranks findings, alerts and incidents. It is used in table cells, lists and summaries. A message about the result of an action is a notification (CMP-015). A category or a filter value is a tag (CMP-018).
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@dtrust/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 

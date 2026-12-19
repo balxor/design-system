@@ -1,12 +1,12 @@
 ---
 id: REL-002
 title: Release process
-version: 1.2.0
+version: 1.3.0
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [REL-001@1.3.0, QA-002@1.15.0, GOV-001@1.3.0]
-related: [CON-001, DOC-003, GOV-003, GOV-004, REL-003, REL-004]
+last_reviewed: 2026-12-19
+depends_on: [REL-001@1.3.1, QA-002@1.16.0, GOV-001@1.3.0]
+related: [CON-001, DOC-003, ENG-002, GOV-003, GOV-004, REL-003, REL-004]
 ---
 
 # Release process
@@ -26,10 +26,24 @@ Each release has a release lead and a release sidekick from the core engineering
 ## Minor release steps
 
 1. Code freeze for the release at the end of Friday before the last Monday of the sprint. Only fixes for issues found in the prerelease merge after it.
-2. Monday: the release lead runs the version workflow with release type `preminor`. It creates version `X.Y.0-rc.0`, a git tag and a prerelease on the package registry with the `next` tag.
+2. Monday: the release lead runs the version workflow with release type `preminor`. It creates version `X.Y.0-rc.0`, a git tag and a prerelease on the package registry (ENG-002) with the `next` tag.
 3. Monday to Wednesday: the sidekick upgrades one consuming product to the prerelease and runs its smoke tests. Fixes produce `rc.1`, `rc.2` and so on with release type `prerelease`.
 4. Wednesday: the release lead runs the version workflow with release type `minor`. The tag triggers the release workflow, which reruns the tests in QA-002 and promotes the packages to the `latest` tag.
 5. The product manager (core) publishes the release notes and the announcement.
+
+## Publishing
+
+The workflow `.github/workflows/publish.yml` publishes the packages to GitHub Packages when a version tag is pushed (GOV-004, DEC-062). It stops at the first step that fails:
+
+1. Type check and tests (QA-002).
+2. Build of the published form of every package, `npm run packages:build`. The build fails when the packages do not all have the same version.
+3. Comparison of the package version with the tag, so `v0.2.0` publishes only version 0.2.0.
+4. Installation of the packages in an empty product, `npm run packages:check`.
+5. Publication. A version with a prerelease part, such as `0.3.0-rc.0`, gets the `next` tag; every other version gets the `latest` tag. A version that is already published is skipped, so a failed run can be repeated.
+
+A published version is never replaced. A correction is a new version.
+
+A new package is private after its first publication. The owner of the GitHub account makes it public in the package settings. GitHub does not allow a public package to become private again.
 
 ## Patch release steps
 

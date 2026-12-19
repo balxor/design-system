@@ -1,11 +1,11 @@
 ---
 id: PAT-009
 title: Notifications
-version: 1.2.0
+version: 1.2.1
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [CMP-015@1.16.0, DOC-004@1.4.0, QA-001@1.6.0]
+last_reviewed: 2026-12-19
+depends_on: [CMP-015@1.16.1, DOC-004@1.4.0, QA-001@1.6.0]
 related: [CMP-014, CMP-020, CMP-027, CMP-037, FND-002, FND-007, GOV-004, PAT-002, PAT-004, PAT-006, PAT-008]
 ---
 

@@ -7,7 +7,7 @@ const css = fs.readFileSync('packages/styles/src/components.css', 'utf8').replac
 const tokensCss = fs.readFileSync('packages/tokens/dist/css/tokens.css', 'utf8');
 const breakpoints = new Set([...tokensCss.matchAll(/--dt-breakpoint-[a-z]+: ([\d.]+rem);/g)].map((m) => m[1]));
 
-describe('@dtrust/styles', () => {
+describe('@balxor/styles', () => {
   it('uses no raw colors', () => {
     expect(css.match(/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(/gi) ?? []).toEqual([]);
   });

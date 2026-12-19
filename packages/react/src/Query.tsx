@@ -1,4 +1,4 @@
-import { CircleX, Search } from '@dtrust/icons';
+import { CircleX, Search } from '@balxor/icons';
 import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Button } from './Button';
 import { cx, useDtId } from './util';

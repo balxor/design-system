@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight } from '@dtrust/icons';
+import { ChevronLeft, ChevronRight } from '@balxor/icons';
 import { OverflowMenu } from './Overlay';
 import { cx, useDtId, type ControlSize } from './util';
 

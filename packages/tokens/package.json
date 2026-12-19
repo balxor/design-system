@@ -1,9 +1,16 @@
 {
-  "name": "@dtrust/tokens",
-  "version": "0.1.0",
+  "name": "@balxor/tokens",
+  "version": "0.2.0",
   "description": "DTrust design tokens generated from the DTCG source in tokens/.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/balxor/design-system.git",
+    "directory": "packages/tokens"
+  },
   "type": "module",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "types": "./dist/js/tokens.d.ts",
@@ -13,5 +20,7 @@
     "./scss": "./dist/scss/_tokens.scss",
     "./tailwind": "./dist/tailwind/theme.css"
   },
-  "sideEffects": ["*.css"]
+  "sideEffects": [
+    "*.css"
+  ]
 }

@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@dtrust/styles';
+import '@balxor/styles';
 import './pilot.css';
 import { ContractsOverview } from './ContractsOverview';
 import { SecurityOverview } from './SecurityOverview';

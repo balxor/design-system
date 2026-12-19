@@ -1,10 +1,10 @@
 ---
 id: CON-004
 title: Labs
-version: 1.3.0
+version: 1.3.1
 status: approved
 owner: Design System Lead
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-19
 depends_on: [CON-002@1.5.0, GOV-001@1.3.0]
 related: [CMP-001, ENG-002, GOV-003, GOV-004]
 ---
@@ -41,7 +41,7 @@ Code:
 ## Submission
 
 1. Open a proposal issue with the `labs` label (GOV-003). State the contributors, the problem and the evidence collected so far.
-2. Code goes into the `labs/` workspace of the code repository through a pull request. Labs packages are published under a separate `labs` package scope (ENG-002). Core components that the core team builds in Discovery are an exception: they are exported from the `@dtrust/react/labs` entry point until they pass the exit gate into Preview (GOV-004, DEC-036).
+2. Code goes into the `labs/` workspace of the code repository through a pull request. Labs packages are published under a separate `labs` package scope (ENG-002). Core components that the core team builds in Discovery are an exception: they are exported from the `@balxor/react/labs` entry point until they pass the exit gate into Preview (GOV-004, DEC-036).
 3. Design work goes into the asset's folder in `labs/` as a draft specification and a prototype in code.
 
 ## Leaving Labs

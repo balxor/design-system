@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/react-vite';
-import '@dtrust/styles';
+import '@balxor/styles';
 
 const preview: Preview = {
   globalTypes: {

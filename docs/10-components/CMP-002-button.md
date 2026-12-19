@@ -1,11 +1,11 @@
 ---
 id: CMP-002
 title: Button
-version: 1.8.0
+version: 1.8.1
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [CMP-001@2.32.0, CON-003@1.10.0, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.0, QA-001@1.6.0]
+last_reviewed: 2026-12-19
+depends_on: [CMP-001@2.32.1, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-003, CMP-016, CON-002, DOC-004, ENG-002, FND-001, FND-003, GOV-004, PAT-002, PAT-005, QA-002, QA-003, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-003, CMP-016, CON-002, DOC-004, ENG-002, FND-001, FND-003, GOV-004
 
 A button starts an action: it submits, saves, opens a dialog or runs a command. A control that moves the user to another page is a link (CMP-003).
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@dtrust/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 

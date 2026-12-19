@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_Button as Button, preview_Checkbox as Checkbox, preview_CheckboxGroup as CheckboxGroup, preview_Link as Link, preview_Popover as Popover, preview_Toggletip as Toggletip, preview_Tooltip as Tooltip } from '../index';
-import { Download } from '@dtrust/icons';
+import { Download } from '@balxor/icons';
 
 // CMP-022 Popover, tooltip and toggletip (Preview). All data is sample data.
 const meta = {

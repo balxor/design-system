@@ -1,4 +1,4 @@
-// @dtrust/react: React implementations of DTrust components (ENG-002). Each export names its specification.
+// @balxor/react: React implementations of DTrust components (ENG-002). Each export names its specification.
 // Components in Preview are exported with the `preview_` prefix (REL-001). Their API can change in a minor version.
 export { Button as preview_Button, type ButtonProps, type ButtonKind } from './Button'; // CMP-002
 export { Link as preview_Link, Header as preview_Header, SideNav as preview_SideNav, Content as preview_Content, type SideNavItem } from './Shell'; // CMP-003, CMP-014

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { preview_Button as Button, preview_Select as Select, preview_SidePanel as SidePanel, preview_TextInput as TextInput, preview_FileUploader as FileUploader, preview_ProgressIndicator as ProgressIndicator, preview_PropertyList as PropertyList, preview_formatFileSize as formatFileSize, type UploadFile } from '@dtrust/react';
-import { preview_ComboBox as ComboBox, preview_MultiSelect as MultiSelect } from '@dtrust/react';
+import { preview_Button as Button, preview_Select as Select, preview_SidePanel as SidePanel, preview_TextInput as TextInput, preview_FileUploader as FileUploader, preview_ProgressIndicator as ProgressIndicator, preview_PropertyList as PropertyList, preview_formatFileSize as formatFileSize, type UploadFile } from '@balxor/react';
+import { preview_ComboBox as ComboBox, preview_MultiSelect as MultiSelect } from '@balxor/react';
 
 // Pilot: Create incident, a multistep form in a side panel (PAT-006). The last step is a review step. All data is sample data.
 

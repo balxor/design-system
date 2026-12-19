@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode, type TextareaHTMLAttributes } from 'react';
-import { CircleCheck, CircleX, Info, TriangleAlert, X } from '@dtrust/icons';
+import { CircleCheck, CircleX, Info, TriangleAlert, X } from '@balxor/icons';
 import { cx, useDtId } from './util';
 import type { NotificationKind } from './Notification';
 

@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown } from '@dtrust/icons';
+import { ArrowDown, ArrowUp, ArrowUpDown } from '@balxor/icons';
 import { cx, useDtId, type ControlSize } from './util';
 import { SkeletonText } from './Loading';
 

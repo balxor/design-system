@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "packages/**"
+      - "scripts/packages/**"
       - "apps/**"
       - "tokens/**"
       - "package.json"
@@ -17,6 +18,7 @@ on:
     branches: [main]
     paths:
       - "packages/**"
+      - "scripts/packages/**"
       - "apps/**"
       - "tokens/**"
       - "package.json"
@@ -45,6 +47,10 @@ jobs:
         run: npm run storybook:build
       - name: Build the pilot page
         run: npm run pilot:build
+      - name: Build the packages as they are published
+        run: npm run packages:build
+      - name: Check the packages in an empty product
+        run: npm run packages:check
 
   visual-regression:
     runs-on: ubuntu-latest

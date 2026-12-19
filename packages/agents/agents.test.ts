@@ -19,7 +19,7 @@ test('the committed guidance matches a fresh build', () => {
   expect(dist('SKILL.md')).toBe(outputs['SKILL.md']);
 });
 
-test('the component index names every runtime export of @dtrust/react', () => {
+test('the component index names every runtime export of @balxor/react', () => {
   const source = fs.readFileSync('packages/react/src/index.ts', 'utf8');
   const names = [...source.matchAll(/export \{([^}]*)\}/g)].flatMap((m) => m[1].split(','))
     .map((s) => s.trim()).filter((s) => s && !s.startsWith('type ')).map((s) => s.split(/\s+as\s+/).pop()!);

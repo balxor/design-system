@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CircleCheck, CircleX } from '@dtrust/icons';
+import { CircleCheck, CircleX } from '@balxor/icons';
 import { cx, useDtId } from './util';
 
 // CMP-016 Loading indicators

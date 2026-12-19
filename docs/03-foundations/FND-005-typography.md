@@ -1,10 +1,10 @@
 ---
 id: FND-005
 title: Typography
-version: 1.6.0
+version: 1.6.1
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-19
 depends_on: [FND-001@1.5.0, QA-001@1.6.0]
 related: [ENG-002, FND-004, GOV-004, PAT-001, QA-003, QA-004]
 ---
@@ -13,7 +13,7 @@ related: [ENG-002, FND-004, GOV-004, PAT-001, QA-003, QA-004]
 
 ## Typefaces
 
-DTrust uses one sans-serif family for interface text and one monospace family for code. DTrust uses IBM Plex Sans for interface text and IBM Plex Mono for code (GOV-004, DEC-004). Both are licensed under the SIL Open Font License, which allows use, bundling and self-hosting in DTrust products. `@dtrust/styles` delivers the font files for the three weights of IBM Plex Sans and the regular weight of IBM Plex Mono, so products self-host them without a separate font service (ENG-002).
+DTrust uses one sans-serif family for interface text and one monospace family for code. DTrust uses IBM Plex Sans for interface text and IBM Plex Mono for code (GOV-004, DEC-004). Both are licensed under the SIL Open Font License, which allows use, bundling and self-hosting in DTrust products. `@balxor/styles` delivers the font files for the three weights of IBM Plex Sans and the regular weight of IBM Plex Mono, so products self-host them without a separate font service (ENG-002).
 
 ## Type sets
 

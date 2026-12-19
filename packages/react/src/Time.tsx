@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Clock, RefreshCw } from '@dtrust/icons';
+import { ChevronDown, Clock, RefreshCw } from '@balxor/icons';
 import { Button } from './Button';
 import { Select, TextInput } from './Fields';
 import { cx, useDtId, type ControlSize } from './util';

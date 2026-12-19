@@ -1,4 +1,4 @@
-import { preview_tokenizeQuery as tokenizeQuery, type QueryField } from '@dtrust/react';
+import { preview_tokenizeQuery as tokenizeQuery, type QueryField } from '@balxor/react';
 
 // Pilot: evaluates a hunt query from the query editor (CMP-045) against one record.
 // Conditions next to each other mean AND. NOT binds tightest, then AND, then OR.

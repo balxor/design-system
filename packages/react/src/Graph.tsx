@@ -1,4 +1,4 @@
-import { BrickWall, CircleCheck, CircleX, Cloud, Database, Globe, Layers, Monitor, Network, Router, Server, TriangleAlert, Wifi, type Icon } from '@dtrust/icons';
+import { BrickWall, CircleCheck, CircleX, Cloud, Database, Globe, Layers, Monitor, Network, Router, Server, TriangleAlert, Wifi, type Icon } from '@balxor/icons';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Button } from './Button';
 import { DataTable, type DataTableHeader } from './DataTable';

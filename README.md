@@ -55,9 +55,39 @@ Start with [DS-001 System overview](docs/00-system/DS-001-system-overview.md).
 | Components | [CMP-001 Component inventory](docs/10-components/CMP-001-component-inventory.md) |
 | Reference | [GLO-001 Glossary](docs/08-reference/GLO-001-glossary.md) |
 
+## Storybook
+
+The components can be tried in the browser at https://balxor.github.io/design-system/. Every component has a playground story, and the toolbar switches between the four themes. The page is updated after every push to `main` (ENG-001).
+
+## Install the packages
+
+The packages are published to GitHub Packages under the scope `@balxor` (ENG-002). GitHub asks for a token on every installation, also for public packages.
+
+1. Create a [personal access token (classic)](https://github.com/settings/tokens/new?scopes=read:packages&description=DTrust%20packages) with the scope `read:packages`, and put it in the environment variable `GITHUB_PACKAGES_TOKEN`. Do not commit the token.
+
+2. Add an `.npmrc` file to the root of the product repository:
+
+   ```
+   @balxor:registry=https://npm.pkg.github.com
+   //npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
+   ```
+
+3. Install the packages:
+
+   ```
+   npm install @balxor/react @balxor/styles @balxor/icons @balxor/tokens
+   ```
+
+4. Import the styles once, then use the components:
+
+   ```tsx
+   import '@balxor/styles';
+   import { preview_Button as Button } from '@balxor/react';
+   ```
+
 ## Design tokens
 
-The token source is in `tokens/`, written in the W3C Design Tokens Community Group format (FND-001). The build writes the `@dtrust/tokens` package to `packages/tokens/dist/`: CSS custom properties for all four themes, Sass variables, JavaScript with TypeScript declarations and a Tailwind CSS theme.
+The token source is in `tokens/`, written in the W3C Design Tokens Community Group format (FND-001). The build writes the `@balxor/tokens` package to `packages/tokens/dist/`: CSS custom properties for all four themes, Sass variables, JavaScript with TypeScript declarations and a Tailwind CSS theme.
 
 Requires Node.js 22 or later.
 
@@ -71,7 +101,7 @@ npm run tokens:check
 
 ## Components
 
-`@dtrust/react` holds the components; all of them are in Preview and exported with the `preview_` prefix (REL-001), and `@dtrust/react/labs` is kept for future components in Discovery (CON-004). `@dtrust/styles` holds their CSS and fonts, and `@dtrust/icons` the icons. Products built with Tailwind CSS v4 import the theme in `@dtrust/tokens/tailwind` (ENG-002). The inventory and the specification of each component are in [CMP-001](docs/10-components/CMP-001-component-inventory.md). `apps/pilot` holds three pilot pages built only from these packages: Security overview, the default, Contracts overview at `?page=contracts` and Service health at `?page=services` (GOV-004, DEC-016, DEC-037 and DEC-053).
+`@balxor/react` holds the components; all of them are in Preview and exported with the `preview_` prefix (REL-001), and `@balxor/react/labs` is kept for future components in Discovery (CON-004). `@balxor/styles` holds their CSS and fonts, and `@balxor/icons` the icons. Products built with Tailwind CSS v4 import the theme in `@balxor/tokens/tailwind` (ENG-002). The inventory and the specification of each component are in [CMP-001](docs/10-components/CMP-001-component-inventory.md). `apps/pilot` holds three pilot pages built only from these packages: Security overview, the default, Contracts overview at `?page=contracts` and Service health at `?page=services` (GOV-004, DEC-016, DEC-037 and DEC-053).
 
 ```
 npm test
@@ -83,7 +113,7 @@ npm run pilot:dev
 
 `npm run vrt` compares screenshots of every Storybook story with the baselines in `tests/vrt/__screenshots__`. It needs Docker and a fresh `npm run storybook:build`, and `npm run vrt:update` replaces the baselines after an intended change (QA-002).
 
-CI runs the type check, the tests, the Storybook build, the visual regression tests and the pilot build on every pull request that touches the packages (`.github/workflows/packages.yml`).
+CI runs the type check, the tests, the Storybook build, the visual regression tests, the pilot build and an installation of the packages in an empty product on every pull request that touches the packages (`.github/workflows/packages.yml`). A version tag publishes the packages (`.github/workflows/publish.yml`, REL-002).
 
 ## Traceability
 
@@ -107,12 +137,12 @@ The procedure is in [DOC-003](docs/07-documentation/DOC-003-change-impact-proced
 
 ## How to use with AI agents
 
-Product teams that write interface code with a coding agent install `@dtrust/agents` in the product repository. The agent then builds screens from the DTrust components, tokens, icons and rules instead of writing its own (ENG-003).
+Product teams that write interface code with a coding agent install `@balxor/agents` in the product repository. The agent then builds screens from the DTrust components, tokens, icons and rules instead of writing its own (ENG-003).
 
-1. Install the package and write the guidance:
+1. Give the repository access to the registry, as in [Install the packages](#install-the-packages). Then install the package and write the guidance:
 
    ```
-   npm install --save-dev @dtrust/agents
+   npm install --save-dev @balxor/agents
    npx dtrust-agents init
    ```
 
@@ -135,7 +165,7 @@ Product teams that write interface code with a coding agent install `@dtrust/age
    npx dtrust-agents check
    ```
 
-5. After an upgrade of `@dtrust/agents`, run `npx dtrust-agents update` and commit the result with the upgrade.
+5. After an upgrade of `@balxor/agents`, run `npx dtrust-agents update` and commit the result with the upgrade.
 
 For ChatGPT in a browser and other tools that only take pasted instructions, print the rules and paste them into the tool:
 
@@ -145,6 +175,6 @@ npx dtrust-agents print rules
 
 `--skip` leaves out files the team does not want, for example `npx dtrust-agents init --skip gemini,copilot`. `npx dtrust-agents remove` takes everything out again.
 
-Maintainers of this repository: the guidance is generated from the documents and the `@dtrust/react` exports. After a change to either, run `npm run agents:build` and commit `packages/agents/dist/`. CI fails when the committed guidance differs from a fresh build (`npm run agents:check`).
+Maintainers of this repository: the guidance is generated from the documents and the `@balxor/react` exports. After a change to either, run `npm run agents:build` and commit `packages/agents/dist/`. CI fails when the committed guidance differs from a fresh build (`npm run agents:check`).
 
 Author: Kenshin Himura, DTrust.

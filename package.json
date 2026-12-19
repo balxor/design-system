@@ -7,6 +7,8 @@
     "tokens:check": "node scripts/tokens/check.mjs",
     "agents:build": "node scripts/agents/build.mjs",
     "agents:check": "node scripts/agents/build.mjs --check",
+    "packages:build": "node scripts/packages/build.mjs",
+    "packages:check": "node scripts/packages/check.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "pilot:dev": "vite apps/pilot",

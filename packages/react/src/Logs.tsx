@@ -1,4 +1,4 @@
-import { CircleX, Info, TriangleAlert, X } from '@dtrust/icons';
+import { CircleX, Info, TriangleAlert, X } from '@balxor/icons';
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Button } from './Button';
 import { OverflowMenu } from './Overlay';

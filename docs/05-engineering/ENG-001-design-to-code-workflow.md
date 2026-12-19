@@ -1,11 +1,11 @@
 ---
 id: ENG-001
 title: Design-to-code workflow
-version: 1.8.0
+version: 1.9.0
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [FND-001@1.5.0, FND-003@1.5.0, ENG-002@1.20.0, CON-002@1.5.0]
+last_reviewed: 2026-12-19
+depends_on: [FND-001@1.5.0, FND-003@1.5.0, ENG-002@1.21.0, CON-002@1.5.0]
 related: [CMP-001, CON-003, DOC-003, FND-002, GOV-004, QA-002, REL-002]
 ---
 
@@ -55,6 +55,8 @@ There is no separate handoff document. Designers link the specification in the i
 
 ## Storybook
 
-Storybook is the reference for code behavior and the place of design review (GOV-004, DEC-022). DTrust has one Storybook, for `@dtrust/react`. Its configuration is in `.storybook/` and the stories are in `packages/react/src/stories/`. Every component has a default story and a playground story. Preview components appear under a Preview section. A toolbar switches between the four themes (FND-003), and the accessibility panel runs axe-core on each story, color contrast included.
+Storybook is the reference for code behavior and the place of design review (GOV-004, DEC-022). DTrust has one Storybook, for `@balxor/react`. Its configuration is in `.storybook/` and the stories are in `packages/react/src/stories/`. Every component has a default story and a playground story. Preview components appear under a Preview section. A toolbar switches between the four themes (FND-003), and the accessibility panel runs axe-core on each story, color contrast included.
+
+The Storybook of the `main` branch is published at https://balxor.github.io/design-system/. The workflow `.github/workflows/storybook-pages.yml` builds and publishes it after every push to `main` (GOV-004, DEC-062).
 
 `npm run storybook` starts Storybook locally. `npm run storybook:build` writes a static build, which CI builds on every pull request that touches the packages.

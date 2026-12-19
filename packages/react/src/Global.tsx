@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Bell, CircleCheck, CircleX, Info, TriangleAlert, X } from '@dtrust/icons';
+import { Bell, CircleCheck, CircleX, Info, TriangleAlert, X } from '@balxor/icons';
 import { cx, useDtId } from './util';
 
 // Product-wide messages (PAT-009): the banner variant of CMP-015 and the notification panel, CMP-037.

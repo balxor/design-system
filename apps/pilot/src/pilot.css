@@ -1,4 +1,4 @@
-/* Page layout for the pilot. Tokens only, as in @dtrust/styles. */
+/* Page layout for the pilot. Tokens only, as in @balxor/styles. */
 .pilot-review { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dt-spacing-05); padding: var(--dt-spacing-03) var(--dt-spacing-05); background: var(--dt-layer-accent-01); border-block-end: var(--dt-border-width-01) solid var(--dt-border-subtle-01); }
 .pilot-review__label { color: var(--dt-text-secondary); font: var(--dt-label-01-font-weight) var(--dt-label-01-font-size) / var(--dt-label-01-line-height) var(--dt-label-01-font-family); letter-spacing: var(--dt-label-01-letter-spacing); }
 .dt--header .pilot-palette-button { color: var(--dt-text-secondary); min-inline-size: var(--dt-width-overlay-sm); justify-content: flex-start; }

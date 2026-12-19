@@ -1,5 +1,5 @@
 import { forwardRef, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
-import { X, CircleX, Search as SearchIcon } from '@dtrust/icons';
+import { X, CircleX, Search as SearchIcon } from '@balxor/icons';
 import { cx, useDtId, type ControlSize } from './util';
 
 // CMP-004 Text input

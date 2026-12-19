@@ -1,4 +1,4 @@
-import { CircleX, GripVertical, Maximize2, RefreshCw, TriangleAlert } from '@dtrust/icons';
+import { CircleX, GripVertical, Maximize2, RefreshCw, TriangleAlert } from '@balxor/icons';
 import { useRef, useState, type DragEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Button } from './Button';
 import { SkeletonText } from './Loading';

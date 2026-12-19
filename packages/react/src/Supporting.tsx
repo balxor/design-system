@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType, type DragEvent, type KeyboardEvent, type ReactNode } from 'react';
-import { ChevronDown, ChevronRight, Circle, CircleCheck, CircleDot, Copy, OctagonAlert, Upload, X } from '@dtrust/icons';
+import { ChevronDown, ChevronRight, Circle, CircleCheck, CircleDot, Copy, OctagonAlert, Upload, X } from '@balxor/icons';
 import { Button } from './Button';
 import { InlineLoading } from './Loading';
 import { cx, useDtId, type ControlSize } from './util';

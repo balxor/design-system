@@ -1,11 +1,11 @@
 ---
 id: FND-007
 title: Icons
-version: 2.12.0
+version: 2.12.1
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [FND-001@1.5.0, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.0, QA-001@1.6.0, ENG-002@1.20.0]
+last_reviewed: 2026-12-19
+depends_on: [FND-001@1.5.0, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0, ENG-002@1.21.0]
 related: [CMP-002, CMP-006, CMP-009, CMP-012, CMP-014, CMP-015, CMP-017, CMP-022, CMP-023, CMP-025, CMP-027, CMP-028, CMP-031, CMP-032, CMP-033, CMP-037, CMP-038, CMP-043, CMP-044, CMP-048, CMP-049, CON-001, GOV-004, PAT-004, QA-003]
 ---
 
@@ -13,7 +13,7 @@ related: [CMP-002, CMP-006, CMP-009, CMP-012, CMP-014, CMP-015, CMP-017, CMP-022
 
 ## Icon set
 
-DTrust icons are line icons with rounded ends, drawn on a 24px grid. `@dtrust/icons` exports them as React components, built on the open source `lucide-react` package (ENG-002, GOV-004 DEC-032). Components and products import icons only from `@dtrust/icons`. An icon that is not exported yet is added to the package by a pull request that names the component or screen that needs it (CON-001). Products do not draw their own icons and do not import icons from other sets.
+DTrust icons are line icons with rounded ends, drawn on a 24px grid. `@balxor/icons` exports them as React components, built on the open source `lucide-react` package (ENG-002, GOV-004 DEC-032). Components and products import icons only from `@balxor/icons`. An icon that is not exported yet is added to the package by a pull request that names the component or screen that needs it (CON-001). Products do not draw their own icons and do not import icons from other sets.
 
 The package exports these icons:
 
@@ -51,7 +51,7 @@ One icon has one meaning across all DTrust products. An icon that already has a 
 
 ## Line weight
 
-Every icon has a 1.5px line at every size. The line does not scale with the icon, so a 16px icon is as sharp as a 24px icon. `@dtrust/icons` sets this by default, and products do not change it.
+Every icon has a 1.5px line at every size. The line does not scale with the icon, so a 16px icon is as sharp as a 24px icon. `@balxor/icons` sets this by default, and products do not change it.
 
 ## Sizes
 
@@ -91,7 +91,7 @@ DTrust does not use pictograms (GOV-004, DEC-031). The products are internal wor
 ## Code
 
 ```tsx
-import { Download } from '@dtrust/icons';
+import { Download } from '@balxor/icons';
 
 <Download aria-hidden="true" />
 <Download size={20} aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, CircleX } from '@dtrust/icons';
+import { ChevronDown, ChevronRight, CircleX } from '@balxor/icons';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { cx, useDtId } from './util';
 

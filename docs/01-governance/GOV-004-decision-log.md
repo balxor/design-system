@@ -1,10 +1,10 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.60.0
+version: 1.61.0
 status: approved
 owner: Design System Lead
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-19
 depends_on: [GOV-002@1.1.0]
 related: [CMP-001, CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CON-001, CON-002, CON-003, CON-004, DOC-001, DOC-002, DOC-003, DOC-004, DS-001, DS-002, ENG-001, ENG-002, ENG-003, FND-001, FND-002, FND-003, FND-004, FND-005, FND-006, FND-007, FND-008, GLO-001, GOV-001, GOV-003, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-001, QA-002, QA-003, QA-004, REL-001, REL-002, REL-004]
 ---
@@ -200,13 +200,13 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: The component specifications (DEC-015) existed only on paper. A pilot built one real screen, the Contracts overview (PAT-001 dashboard landing), with React components that follow the specifications, to find rules that do not work before the system grows.
 - Options: build all 26 components before any screen; build only the components one screen needs and fix the rules that screen exposes.
-- Decision: build the components the screen needs in `@dtrust/react`, `@dtrust/styles` and `@dtrust/icons`, with behavior, keyboard and axe-core tests and a style test that rejects raw values. The pilot found these defects, now fixed:
+- Decision: build the components the screen needs in `@balxor/react`, `@balxor/styles` and `@balxor/icons`, with behavior, keyboard and axe-core tests and a style test that rejects raw values. The pilot found these defects, now fixed:
   1. CMP-011 paired the selected segment with `text-inverse`, which gives white text on the white selected background. The selected label now uses `text-primary`.
   2. CMP-014 colored the header with inverse tokens, which turn light in the Gray 90 and Gray 100 themes. The header is now a Gray 100 theme zone (FND-003) with ordinary tokens.
   3. CMP-018 allowed tags to show status, which QA-003 DQ-23 forbids, and named a yellow tag that does not exist. Status now uses a new component, the status indicator (CMP-027). The 18px tag size is dropped because no token gives that height.
   4. FND-004 had no tokens for the side navigation and overlay widths. `width-side-nav` and `width-overlay-sm`, `-md` and `-lg` are added, and the token check compares them with FND-004.
   5. CSS custom properties cannot be used in media queries. FND-004 now states that a media query repeats a breakpoint token value, and the style test checks it.
-  6. No document said how the IBM Plex fonts reach a product, and ENG-002 allowed `@dtrust/styles` no dependency other than the tokens. `@dtrust/styles` now delivers the font files, and ENG-002 allows the font packages.
+  6. No document said how the IBM Plex fonts reach a product, and ENG-002 allowed `@balxor/styles` no dependency other than the tokens. `@balxor/styles` now delivers the font files, and ENG-002 allows the font packages.
   7. CMP-001 let a component reach Preview when kit and code pass CON-003, which contradicts the Preview gate in CON-002. CMP-001 now follows CON-002.
   8. CMP-017 placed `aria-sort` on the sort button; it belongs on the column header. CMP-019 had no rule for a key figure that cannot be shown.
 - All components stay at Draft: the pilot gives measurable results, but stakeholder teams and a business value are not yet named (CON-002).
@@ -250,9 +250,9 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Options: keep the rule of three teams and leave every asset short of it; set the minimum to two and name both teams on every asset. For Tailwind: let products write their own Tailwind configuration; ship one theme generated from the tokens.
 - Decision:
   1. CON-002 requires at least two stakeholder teams. Both DTrust teams take part in every Preview asset.
-  2. `@dtrust/angular` implements the 15 Preview components as Angular standalone components, with tests that repeat the React tests. It follows the Angular conventions recorded in ENG-002. The Angular forms interface is a known gap (CMP-001).
-  3. `@dtrust/tokens` ships a Tailwind CSS v4 theme generated from the tokens. It replaces the Tailwind defaults, so utilities exist only for tokens (ENG-002).
-  4. `@dtrust/icons` adds SVG descriptors for packages other than React.
+  2. `@balxor/angular` implements the 15 Preview components as Angular standalone components, with tests that repeat the React tests. It follows the Angular conventions recorded in ENG-002. The Angular forms interface is a known gap (CMP-001).
+  3. `@balxor/tokens` ships a Tailwind CSS v4 theme generated from the tokens. It replaces the Tailwind defaults, so utilities exist only for tokens (ENG-002).
+  4. `@balxor/icons` adds SVG descriptors for packages other than React.
 - Principle applied (DS-002): P5 Consistency, P6 Traceability.
 - Documents changed: CON-002, ENG-002, CMP-001 and the 15 component specifications, minor versions.
 
@@ -285,7 +285,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: DEC-021 made Storybook the place of design review. ENG-001 asked for a Storybook per framework package. Storybook for Angular needs the Angular CLI build toolchain and a TypeScript version older than the one the repository uses.
 - Options: one Storybook per framework package; one Storybook for the React reference, with Angular parity proven by shared styles and repeated tests.
-- Decision: DTrust has one Storybook, for `@dtrust/react`, with a default and a playground story for each component, a theme switch and the accessibility panel. The Angular package renders the same markup and classes and repeats the React tests. Visual regression runs on the React Storybook.
+- Decision: DTrust has one Storybook, for `@balxor/react`, with a default and a playground story for each component, a theme switch and the accessibility panel. The Angular package renders the same markup and classes and repeats the React tests. Visual regression runs on the React Storybook.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: ENG-001, QA-002, CMP-001, minor versions.
 
@@ -296,7 +296,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: DEC-019 and DEC-020 added an Angular package next to the React package. Two implementations of each component make it less clear which one is the DTrust component, and every change must be made and tested twice.
 - Options: keep React and Angular; build components in React only.
-- Decision: DTrust builds its components in React only. `@dtrust/angular` and the SVG icon export that served it are removed. The Tailwind CSS theme stays, because it is a token output, not a component package. The framework parity item is removed from CON-003. This replaces the framework part of DEC-019 and DEC-020.
+- Decision: DTrust builds its components in React only. `@balxor/angular` and the SVG icon export that served it are removed. The Tailwind CSS theme stays, because it is a token output, not a component package. The framework parity item is removed from CON-003. This replaces the framework part of DEC-019 and DEC-020.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: DS-001, CON-003, QA-002, ENG-001, ENG-002, CMP-001 and the component specifications.
 
@@ -382,7 +382,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Status: accepted
 - Owner: Design System Lead
 - Consulted: none
-- Context: A review of the foundations found two that DTrust did not cover: icons and pictograms. `@dtrust/icons` existed without usage rules.
+- Context: A review of the foundations found two that DTrust did not cover: icons and pictograms. `@balxor/icons` existed without usage rules.
 - Options: for icons, adopt established icon guidelines or write rules from scratch; for pictograms, adopt a pictogram set or leave it out.
 - Decision: FND-007 sets rules for icon sizes, color and alignment. Some guidelines ask for 4.5:1 contrast for icons. DTrust keeps 3:1 for standalone icons, the WCAG 2.2 rule for non-text content already used by the pairings in FND-002 and QA-001, and an icon next to text takes the color of the text. DTrust does not use pictograms, because its products are internal work tools; empty states use text, a 32px icon or an illustration under QA-003 DQ-17. A product that needs pictograms asks the core team.
 - Principle applied (DS-002): P5 Consistency.
@@ -395,7 +395,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: The design lead chose Lucide (lucide.dev) as the icon reference, adapted to the DTrust principles. Phosphor was compared: it has filled and six weight variants, while Lucide has one line style, more technical icons for the DevOps dashboard, wide use in React and Tailwind CSS projects, and the ISC license.
 - Options: keep the first icon set; Lucide; Phosphor.
-- Decision: `@dtrust/icons` exports Lucide icons through `lucide-react`, with 16px as the default size and a fixed 1.5px line at every size, so small icons stay sharp. The export names follow Lucide, for example `Plus`, `X`, `CircleCheck`, `CircleX`, `Info` and `TriangleAlert`. Status icons become line icons. The warning triangle is filled with `support-warning` and drawn with the new token `icon-on-warning`, because a yellow line does not reach 3:1 on light backgrounds. Seven contrast pairings are added: `icon-on-warning` on `support-warning`, and the error, success and info support colors on their notification backgrounds and on `layer-01`. The size, color, alignment and accessibility rules of DEC-031 stay.
+- Decision: `@balxor/icons` exports Lucide icons through `lucide-react`, with 16px as the default size and a fixed 1.5px line at every size, so small icons stay sharp. The export names follow Lucide, for example `Plus`, `X`, `CircleCheck`, `CircleX`, `Info` and `TriangleAlert`. Status icons become line icons. The warning triangle is filled with `support-warning` and drawn with the new token `icon-on-warning`, because a yellow line does not reach 3:1 on light backgrounds. Seven contrast pairings are added: `icon-on-warning` on `support-warning`, and the error, success and info support colors on their notification backgrounds and on `layer-01`. The size, color, alignment and accessibility rules of DEC-031 stay.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: FND-007 (major version), FND-002, ENG-002, CMP-015, CMP-027.
 
@@ -438,8 +438,8 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Owner: Design System Lead
 - Consulted: none
 - Context: The basic form controls had specifications but no code. Every form in the Operational Platform needs them, and PAT-010 now sets their disabled and read-only behavior.
-- Options: put the code in a separate Labs package; export it from a `labs` entry point of `@dtrust/react` until the exit gate into Preview.
-- Decision: Checkbox (CMP-006), Radio button (CMP-007) and Toggle (CMP-008) are built in `@dtrust/react` and exported from `@dtrust/react/labs`, with stories under Labs in Storybook, keyboard and accessibility tests and visual regression baselines. They become Preview candidates with the stakeholder teams and business value of DEC-017. Moving to Preview needs the design review and the screen reader test of the CON-002 exit gate. CON-004 records the `labs` entry point as the place for core components in Discovery. Pairings for the toggle track on the background and on layer 01 are added to the token check.
+- Options: put the code in a separate Labs package; export it from a `labs` entry point of `@balxor/react` until the exit gate into Preview.
+- Decision: Checkbox (CMP-006), Radio button (CMP-007) and Toggle (CMP-008) are built in `@balxor/react` and exported from `@balxor/react/labs`, with stories under Labs in Storybook, keyboard and accessibility tests and visual regression baselines. They become Preview candidates with the stakeholder teams and business value of DEC-017. Moving to Preview needs the design review and the screen reader test of the CON-002 exit gate. CON-004 records the `labs` entry point as the place for core components in Discovery. Pairings for the toggle track on the background and on layer 01 are added to the token check.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-001, CMP-006, CMP-007, CMP-008, CON-004.
 
@@ -461,7 +461,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: The Security overview pilot (DEC-037) showed that DTrust could not draw a trend. FND-008 sent products to a third-party chart library, which brings its own theme styles and needs per-chart settings to follow DTrust tokens. Forms in the pilots also needed number input, date picker and form code.
 - Options: wrap the chart library; draw line and bar charts in SVG with DTrust tokens and keep the library for other chart types.
-- Decision: a DTrust chart component (CMP-036) draws line and bar charts in SVG with the data visualization tokens, keyboard navigation, a text summary and a table view. Other chart types are added to the component when a product needs them. Number input (CMP-029), date picker (CMP-028) and form (CMP-030) get React code. All four are Preview candidates in `@dtrust/react/labs`, with the stakeholder teams and business value of DEC-017. The first date picker accepts typed dates in the ISO format YYYY-MM-DD; locale formats follow when a product needs them. Disabled and read-only text fields get the PAT-010 styles.
+- Decision: a DTrust chart component (CMP-036) draws line and bar charts in SVG with the data visualization tokens, keyboard navigation, a text summary and a table view. Other chart types are added to the component when a product needs them. Number input (CMP-029), date picker (CMP-028) and form (CMP-030) get React code. All four are Preview candidates in `@balxor/react/labs`, with the stakeholder teams and business value of DEC-017. The first date picker accepts typed dates in the ISO format YYYY-MM-DD; locale formats follow when a product needs them. Disabled and read-only text fields get the PAT-010 styles.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-036 (new), CMP-001, CMP-028, CMP-029, CMP-030, ENG-002, FND-007, FND-008.
 
@@ -472,7 +472,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: DEC-035 left out the banner and the notification panel and put product-wide messages in a page-level inline notification. A security product needs both: maintenance and outages of the alert pipeline concern every page, and analysts need to find alerts assigned to them after the toast has closed or while they work on another page.
 - Options: keep DEC-035; add the banner and the notification panel.
-- Decision: the banner becomes a variant of CMP-015 Notification, and the notification panel becomes CMP-037 in the UI shell header. Both are Preview candidates in `@dtrust/react/labs`. PAT-009 sets when to use each. The unread count badge uses `text-inverse` on `support-error`, a new pairing tested in every theme. This replaces the part of DEC-035 on these two components; the rest of DEC-035 stays.
+- Decision: the banner becomes a variant of CMP-015 Notification, and the notification panel becomes CMP-037 in the UI shell header. Both are Preview candidates in `@balxor/react/labs`. PAT-009 sets when to use each. The unread count badge uses `text-inverse` on `support-error`, a new pairing tested in every theme. This replaces the part of DEC-035 on these two components; the rest of DEC-035 stays.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-037 (new), CMP-001, CMP-014, CMP-015, FND-007, PAT-009.
 
@@ -503,7 +503,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Status: accepted
 - Owner: Design System Lead
 - Consulted: DTrust Research and Development, DevOps
-- Context: Checkbox (CMP-006), Radio button (CMP-007), Toggle (CMP-008), Date picker (CMP-028), Number input (CMP-029), Form (CMP-030), Chart (CMP-036), the banner variant of Notification (CMP-015) and the Notification panel (CMP-037) were Preview candidates in `@dtrust/react/labs` (DEC-036, DEC-038, DEC-039) and were proposed for the CON-002 exit gate into Preview.
+- Context: Checkbox (CMP-006), Radio button (CMP-007), Toggle (CMP-008), Date picker (CMP-028), Number input (CMP-029), Form (CMP-030), Chart (CMP-036), the banner variant of Notification (CMP-015) and the Notification panel (CMP-037) were Preview candidates in `@balxor/react/labs` (DEC-036, DEC-038, DEC-039) and were proposed for the CON-002 exit gate into Preview.
 - Options: keep them in Labs until more evidence exists; accept them into Preview.
 - Decision: the Design System Lead, Betha Morrison, accepts the nine components into Preview. The exit gate criteria are met as follows:
   - Evidence of need from two product teams: the same teams and products as DEC-018.
@@ -511,7 +511,7 @@ This log holds every decision record required by GOV-002. Records are never dele
   - Feasibility: the React components pass their tests and are used in the Security overview pilot (DEC-037). Components are built in React only (DEC-023), and the Tailwind theme is generated from the tokens, so no framework gap remains.
   - Accessibility: the automated tests pass. The Design System Lead reviewed the design in Storybook and tested each component by hand with a keyboard and the NVDA screen reader, with no issues found.
   - Business impact: as stated in DEC-017.
-- The components move from `@dtrust/react/labs` to `@dtrust/react` with the `preview_` prefix (REL-001), and their stories move from Labs to Preview in Storybook. Labs has no components at present.
+- The components move from `@balxor/react/labs` to `@balxor/react` with the `preview_` prefix (REL-001), and their stories move from Labs to Preview in Storybook. Labs has no components at present.
 - Principle applied (DS-002): P2 Inclusive, P6 Traceability.
 - Documents changed: CMP-001, CMP-006, CMP-007, CMP-008, CMP-015, CMP-028, CMP-029, CMP-030, CMP-036 and CMP-037, minor versions.
 
@@ -522,7 +522,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: Modal (CMP-020), Side panel (CMP-021), Popover, tooltip and toggletip (CMP-022), Menu (CMP-023), Tabs (CMP-010), Breadcrumb (CMP-012) and Pagination (CMP-013) had complete specifications and no code. The Security overview pilot (DEC-037) needed them to confirm an action on a host, show the details of an alert, act on a table row and page through alerts.
 - Options: build them one at a time as products ask; build the seven together because they share focus handling and floating layers.
-- Decision: the seven components get React code and are Preview candidates in `@dtrust/react/labs`, with the stakeholder teams and business value of DEC-017. Modal and Side panel share one dialog behavior: focus moves in on open, stays inside while open and returns to the opener on close, and Escape closes. The push variant of Side panel is a named complementary region that the product places in its layout. The menu ships as an overflow menu and a menu button; the context menu variant is not built until a product needs it. Breadcrumb collapses middle levels into an overflow menu above four levels. The icon `EllipsisVertical` is added for the overflow menu (FND-007). The pilot uses all seven: a row menu, a danger modal to contain a host, a side panel with tabs for alert details, pagination under the alert table, a tooltip on Export alerts and a breadcrumb above the title.
+- Decision: the seven components get React code and are Preview candidates in `@balxor/react/labs`, with the stakeholder teams and business value of DEC-017. Modal and Side panel share one dialog behavior: focus moves in on open, stays inside while open and returns to the opener on close, and Escape closes. The push variant of Side panel is a named complementary region that the product places in its layout. The menu ships as an overflow menu and a menu button; the context menu variant is not built until a product needs it. Breadcrumb collapses middle levels into an overflow menu above four levels. The icon `EllipsisVertical` is added for the overflow menu (FND-007). The pilot uses all seven: a row menu, a danger modal to contain a host, a side panel with tabs for alert details, pagination under the alert table, a tooltip on Export alerts and a breadcrumb above the title.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-001, CMP-010, CMP-012, CMP-013, CMP-020, CMP-021, CMP-022, CMP-023, FND-007.
 
@@ -531,7 +531,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Status: accepted
 - Owner: Design System Lead
 - Consulted: DTrust Research and Development, DevOps
-- Context: Modal (CMP-020), Side panel (CMP-021), Popover, tooltip and toggletip (CMP-022), Menu (CMP-023), Tabs (CMP-010), Breadcrumb (CMP-012) and Pagination (CMP-013) were Preview candidates in `@dtrust/react/labs` (DEC-043) and were proposed for the CON-002 exit gate into Preview.
+- Context: Modal (CMP-020), Side panel (CMP-021), Popover, tooltip and toggletip (CMP-022), Menu (CMP-023), Tabs (CMP-010), Breadcrumb (CMP-012) and Pagination (CMP-013) were Preview candidates in `@balxor/react/labs` (DEC-043) and were proposed for the CON-002 exit gate into Preview.
 - Options: keep them in Labs until more evidence exists; accept them into Preview.
 - Decision: the Design System Lead, Betha Morrison, accepts the seven components into Preview. The exit gate criteria are met as follows:
   - Evidence of need from two product teams: the same teams and products as DEC-018.
@@ -549,7 +549,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: Accordion (CMP-024), File uploader (CMP-031), Progress indicator (CMP-032), Code snippet (CMP-033), Structured list (CMP-034) and Tree view (CMP-035) had complete specifications and no code. They were the last components in the CMP-001 inventory without code.
 - Options: build them as products ask; build the six together and test them in the pilot.
-- Decision: the six components get React code and are Preview candidates in `@dtrust/react/labs`, with the stakeholder teams and business value of DEC-017. Structured list ships as two components: `PropertyList` for the key and value variant, built on a description list, and `StructuredList` for the multi column and selectable variants, built on a table with native radio buttons. File uploader checks type and size in the browser and hands the product the accepted and rejected files; the product uploads the files and reports the status of each. The icons `Circle`, `CircleDot`, `Copy` and `Upload` are added (FND-007). The pilot uses all six: a multistep Create incident form with a progress indicator, an evidence uploader and a review step (PAT-006), alert properties, a containment command and the raw event in the alert side panel, and a tree of monitored assets that filters the alert table.
+- Decision: the six components get React code and are Preview candidates in `@balxor/react/labs`, with the stakeholder teams and business value of DEC-017. Structured list ships as two components: `PropertyList` for the key and value variant, built on a description list, and `StructuredList` for the multi column and selectable variants, built on a table with native radio buttons. File uploader checks type and size in the browser and hands the product the accepted and rejected files; the product uploads the files and reports the status of each. The icons `Circle`, `CircleDot`, `Copy` and `Upload` are added (FND-007). The pilot uses all six: a multistep Create incident form with a progress indicator, an evidence uploader and a review step (PAT-006), alert properties, a containment command and the raw event in the alert side panel, and a tree of monitored assets that filters the alert table.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-001, CMP-024, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, FND-007.
 
@@ -558,7 +558,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Status: accepted
 - Owner: Design System Lead
 - Consulted: DTrust Research and Development, DevOps
-- Context: Accordion (CMP-024), File uploader (CMP-031), Progress indicator (CMP-032), Code snippet (CMP-033), Structured list (CMP-034) and Tree view (CMP-035) were Preview candidates in `@dtrust/react/labs` (DEC-045) and were proposed for the CON-002 exit gate into Preview.
+- Context: Accordion (CMP-024), File uploader (CMP-031), Progress indicator (CMP-032), Code snippet (CMP-033), Structured list (CMP-034) and Tree view (CMP-035) were Preview candidates in `@balxor/react/labs` (DEC-045) and were proposed for the CON-002 exit gate into Preview.
 - Options: keep them in Labs until more evidence exists; accept them into Preview.
 - Decision: the Design System Lead, Betha Morrison, accepts the six components into Preview. The exit gate criteria are met as follows:
   - Evidence of need from two product teams: the same teams and products as DEC-018.
@@ -576,7 +576,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: DTrust products will include security monitoring, network performance monitoring, application performance monitoring and analytics dashboards. Every page of these products shows data over a period that the user sets, often with live updates. DTrust had a date picker for form fields (CMP-028) and a content switcher with three fixed periods in the pilot, and no way to set a custom period, a time zone or automatic refresh.
 - Options: extend the date picker with times; add a separate time range picker built for page data.
-- Decision: a time range picker (CMP-038) sets the period of a monitoring page, with quick relative ranges, a custom absolute range typed as YYYY-MM-DD HH:mm, and a time zone. An auto refresh control next to it reloads the data now or at an interval. The date picker stays for form fields. The component is a Preview candidate in `@dtrust/react/labs`. The icons `Clock` and `RefreshCw` are added (FND-007). It is the first of the monitoring components that the Design System Lead asked for on 2026-12-16; the others follow in this order: more chart types, dashboard grid, combobox and multiselect, query editor, log viewer, trace waterfall and service map, network topology, uptime bar, advanced data table, and toast, text area, slider and user menu.
+- Decision: a time range picker (CMP-038) sets the period of a monitoring page, with quick relative ranges, a custom absolute range typed as YYYY-MM-DD HH:mm, and a time zone. An auto refresh control next to it reloads the data now or at an interval. The date picker stays for form fields. The component is a Preview candidate in `@balxor/react/labs`. The icons `Clock` and `RefreshCw` are added (FND-007). It is the first of the monitoring components that the Design System Lead asked for on 2026-12-16; the others follow in this order: more chart types, dashboard grid, combobox and multiselect, query editor, log viewer, trace waterfall and service map, network topology, uptime bar, advanced data table, and toast, text area, slider and user menu.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-038 (new), CMP-001, FND-007.
 
@@ -587,7 +587,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: The chart component (CMP-036) drew line and bar charts only. Monitoring pages need traffic as stacked areas, response times against an SLO, deploys marked on the time axis, response time distributions, trends inside table rows, usage against a limit, shares of a total, and activity by hour and day. FND-008 already named most of these chart types and sent them to a third-party chart library.
 - Options: build them with the chart library; extend the DTrust chart and add small components drawn with the same tokens.
-- Decision: the chart component (CMP-036) adds step, area, stacked area, stacked bar and histogram types, labeled thresholds, event markers, a shared active point across charts and zoom by selection. Four new components are Preview candidates in `@dtrust/react/labs`: sparkline (CMP-039), meter (CMP-040), donut chart (CMP-041) and heatmap (CMP-042). FND-008 adds the heatmap to its chart types. Scatter and box plots are added when a product needs them. The new chart types are additive, so the Preview API of CMP-036 keeps working (REL-001).
+- Decision: the chart component (CMP-036) adds step, area, stacked area, stacked bar and histogram types, labeled thresholds, event markers, a shared active point across charts and zoom by selection. Four new components are Preview candidates in `@balxor/react/labs`: sparkline (CMP-039), meter (CMP-040), donut chart (CMP-041) and heatmap (CMP-042). FND-008 adds the heatmap to its chart types. Scatter and box plots are added when a product needs them. The new chart types are additive, so the Preview API of CMP-036 keeps working (REL-001).
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-036, CMP-039 (new), CMP-040 (new), CMP-041 (new), CMP-042 (new), CMP-001, FND-008.
 
@@ -598,7 +598,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: Monitoring and analytics dashboards place many charts and figures on one page. Tiles (CMP-019) gave no layout, no way for users to arrange the page, and no shared states for live data such as loading, errors and data that is out of date.
 - Options: a layout library with free placement on a canvas; a responsive grid of 12 columns with an ordered list of widgets.
-- Decision: the dashboard grid (CMP-043) is an ordered list on a grid of 12, 8 or 4 columns, following FND-004 breakpoints. Users reorder widgets by drag, by keyboard on the move handle, or from a layout menu, and change the width in steps of 3, 4, 6, 8 and 12 columns. The widget (CMP-044) gives every panel a title, actions and the states of live data. Charts, donut charts and heatmaps gain `titleHidden` so a widget title is the only visible heading. Both components are Preview candidates in `@dtrust/react/labs`. FND-007 adds the `GripVertical` and `Maximize2` icons.
+- Decision: the dashboard grid (CMP-043) is an ordered list on a grid of 12, 8 or 4 columns, following FND-004 breakpoints. Users reorder widgets by drag, by keyboard on the move handle, or from a layout menu, and change the width in steps of 3, 4, 6, 8 and 12 columns. The widget (CMP-044) gives every panel a title, actions and the states of live data. Charts, donut charts and heatmaps gain `titleHidden` so a widget title is the only visible heading. Both components are Preview candidates in `@balxor/react/labs`. FND-007 adds the `GripVertical` and `Maximize2` icons.
 - Principle applied (DS-002): P3 Accessible by default.
 - Documents changed: CMP-043 (new), CMP-044 (new), CMP-036, CMP-041, CMP-042, CMP-001, FND-007, FND-008.
 
@@ -609,7 +609,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: CMP-005 specified the combo box and multiselect variants, but only the native select had code. Monitoring products choose from long lists of hosts, services, analysts and network zones, often by IP address, and filter by several values at once.
 - Options: a third party select library; DTrust components that follow the WAI-ARIA combobox pattern and the CMP-005 specification.
-- Decision: `ComboBox` and `MultiSelect` follow the WAI-ARIA combobox pattern with `aria-activedescendant`, filter on the option label and its description, skip disabled options and announce changes. The multiselect keeps its list open while the user selects, shows the count with a clear button, and has an optional filter. Both are Preview candidates in `@dtrust/react/labs` under CMP-005; the native select stays in Preview. The pilot uses them for the assignee and the affected hosts of a new incident.
+- Decision: `ComboBox` and `MultiSelect` follow the WAI-ARIA combobox pattern with `aria-activedescendant`, filter on the option label and its description, skip disabled options and announce changes. The multiselect keeps its list open while the user selects, shows the count with a clear button, and has an optional filter. Both are Preview candidates in `@balxor/react/labs` under CMP-005; the native select stays in Preview. The pilot uses them for the assignee and the affected hosts of a new incident.
 - Principle applied (DS-002): P3 Accessible by default.
 - Documents changed: CMP-005.
 
@@ -620,7 +620,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: Security analysts and operators filter alerts, logs and traces with conditions that a search field and filter controls cannot express, such as several fields combined with AND, OR and NOT.
 - Options: a code editor library with a query language mode; a DTrust text field with highlighting and suggestions for one small filter syntax.
-- Decision: the query editor (CMP-045) is a multiline text field over a highlighted copy of the query, with suggestions for field names, operators, known values and recent queries. It supports field and value pairs, quoted values, free text, AND, OR, NOT and parentheses, and checks the syntax and field names; the product evaluates the query. The run button is secondary by default. It is a Preview candidate in `@dtrust/react/labs`. The pilot uses it as a hunt query over the alert list.
+- Decision: the query editor (CMP-045) is a multiline text field over a highlighted copy of the query, with suggestions for field names, operators, known values and recent queries. It supports field and value pairs, quoted values, free text, AND, OR, NOT and parentheses, and checks the syntax and field names; the product evaluates the query. The run button is secondary by default. It is a Preview candidate in `@balxor/react/labs`. The pilot uses it as a hunt query over the alert list.
 - Principle applied (DS-002): P3 Accessible by default.
 - Documents changed: CMP-045 (new), CMP-001.
 
@@ -631,7 +631,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: Monitoring products show logs from services, hosts and devices. A query can return many thousands of entries, and live logs keep growing while the user reads them. The data table (CMP-017) draws every row and has no live mode.
 - Options: a third party log or virtual list library; a DTrust log viewer that draws only the rows in view, with fixed row heights.
-- Decision: the log viewer (CMP-046) draws only the rows in view, keeps one line per entry, and shows the full entry in a detail pane with filter actions and the raw entry. A live variant follows the newest entry, and counts new entries when the user scrolls up or pauses. It is a Preview candidate in `@dtrust/react/labs`. The pilot shows the host logs of an alert in its details.
+- Decision: the log viewer (CMP-046) draws only the rows in view, keeps one line per entry, and shows the full entry in a detail pane with filter actions and the raw entry. A live variant follows the newest entry, and counts new entries when the user scrolls up or pauses. It is a Preview candidate in `@balxor/react/labs`. The pilot shows the host logs of an alert in its details.
 - Principle applied (DS-002): P3 Accessible by default.
 - Documents changed: CMP-046 (new), CMP-001.
 
@@ -642,7 +642,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: Application performance monitoring needs two views that the system did not have: the spans of one distributed trace on a time axis, and the services of an application with the calls between them and their health.
 - Options: a tracing or graph library with its own look; DTrust components drawn with the data visualization and status tokens, with keyboard and table alternatives.
-- Decision: the trace waterfall (CMP-047) is a tree grid of spans with bars on a shared time axis. The service map (CMP-048) lays nodes out in layers from callers to callees, follows links with the arrow keys and offers a table view. Its drawing is shared with the network topology that comes next. Both are Preview candidates in `@dtrust/react/labs`. A third pilot page, Service health, uses them, and FND-007 adds the `Server`, `Database`, `Layers` and `Globe` icons.
+- Decision: the trace waterfall (CMP-047) is a tree grid of spans with bars on a shared time axis. The service map (CMP-048) lays nodes out in layers from callers to callees, follows links with the arrow keys and offers a table view. Its drawing is shared with the network topology that comes next. Both are Preview candidates in `@balxor/react/labs`. A third pilot page, Service health, uses them, and FND-007 adds the `Server`, `Database`, `Layers` and `Globe` icons.
 - Principle applied (DS-002): P3 Accessible by default.
 - Documents changed: CMP-047 (new), CMP-048 (new), CMP-001, FND-007.
 
@@ -653,7 +653,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: Network performance monitoring shows devices and links, the health of each device and how full each link is. The service map (CMP-048) draws directed calls between services, not network links.
 - Options: a separate network drawing component; the service map drawing with links that have no direction, device kinds, tiers set by the product, and link status computed from utilization.
-- Decision: the network topology (CMP-049) uses the service map drawing with links that have no direction. The product places devices in tiers. Link status comes from utilization, with warning from 70% and error from 90% unless the product sets other limits. It is a Preview candidate in `@dtrust/react/labs`, used on the Service health pilot page. FND-007 adds the `Cloud`, `BrickWall`, `Router`, `Network`, `Monitor` and `Wifi` icons.
+- Decision: the network topology (CMP-049) uses the service map drawing with links that have no direction. The product places devices in tiers. Link status comes from utilization, with warning from 70% and error from 90% unless the product sets other limits. It is a Preview candidate in `@balxor/react/labs`, used on the Service health pilot page. FND-007 adds the `Cloud`, `BrickWall`, `Router`, `Network`, `Monitor` and `Wifi` icons.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-049 (new), CMP-001, FND-007.
 
@@ -664,7 +664,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: Monitoring and status pages show the availability of services, sites and devices over time, against a target such as an SLO. No component showed a history of status by period.
 - Options: a bar chart of uptime per day; a row of equal segments, one per period, with the status of each.
-- Decision: the uptime bar (CMP-050) shows one segment per period with five statuses, the uptime over the range with two decimals, and the target. Degraded and maintenance periods have stripes, and the bar reads each period by keyboard. It is a Preview candidate in `@dtrust/react/labs`, used on the Service health pilot page.
+- Decision: the uptime bar (CMP-050) shows one segment per period with five statuses, the uptime over the range with two decimals, and the target. Degraded and maintenance periods have stripes, and the bar reads each period by keyboard. It is a Preview candidate in `@balxor/react/labs`, used on the Service health pilot page.
 - Principle applied (DS-002): P3 Accessible by default.
 - Documents changed: CMP-050 (new), CMP-001.
 
@@ -675,7 +675,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: CMP-017 specified selectable and expandable tables, but the React component only read and sorted. Monitoring screens list hundreds of hosts or alerts and need selection with batch actions, details in place, search, column choice, pagination and a header that stays visible.
 - Options: add the features to the Preview `DataTable`; build them as a separate Labs component on the same markup and sorting, and merge it into `DataTable` when it is promoted.
-- Decision: `DataTableAdvanced` in `@dtrust/react/labs` adds selection with a batch action bar, expandable rows, search, column settings, pagination (CMP-013) and a sticky header. It shares the sorting of `DataTable`, so the Preview component does not change. The Service health pilot page lists its hosts with it. FND-007 adds the `Columns3` icon.
+- Decision: `DataTableAdvanced` in `@balxor/react/labs` adds selection with a batch action bar, expandable rows, search, column settings, pagination (CMP-013) and a sticky header. It shares the sorting of `DataTable`, so the Preview component does not change. The Service health pilot page lists its hosts with it. FND-007 adds the `Columns3` icon.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: CMP-017, FND-007.
 
@@ -686,7 +686,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: none
 - Context: Monitoring products confirm actions that run in the background, take notes in incidents and maintenance, set thresholds and show who is signed in. CMP-015 specified toasts and CMP-004 the text area, without React code. There was no slider and no user menu.
 - Options: leave these to each product; build them in Labs on the existing notification, field and menu code.
-- Decision: `ToastProvider` and `useToast` add the toast variant of CMP-015, `TextArea` the text area variant of CMP-004 with a character count, and `HeaderUserMenu` a user menu variant of CMP-014 on the menu of CMP-023. The slider (CMP-051) is new: a native range input with a number field. All are Preview candidates in `@dtrust/react/labs`, used on the Service health pilot page.
+- Decision: `ToastProvider` and `useToast` add the toast variant of CMP-015, `TextArea` the text area variant of CMP-004 with a character count, and `HeaderUserMenu` a user menu variant of CMP-014 on the menu of CMP-023. The slider (CMP-051) is new: a native range input with a number field. All are Preview candidates in `@balxor/react/labs`, used on the Service health pilot page.
 - Principle applied (DS-002): P3 Accessible by default.
 - Documents changed: CMP-051 (new), CMP-001, CMP-004, CMP-014, CMP-015.
 
@@ -706,9 +706,9 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Status: accepted
 - Owner: Design System Lead
 - Consulted: DTrust Research and Development, DevOps
-- Context: the components built for security, network and application monitoring were Preview candidates in `@dtrust/react/labs` (DEC-048 to DEC-058): time range picker (CMP-038), sparkline (CMP-039), meter (CMP-040), donut chart (CMP-041), heatmap (CMP-042), dashboard grid (CMP-043), widget (CMP-044), query editor (CMP-045), log viewer (CMP-046), trace waterfall (CMP-047), service map (CMP-048), network topology (CMP-049), uptime bar (CMP-050) and slider (CMP-051), and the combo box and multiselect (CMP-005), text area (CMP-004), header user menu (CMP-014), toast (CMP-015) and advanced data table (CMP-017) variants. They were proposed for the CON-002 exit gate into Preview.
+- Context: the components built for security, network and application monitoring were Preview candidates in `@balxor/react/labs` (DEC-048 to DEC-058): time range picker (CMP-038), sparkline (CMP-039), meter (CMP-040), donut chart (CMP-041), heatmap (CMP-042), dashboard grid (CMP-043), widget (CMP-044), query editor (CMP-045), log viewer (CMP-046), trace waterfall (CMP-047), service map (CMP-048), network topology (CMP-049), uptime bar (CMP-050) and slider (CMP-051), and the combo box and multiselect (CMP-005), text area (CMP-004), header user menu (CMP-014), toast (CMP-015) and advanced data table (CMP-017) variants. They were proposed for the CON-002 exit gate into Preview.
 - Options: keep them in Labs until more evidence exists; accept them into Preview.
-- Decision: the Design System Lead, Betha Morrison, accepts all of them into Preview. They are exported from `@dtrust/react` with the `preview_` prefix (REL-001), their stories move to the Preview group, and `@dtrust/react/labs` is empty again. The exit gate criteria are met as follows:
+- Decision: the Design System Lead, Betha Morrison, accepts all of them into Preview. They are exported from `@balxor/react` with the `preview_` prefix (REL-001), their stories move to the Preview group, and `@balxor/react/labs` is empty again. The exit gate criteria are met as follows:
   - Evidence of need from two product teams: the same teams and products as DEC-018.
   - No duplication: the components are the only implementations of their specifications (CMP-001).
   - Feasibility: the React components pass their tests and are used in the Security overview pilot (DEC-037) and the Service health pilot (DEC-053). Components are built in React only (DEC-023). The graph layout uses elkjs, whose license check passed (DEC-058).
@@ -725,7 +725,7 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Consulted: Design System Lead
 - Context: product teams write interface code with coding agents: Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot in VS Code, OpenCode, Hermes Agent and harnesses for DeepSeek models. Each tool reads its own instruction files, and none of them knows the DTrust packages, specifications or quality rules unless the product repository tells it. Agents then write their own components, raw colors and stock interface text, which QA-003 and DOC-004 forbid.
 - Options: ask each product team to write its own agent instructions; publish the guidance as a web page; run a Model Context Protocol server that answers questions about DTrust; ship the guidance as a package that writes the instruction file of each tool into the product repository.
-- Decision: at the request of Betha Morrison, the Design System Lead, DTrust ships the package `@dtrust/agents` (ENG-003). Its tool `dtrust-agents` writes one generated guidance file, a copy of the DTrust documents, a marked section in `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md`, and an agent skill. The guidance is generated from the documents and the `@dtrust/react` exports, and CI fails when it is out of date. A server is not built: files reach every listed tool, work offline, need no hosting and are reviewed in the product's pull requests. Product-written instructions would drift from the system, and a web page is not read by agents unless the product points them to it.
+- Decision: at the request of Betha Morrison, the Design System Lead, DTrust ships the package `@balxor/agents` (ENG-003). Its tool `dtrust-agents` writes one generated guidance file, a copy of the DTrust documents, a marked section in `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md`, and an agent skill. The guidance is generated from the documents and the `@balxor/react` exports, and CI fails when it is out of date. A server is not built: files reach every listed tool, work offline, need no hosting and are reviewed in the product's pull requests. Product-written instructions would drift from the system, and a web page is not read by agents unless the product points them to it.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: ENG-003 (new), ENG-002, DS-001, QA-002.
 
@@ -739,6 +739,17 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Decision: documents, decision records, code comments, token descriptions and the coding agent guidance state DTrust rules on their own and do not name or link outside design systems as a source. The reference map and the front matter field for source links are removed, and the traceability matrix no longer lists source links. Earlier decision records keep their numbers and their decisions and are reworded without the source names. Third-party packages that DTrust uses, such as the IBM Plex fonts and `lucide-react`, keep their names, because products install them. The scatter and box plots that FND-008 sent to a third-party chart library are instead added to the chart component (CMP-036) when a product asks for them.
 - Principle applied (DS-002): P5 Consistency.
 - Documents changed: DOC-001, DS-001, FND-008, ENG-002 and every document that named a source.
+
+### DEC-062 Packages on GitHub Packages and Storybook on GitHub Pages
+- Date: 2026-12-19
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: the packages could be used only from a copy of the repository, and Storybook only on the computer of a developer. Product teams need to install the packages and to look at the components in a browser. GitHub Packages accepts an npm package only under the name of the account that owns it, and the repository belongs to the account `balxor`. The packages carried the scope `@dtrust` until this decision.
+- Options: create a GitHub organization named `dtrust` and keep the scope; rename the scope to `@balxor`; publish on npmjs.com.
+- Decision: the package scope is `@balxor`. All packages are published to GitHub Packages by a workflow that runs on a version tag (REL-002), and Storybook is published to GitHub Pages after every push to `main` (ENG-001). The name of the design system, the CSS prefix `dt`, the attribute `data-dt-theme` and the tool `dtrust-agents` do not change. Version 0.2.0 is the first version in the registry, and every package has that version. Earlier decision records use the new package names. The cost accepted with this choice is that every installation needs a GitHub token with the scope `read:packages` (ENG-002).
+- Principle applied (DS-002): P5 Consistency.
+- Documents changed: ENG-001, ENG-002, ENG-003, QA-002, REL-002 and every document that names a package.
 
 ## Open decisions
 

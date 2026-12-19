@@ -1,11 +1,11 @@
 ---
 id: QA-004
 title: Design brief and delivery gate
-version: 2.1.0
+version: 2.1.1
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [QA-003@2.1.0, QA-002@1.15.0, DOC-004@1.4.0]
+last_reviewed: 2026-12-19
+depends_on: [QA-003@2.1.0, QA-002@1.16.0, DOC-004@1.4.0]
 related: [CON-001, CON-002, FND-003, FND-004, FND-005, FND-006, GOV-001, GOV-004, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005]
 ---
 

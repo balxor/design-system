@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
-import { Check, Minus } from '@dtrust/icons';
+import { Check, Minus } from '@balxor/icons';
 import { cx, useDtId } from './util';
 
 // Read-only and disabled behavior follows PAT-010.

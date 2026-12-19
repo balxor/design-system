@@ -1,0 +1,44 @@
+name: publish
+
+# Publishes the packages to GitHub Packages when a version tag is pushed (REL-002).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@balxor"
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Component, accessibility, style and Tailwind tests
+        run: npm test
+      - name: Build the packages
+        run: npm run packages:build
+      - name: Check that the version matches the tag
+        run: test "v$(node -p "require('./release/react/package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Check the packages in an empty product
+        run: npm run packages:check
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # A prerelease version goes to the `next` tag. A version that is already published is skipped, so that a failed run can be repeated.
+        run: |
+          case "$GITHUB_REF_NAME" in *-*) tag=next ;; *) tag=latest ;; esac
+          for name in tokens styles icons react agents; do
+            spec="@balxor/$name@${GITHUB_REF_NAME#v}"
+            if npm view "$spec" version >/dev/null 2>&1; then echo "$spec is already published"; continue; fi
+            npm publish "./release/$name" --tag "$tag"
+          done

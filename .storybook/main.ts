@@ -1,6 +1,6 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 
-// Storybook for @dtrust/react, the reference implementation. The design lead reviews each component here
+// Storybook for @balxor/react, the reference implementation. The design lead reviews each component here
 // against its specification in docs/10-components, in all four themes (ENG-001, CON-003).
 const config: StorybookConfig = {
   stories: ['../packages/react/src/stories/*.stories.tsx'],

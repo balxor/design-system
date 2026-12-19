@@ -1,11 +1,11 @@
 ---
 id: QA-002
 title: Testing strategy
-version: 1.15.0
+version: 1.16.0
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [QA-001@1.6.0, ENG-002@1.20.0]
+last_reviewed: 2026-12-19
+depends_on: [QA-001@1.6.0, ENG-002@1.21.0]
 related: [CMP-001, CON-003, DOC-003, ENG-001, ENG-003, FND-002, FND-006, GOV-004, PAT-003, QA-003, QA-004, REL-002]
 ---
 
@@ -20,10 +20,11 @@ related: [CMP-001, CON-003, DOC-003, ENG-001, ENG-003, FND-002, FND-006, GOV-004
 | Automated accessibility (AVT) | End-to-end browser tests with an accessibility rules engine | Default state, advanced states, keyboard navigation | No new violations |
 | Contrast pairing | `npm run tokens:check` | Every pairing in `tokens/color/pairings.json`, in every theme (FND-002) | All pairings pass, except listed exceptions |
 | Token build | `npm run tokens:build` | The source builds to every output without error; outputs are identical to the committed files in `packages/tokens/dist/` | Build passes and nothing differs |
-| Component tests | `npm test` | Behavior, keyboard interaction and an axe-core accessibility scan for every component in `@dtrust/react` and every state of the pilot pages (Contracts overview, Security overview and Service health), without the color contrast rule, which the contrast pairing check covers; a style test that fails on raw colors, lengths and durations in `@dtrust/styles`; a test that the Tailwind theme gives utilities only for tokens (CON-003, ENG-002) | All tests pass |
-| Type check | `npm run typecheck` | The public interfaces of `@dtrust/react` and `@dtrust/icons` | No type errors |
+| Component tests | `npm test` | Behavior, keyboard interaction and an axe-core accessibility scan for every component in `@balxor/react` and every state of the pilot pages (Contracts overview, Security overview and Service health), without the color contrast rule, which the contrast pairing check covers; a style test that fails on raw colors, lengths and durations in `@balxor/styles`; a test that the Tailwind theme gives utilities only for tokens (CON-003, ENG-002) | All tests pass |
+| Type check | `npm run typecheck` | The public interfaces of `@balxor/react` and `@balxor/icons` | No type errors |
+| Package installation | `npm run packages:build`, then `npm run packages:check` | The packages in the form in which they are published, installed in an empty product: type check, build, server rendering and the `dtrust-agents` tool (ENG-002, REL-002) | Every step passes |
 | Token sync | `npm run tokens:check` | Token structure, identical token names in every theme, document pins, the values in FND-002 to FND-006 against the source (DOC-003), and every component specification against the token source (CMP-001) | All checks pass |
-| Coding agent guidance | `npm run agents:check` and the tests in `packages/agents/` | The generated guidance is identical to a fresh build from the documents and the `@dtrust/react` exports, and the `dtrust-agents` tool writes, checks and removes its files in a product repository (ENG-003) | Nothing differs and all tests pass |
+| Coding agent guidance | `npm run agents:check` and the tests in `packages/agents/` | The generated guidance is identical to a fresh build from the documents and the `@balxor/react` exports, and the `dtrust-agents` tool writes, checks and removes its files in a product repository (ENG-003) | Nothing differs and all tests pass |
 | Documentation traceability | `scripts/doctrace.py` | Front matter, pins, isolation, matrix currency (DOC-003) | All checks pass |
 | Manual screen reader | JAWS, NVDA, VoiceOver | Promotion to Stable (QA-001) | Signed off by the accessibility specialist |
 
@@ -44,7 +45,7 @@ VRT runs in the White theme, the Gray 100 theme and the small breakpoint by defa
 
 ## Framework packages
 
-Unit, VRT and AVT tests run on `@dtrust/react`, the only component package (ENG-002). VRT runs on its Storybook (ENG-001).
+Unit, VRT and AVT tests run on `@balxor/react`, the only component package (ENG-002). VRT runs on its Storybook (ENG-001).
 
 The VRT baselines are Linux screenshots taken in the pinned Playwright container (`mcr.microsoft.com/playwright`, the version of `@playwright/test`). `npm run vrt` runs that container through Docker, and CI runs the same image, so fonts render the same on every machine. Screenshots taken on another operating system differ and are not used as baselines. When the Playwright version changes, the image tag in `tests/vrt/run.mjs` and `.github/workflows/packages.yml` changes with it, and the baselines are created again.
 

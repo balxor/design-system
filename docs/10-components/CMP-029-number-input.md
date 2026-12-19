@@ -1,11 +1,11 @@
 ---
 id: CMP-029
 title: Number input
-version: 1.4.0
+version: 1.4.1
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [CMP-001@2.32.0, CON-003@1.10.0, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.0, QA-001@1.6.0]
+last_reviewed: 2026-12-19
+depends_on: [CMP-001@2.32.1, CON-003@1.10.1, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-002, CMP-004, CON-002, DOC-004, FND-003, GOV-004, PAT-006, PAT-010, QA-002, REL-001]
 ---
 

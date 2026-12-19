@@ -1,11 +1,11 @@
 ---
 id: REL-004
 title: Deprecation and migration
-version: 1.2.0
+version: 1.2.1
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [REL-001@1.3.0, REL-003@1.1.0, CON-002@1.5.0]
+last_reviewed: 2026-12-19
+depends_on: [REL-001@1.3.1, REL-003@1.1.1, CON-002@1.5.0]
 related: [GOV-003, GOV-004]
 ---
 
@@ -22,7 +22,7 @@ Nothing in the public API is removed without first being deprecated.
 3. A minor release ships the deprecation. The release notes list it under Deprecations.
 4. Development builds log a warning that names the replacement and the removal version. Production builds do not log.
 5. The documentation page shows a deprecation notice at the top with a link to the replacement.
-6. A codemod is added to `@dtrust/upgrade` where the change can be automated.
+6. A codemod is added to `@balxor/upgrade` where the change can be automated.
 7. The next major version removes the asset. Its status becomes Removed.
 
 The minimum period between deprecation and removal is one full minor release cycle and the time until the next major version.
@@ -32,7 +32,7 @@ The minimum period between deprecation and removal is one full minor release cyc
 Each major version provides:
 
 - A migration guide listing every breaking change, the reason, and the before and after usage.
-- Codemods run as `npx @dtrust/upgrade migrate <codemod-name> --write`. Sass and Web Component changes that cannot be automated are listed as manual steps.
+- Codemods run as `npx @balxor/upgrade migrate <codemod-name> --write`. Sass and Web Component changes that cannot be automated are listed as manual steps.
 - The `enable-v<N>-release` flag (REL-001), so that products can test the new major inside the current one.
 - An office hours session dedicated to the migration (GOV-003).
 

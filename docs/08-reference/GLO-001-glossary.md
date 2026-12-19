@@ -1,10 +1,10 @@
 ---
 id: GLO-001
 title: Glossary
-version: 1.7.0
+version: 1.7.1
 status: approved
 owner: Product Manager (core)
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-19
 depends_on: [DS-001@1.13.0]
 related: [CON-002, CON-003, CON-004, DOC-001, DOC-003, ENG-001, ENG-002, FND-001, FND-002, FND-003, FND-004, FND-005, FND-006, GOV-001, GOV-002, GOV-004, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, QA-002, QA-003, QA-004, REL-001, REL-004]
 ---
@@ -19,7 +19,7 @@ related: [CON-002, CON-003, CON-004, DOC-001, DOC-003, ENG-001, ENG-002, FND-001
 | Autonomy level | How much an agent may do without asking: Suggest, Ask before changes, or Act and report. | PAT-003 |
 | AVT | Automated accessibility verification test. | QA-002 |
 | Client branding | Brand colors and logo of a client organization applied to the limited brand areas of a product. | FND-003 |
-| Codemod | A script in `@dtrust/upgrade` that rewrites consumer code for a migration. | REL-004 |
+| Codemod | A script in `@balxor/upgrade` that rewrites consumer code for a migration. | REL-004 |
 | Command palette | A dialog opened with Ctrl+K or Cmd+K that searches actions, pages and records. | PAT-005 |
 | Component | An asset that is designed and coded and can be imported into a product interface. | CON-002 |
 | Component token | A token used by exactly one component. | FND-001 |

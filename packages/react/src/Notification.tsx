@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CircleCheck, X, CircleX, Info, TriangleAlert } from '@dtrust/icons';
+import { CircleCheck, X, CircleX, Info, TriangleAlert } from '@balxor/icons';
 import { cx } from './util';
 
 // CMP-015 Notification, inline and actionable variants

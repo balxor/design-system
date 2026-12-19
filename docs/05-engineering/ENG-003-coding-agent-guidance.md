@@ -1,11 +1,11 @@
 ---
 id: ENG-003
 title: Coding agent guidance
-version: 1.1.0
+version: 1.2.0
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [ENG-002@1.20.0, CMP-001@2.32.0, QA-001@1.6.0, QA-003@2.1.0, DOC-004@1.4.0, FND-003@1.5.0, FND-007@2.12.0, PAT-001@1.4.0]
+last_reviewed: 2026-12-19
+depends_on: [ENG-002@1.21.0, CMP-001@2.32.1, QA-001@1.6.0, QA-003@2.1.0, DOC-004@1.4.0, FND-003@1.5.0, FND-007@2.12.1, PAT-001@1.4.0]
 related: [CON-004, DOC-001, DOC-003, GOV-003, GOV-004, QA-002, QA-004, REL-002]
 ---
 
@@ -19,7 +19,7 @@ The guidance does not replace review. Interface code written by an agent passes 
 
 ## Sources
 
-The guidance is kept in one place, the `@dtrust/agents` package in `packages/agents/` (ENG-002).
+The guidance is kept in one place, the `@balxor/agents` package in `packages/agents/` (ENG-002).
 
 | File | Content | Edited by |
 |---|---|---|
@@ -33,7 +33,7 @@ The guidance is kept in one place, the `@dtrust/agents` package in `packages/age
 `npm run agents:build` runs `scripts/agents/build.mjs`, which writes the two generated files from the sources above and from:
 
 - the front matter of every document in `docs/`, for the document index,
-- the export lines of `@dtrust/react` and `@dtrust/react/labs`, each of which names its specification in a comment, for the component index,
+- the export lines of `@balxor/react` and `@balxor/react/labs`, each of which names its specification in a comment, for the component index,
 - the status column of the inventory in CMP-001, for the lifecycle status of each component.
 
 The published package also ships a copy of `docs/` in `dist/docs/`. The copy is made when the package is packed and is not committed.
@@ -62,31 +62,31 @@ The file names were checked against the documentation of each tool on 2026-12-16
 
 ## Use in a product repository
 
-A product engineer runs these commands at the root of the product repository and commits the result:
+The product repository first gets access to the package registry, as described in ENG-002. A product engineer then runs these commands at the root of the product repository and commits the result:
 
 ```
-npm install --save-dev @dtrust/agents
+npm install --save-dev @balxor/agents
 npx dtrust-agents init
 ```
 
 | Command | Effect |
 |---|---|
 | `init`, `update` | Writes or refreshes every file above. Running it twice gives the same result. |
-| `check` | Exits with code 1 when a written file differs from the installed version of `@dtrust/agents`. Products add it to their CI. |
+| `check` | Exits with code 1 when a written file differs from the installed version of `@balxor/agents`. Products add it to their CI. |
 | `remove` | Deletes the files the tool owns and the marked sections, and keeps the rest of each file. |
 | `print rules`, `print guidance`, `print skill` | Writes one part to standard output. |
 
 `--skip` leaves out targets by name: `agents`, `claude`, `gemini`, `copilot`, `skills`, `hermes`. `--dir` sets the repository root.
 
-After an upgrade of `@dtrust/agents`, the product engineer runs `npx dtrust-agents update` and commits the changes in the same pull request as the upgrade.
+After an upgrade of `@balxor/agents`, the product engineer runs `npx dtrust-agents update` and commits the changes in the same pull request as the upgrade.
 
 ## Rules
 
 1. The rules in `src/core.md` summarize documents and name them. They add no rule of their own. A new rule is first added to the document that owns it (DOC-001), then summarized here.
 2. When a document in `depends_on` changes, the Engineering Lead (core) reviews `src/core.md` and the templates against it in the same pull request (DOC-003).
-3. After a change to `docs/`, to the entry points of `@dtrust/react` or to `packages/agents/src/`, the author runs `npm run agents:build` and commits the generated files.
-4. The build fails when the guidance names a document that does not exist, or when an export line of `@dtrust/react` names no specification.
-5. `@dtrust/agents` is released with the other packages (REL-002), so the guidance a product receives matches the component version it installs.
+3. After a change to `docs/`, to the entry points of `@balxor/react` or to `packages/agents/src/`, the author runs `npm run agents:build` and commits the generated files.
+4. The build fails when the guidance names a document that does not exist, or when an export line of `@balxor/react` names no specification.
+5. `@balxor/agents` is released with the other packages (REL-002), so the guidance a product receives matches the component version it installs.
 6. The guidance is delivered as files in the product repository. Files work with every listed agent and offline, and the product team reviews them in its own pull requests. GOV-004, DEC-060, records why DTrust does not run a server for the guidance.
 
 ## Verification
@@ -94,7 +94,7 @@ After an upgrade of `@dtrust/agents`, the product engineer runs `npx dtrust-agen
 CI runs `node scripts/agents/build.mjs --check` in the documentation workflow (`.github/workflows/docs-traceability.yml`) and fails when the committed guidance differs from a fresh build. The tests in `packages/agents/agents.test.ts` run with the other tests (QA-002) and check that:
 
 - the committed guidance matches a fresh build,
-- the component index names every export of `@dtrust/react`,
+- the component index names every export of `@balxor/react`,
 - the skill has a name and a description,
 - `init` writes every file, keeps the product team's text and gives the same result when run twice,
 - `check` reports an edited section, a missing file and a changed document,

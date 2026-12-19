@@ -1,11 +1,11 @@
 ---
 id: REL-001
 title: Versioning and stability
-version: 1.3.0
+version: 1.3.1
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [GOV-002@1.1.0, CON-002@1.5.0, ENG-002@1.20.0]
+last_reviewed: 2026-12-19
+depends_on: [GOV-002@1.1.0, CON-002@1.5.0, ENG-002@1.21.0]
 related: [CON-004, GOV-004, QA-002, REL-004]
 ---
 
@@ -28,8 +28,8 @@ Prerelease versions use the suffix `-rc.N`, for example `2.4.0-rc.0`.
 | Level | How it is exposed | Guarantee |
 |---|---|---|
 | Stable | Normal export, no prefix | No breaking change outside a major version |
-| Preview | Export with the `preview_` prefix, for example `import { preview_DataTable as DataTable } from '@dtrust/react'`; or a new property documented as preview; or behind a feature flag | Can change in a minor version. Changes are listed in release notes. |
-| Labs | Separate `@dtrust/labs-*` packages, or the `@dtrust/react/labs` entry point for core components in Discovery (CON-004) | No guarantee |
+| Preview | Export with the `preview_` prefix, for example `import { preview_DataTable as DataTable } from '@balxor/react'`; or a new property documented as preview; or behind a feature flag | Can change in a minor version. Changes are listed in release notes. |
+| Labs | Separate `@balxor/labs-*` packages, or the `@balxor/react/labs` entry point for core components in Discovery (CON-004) | No guarantee |
 | Deprecated | Normal export with a runtime warning in development builds and a deprecation note in documentation | Removed in the next major version (REL-004) |
 
 DTrust uses only the `preview_` prefix; there is no `unstable_` or experimental form.
@@ -49,7 +49,7 @@ A flag becomes `enable-v<N>-*` only when it has:
 - Feedback from at least one early adopter product.
 - Full unit, AVT and VRT coverage (QA-002).
 - Storybook stories and documentation.
-- A codemod in `@dtrust/upgrade` where the change can be automated (REL-004).
+- A codemod in `@balxor/upgrade` where the change can be automated (REL-004).
 
 Renamed flags are kept as deprecated aliases until the next major version.
 

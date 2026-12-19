@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { Plus, Download } from '@dtrust/icons';
+import { Plus, Download } from '@balxor/icons';
 import { preview_Button as Button } from '../index';
 
 // CMP-002 Button

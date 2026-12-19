@@ -8,7 +8,7 @@ const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VERSION = JSON.parse(fs.readFileSync(path.join(PKG, 'package.json'), 'utf8')).version;
 const BEGIN = '<!-- dtrust-agents:begin -->';
 const END = '<!-- dtrust-agents:end -->';
-const NOTE = `<!-- Written by @dtrust/agents ${VERSION}. Do not edit between these markers. Run \`npx dtrust-agents update\` to refresh. -->`;
+const NOTE = `<!-- Written by @balxor/agents ${VERSION}. Do not edit between these markers. Run \`npx dtrust-agents update\` to refresh. -->`;
 const IMPORT = 'Follow the DTrust Design System for every change a user of the product will see:\n\n@.dtrust/DTRUST.md';
 
 const read = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
@@ -117,7 +117,7 @@ const USAGE = `Usage: dtrust-agents <command> [options]
 
 Commands:
   init             Write the DTrust guidance for coding agents into the repository
-  update           Same as init; run it after upgrading @dtrust/agents
+  update           Same as init; run it after upgrading @balxor/agents
   check            Exit with code 1 when the written guidance differs from this version
   remove           Remove the guidance and the marked sections
   print [part]     Print rules, guidance or skill to standard output, for tools that take pasted instructions
@@ -136,12 +136,12 @@ function main(argv) {
   switch (command) {
     case 'init':
     case 'update':
-      console.log(`@dtrust/agents ${VERSION} wrote:\n${install(dir, { skip }).map((f) => `  ${f}`).join('\n')}`);
+      console.log(`@balxor/agents ${VERSION} wrote:\n${install(dir, { skip }).map((f) => `  ${f}`).join('\n')}`);
       return 0;
     case 'check': {
       const stale = check(dir, { skip });
-      if (!stale.length) { console.log(`The DTrust guidance matches @dtrust/agents ${VERSION}.`); return 0; }
-      console.error(`The DTrust guidance differs from @dtrust/agents ${VERSION}:\n${stale.map((f) => `  ${f}`).join('\n')}\nRun npx dtrust-agents update and commit the result.`);
+      if (!stale.length) { console.log(`The DTrust guidance matches @balxor/agents ${VERSION}.`); return 0; }
+      console.error(`The DTrust guidance differs from @balxor/agents ${VERSION}:\n${stale.map((f) => `  ${f}`).join('\n')}\nRun npx dtrust-agents update and commit the result.`);
       return 1;
     }
     case 'remove':

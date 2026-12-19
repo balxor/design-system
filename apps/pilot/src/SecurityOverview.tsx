@@ -23,13 +23,13 @@ import {
   type DataTableHeader,
   type SeverityLevel,
   type StatusKind,
-} from '@dtrust/react';
-import { preview_Banner as Banner, preview_Chart as Chart, preview_NotificationPanel as NotificationPanel, type NotificationItem } from '@dtrust/react';
-import { preview_Breadcrumb as Breadcrumb, preview_Modal as Modal, preview_OverflowMenu as OverflowMenu, preview_Pagination as Pagination, preview_SidePanel as SidePanel, preview_Tabs as Tabs, preview_Tooltip as Tooltip } from '@dtrust/react';
-import { preview_Accordion as Accordion, preview_CodeSnippet as CodeSnippet, preview_PropertyList as PropertyList, preview_TreeView as TreeView, type TreeNode } from '@dtrust/react';
-import { Plus, Download } from '@dtrust/icons';
+} from '@balxor/react';
+import { preview_Banner as Banner, preview_Chart as Chart, preview_NotificationPanel as NotificationPanel, type NotificationItem } from '@balxor/react';
+import { preview_Breadcrumb as Breadcrumb, preview_Modal as Modal, preview_OverflowMenu as OverflowMenu, preview_Pagination as Pagination, preview_SidePanel as SidePanel, preview_Tabs as Tabs, preview_Tooltip as Tooltip } from '@balxor/react';
+import { preview_Accordion as Accordion, preview_CodeSnippet as CodeSnippet, preview_PropertyList as PropertyList, preview_TreeView as TreeView, type TreeNode } from '@balxor/react';
+import { Plus, Download } from '@balxor/icons';
 import { CreateIncident } from './CreateIncident';
-import { preview_AutoRefresh as AutoRefresh, preview_LogViewer as LogViewer, type LogEntry, preview_QueryEditor as QueryEditor, preview_DashboardGrid as DashboardGrid, preview_DonutChart as DonutChart, preview_Heatmap as Heatmap, preview_Meter as Meter, preview_Widget as Widget, type DashboardItem, preview_Sparkline as Sparkline, preview_TimeRangePicker as TimeRangePicker, preview_formatTimeRange as formatTimeRange, type TimeRange } from '@dtrust/react';
+import { preview_AutoRefresh as AutoRefresh, preview_LogViewer as LogViewer, type LogEntry, preview_QueryEditor as QueryEditor, preview_DashboardGrid as DashboardGrid, preview_DonutChart as DonutChart, preview_Heatmap as Heatmap, preview_Meter as Meter, preview_Widget as Widget, type DashboardItem, preview_Sparkline as Sparkline, preview_TimeRangePicker as TimeRangePicker, preview_formatTimeRange as formatTimeRange, type TimeRange } from '@balxor/react';
 import { matchesQuery } from './huntQuery';
 
 // Pilot page: Security overview, PAT-001 Overview / Dashboard landing, control size md.

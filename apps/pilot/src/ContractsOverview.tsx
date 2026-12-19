@@ -20,8 +20,8 @@ import {
   type Command,
   type DataTableHeader,
   type StatusKind,
-} from '@dtrust/react';
-import { Plus, Download } from '@dtrust/icons';
+} from '@balxor/react';
+import { Plus, Download } from '@balxor/icons';
 
 // Pilot page: Contracts overview, PAT-001 Overview / Dashboard landing, control size md.
 // All data is sample data.

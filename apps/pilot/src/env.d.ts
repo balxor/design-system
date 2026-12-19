@@ -1,2 +1,2 @@
 /// <reference types="vite/client" />
-declare module '@dtrust/styles';
+declare module '@balxor/styles';

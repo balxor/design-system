@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight, Columns3 } from '@dtrust/icons';
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight, Columns3 } from '@balxor/icons';
 import { Button } from './Button';
 import { Search } from './Fields';
 import { SkeletonText } from './Loading';
