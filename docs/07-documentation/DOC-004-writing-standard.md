@@ -1,11 +1,11 @@
 ---
 id: DOC-004
 title: Writing standard
-version: 1.4.0
+version: 1.4.1
 status: approved
 owner: Product Manager (core)
-last_reviewed: 2026-12-16
-depends_on: [DOC-001@1.4.0, DS-002@1.2.0]
+last_reviewed: 2026-12-20
+depends_on: [DOC-001@2.0.0, DS-002@1.2.1]
 related: [PAT-002, PAT-003, PAT-004, PAT-005, QA-003, QA-004]
 ---
 
@@ -44,19 +44,19 @@ This standard applies to interface text in DTrust components and products, to th
 | Buttons and calls to action | Name the action and its object: "Create report", "Download invoice". Not "Get started", "Learn more", "Try now", "Submit". |
 | Empty states | State why the view is empty and what the user can do: "No invoices for March. Change the date range or create an invoice." |
 | Error messages | State what happened, why, if known, and how to fix it. No blame and no humor. |
-| Loading text | Name what is loading when it takes longer than one second: "Loading invoices". The indicator and timing follow PAT-004. |
+| Loading text | Name what is loading when it takes longer than one second: "Loading invoices". The indicator and timing follow [PAT-004]. |
 | Labels | Every field has a visible label. Placeholder text is an example, never the label. |
 | Voice | Present tense and active voice. Address the user as "you". |
 | End punctuation | No period at the end of buttons, labels, headings, menu items or one-phrase tooltips. No exclamation marks in interface text. |
 | Links | Link text names the destination or the action: "View billing history". Not "click here" or "read more". |
 | Location | No directional words such as "above", "below" or "on the right". Refer to the element by its name. |
-| Onboarding | Guidance states what the user can do afterward, how many steps it takes and how long (PAT-004). |
-| Commit buttons | Pages and drawers that save data use the commit labels in PAT-002: Update, Submit, Create, Create and new. |
-| Commands and shortcuts | A command palette result uses the same label as the button or menu item for the same action (PAT-005). Shortcuts name the keys joined by a plus sign: Ctrl+S. |
+| Onboarding | Guidance states what the user can do afterward, how many steps it takes and how long ([PAT-004]). |
+| Commit buttons | Pages and drawers that save data use the commit labels in [PAT-002]: Update, Submit, Create, Create and new. |
+| Commands and shortcuts | A command palette result uses the same label as the button or menu item for the same action ([PAT-005]). Shortcuts name the keys joined by a plus sign: Ctrl+S. |
 | Saved views | View names say what the view shows: "Contracts due this quarter", not "My view 2". |
-| AI responses | Generated text follows PAT-003: sources named, uncertainty stated, no invented data. |
+| AI responses | Generated text follows [PAT-003]: sources named, uncertainty stated, no invented data. |
 | Menus | A menu button that shows only an icon has the accessible name "Menu" or a more specific name. |
-| Placeholders in examples | Stories and documentation examples use clearly fictional data marked as such, or `[data needed]`. They never show realistic invented customers, metrics or testimonials (QA-003 DQ-01). |
+| Placeholders in examples | Stories and documentation examples use clearly fictional data marked as such, or `[data needed]`. They never show realistic invented customers, metrics or testimonials ([QA-003] [DQ-01]). |
 
 ## Code comments
 
@@ -73,4 +73,12 @@ This standard applies to interface text in DTrust components and products, to th
 2. Check: answer two questions in writing. Which phrases read as stock text? Which statements are not supported by the source?
 3. Revise: fix both lists. Search the final text for em dashes and en dashes.
 
-The author runs these steps. The reviewer of the pull request checks the result as part of the delivery gate (QA-004 block 5).
+The author runs these steps. The reviewer of the pull request checks the result as part of the delivery gate ([QA-004] block 5).
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[DQ-01]: ../04-quality/QA-003-design-quality-rules.md#dq-01
+[PAT-004]: ../09-patterns/PAT-004-wait-and-onboarding-patterns.md
+[PAT-005]: ../09-patterns/PAT-005-command-palette-and-keyboard-shortcuts.md
+[QA-003]: ../04-quality/QA-003-design-quality-rules.md
+[QA-004]: ../04-quality/QA-004-design-brief-and-delivery-gate.md

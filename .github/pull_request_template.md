@@ -1,6 +1,6 @@
 ## Change
 
-<!-- What changed and why. Link the issue or decision record (DEC-NNN). -->
+<!-- What changed and why. Link the issue or the decision record in GOV-004 (DEC-NNN). -->
 
 ## Documents changed
 
@@ -21,7 +21,7 @@ Output of `python scripts/doctrace.py impact <changed IDs>`:
 
 ## Delivery gate (QA-004)
 
-Required when the change affects what a user sees. Full or scoped report:
+Required by [QA-004](https://github.com/balxor/design-system/blob/main/docs/04-quality/QA-004-design-brief-and-delivery-gate.md) when the change affects what a user sees. Full or scoped report:
 
 | Block | Result (pass, fail, not applicable) | Evidence |
 |---|---|---|
@@ -38,6 +38,7 @@ Click-through record (control, action, outcome):
 
 ## Checklist
 
+- [ ] `python scripts/doctrace.py links` was run
 - [ ] `python scripts/doctrace.py validate` passes
-- [ ] `python scripts/doctrace.py matrix` was run and DOC-002 is committed
+- [ ] `python scripts/doctrace.py matrix` was run and [DOC-002](https://github.com/balxor/design-system/blob/main/docs/07-documentation/DOC-002-traceability-matrix.md) is committed
 - [ ] Each impacted document owner is requested as a reviewer

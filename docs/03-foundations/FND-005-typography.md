@@ -1,11 +1,11 @@
 ---
 id: FND-005
 title: Typography
-version: 1.6.1
+version: 1.6.2
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-19
-depends_on: [FND-001@1.5.0, QA-001@1.6.0]
+last_reviewed: 2026-12-20
+depends_on: [FND-001@1.5.1, QA-001@1.6.1]
 related: [ENG-002, FND-004, GOV-004, PAT-001, QA-003, QA-004]
 ---
 
@@ -13,7 +13,7 @@ related: [ENG-002, FND-004, GOV-004, PAT-001, QA-003, QA-004]
 
 ## Typefaces
 
-DTrust uses one sans-serif family for interface text and one monospace family for code. DTrust uses IBM Plex Sans for interface text and IBM Plex Mono for code (GOV-004, DEC-004). Both are licensed under the SIL Open Font License, which allows use, bundling and self-hosting in DTrust products. `@balxor/styles` delivers the font files for the three weights of IBM Plex Sans and the regular weight of IBM Plex Mono, so products self-host them without a separate font service (ENG-002).
+DTrust uses one sans-serif family for interface text and one monospace family for code. DTrust uses IBM Plex Sans for interface text and IBM Plex Mono for code ([GOV-004], [DEC-004]). Both are licensed under the SIL Open Font License, which allows use, bundling and self-hosting in DTrust products. `@balxor/styles` delivers the font files for the three weights of IBM Plex Sans and the regular weight of IBM Plex Mono, so products self-host them without a separate font service ([ENG-002]).
 
 ## Type sets
 
@@ -27,9 +27,9 @@ On product screens, large text uses regular and light weights. Weight 600 at lar
 | Token | Use |
 |---|---|
 | `figure-01`, `figure-02` | Key figures in summary tiles and score summaries, such as the number of contracts awaiting signature. A figure always has a text label. |
-| `fluid-heading-06` | The page title of an overview template (PAT-001) in a product whose design brief sets energy level 2 or higher (QA-004). |
+| `fluid-heading-06` | The page title of an overview template ([PAT-001]) in a product whose design brief sets energy level 2 or higher ([QA-004]). |
 
-Emphasis tokens are not used on transactional templates, forms or data tables. QA-003 DQ-19 sets the limits per screen.
+Emphasis tokens are not used on transactional templates, forms or data tables. [QA-003] [DQ-19] sets the limits per screen.
 
 ## Tokens
 
@@ -69,12 +69,24 @@ Values are size / line height / weight / letter spacing.
 | `figure-01` | Productive | 28 / 36 / 600 / 0 |
 | `figure-02` | Productive | 42 / 50 / 600 / 0 |
 
-Fluid tokens grow at larger breakpoints (FND-004). For example, `fluid-heading-06` is 32px at `sm`, 42px at `lg` and 60px at `max`. The values for each breakpoint are in `tokens/type.json`.
+Fluid tokens grow at larger breakpoints ([FND-004]). For example, `fluid-heading-06` is 32px at `sm`, 42px at `lg` and 60px at `max`. The values for each breakpoint are in `tokens/type.json`.
 
 The token source also defines the font families, `font-family-sans` (IBM Plex Sans) and `font-family-mono` (IBM Plex Mono), and the weights `font-weight-light` (300), `font-weight-regular` (400) and `font-weight-semibold` (600). Every type token refers to them.
 
 ## Rules
 
 - Text styles in components and products use type tokens only.
-- Text sizes are set in rem so that browser zoom and user font settings apply (QA-001).
-- Text below 24px needs 4.5:1 contrast against its background; text at 24px and above needs 3:1 (QA-001).
+- Text sizes are set in rem so that browser zoom and user font settings apply ([QA-001]).
+- Text below 24px needs 4.5:1 contrast against its background; text at 24px and above needs 3:1 ([QA-001]).
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[DEC-004]: ../01-governance/GOV-004-decision-log.md#dec-004-typeface
+[DQ-19]: ../04-quality/QA-003-design-quality-rules.md#dq-19
+[ENG-002]: ../05-engineering/ENG-002-package-architecture.md
+[FND-004]: FND-004-spacing-and-layout.md
+[GOV-004]: ../01-governance/GOV-004-decision-log.md
+[PAT-001]: ../09-patterns/PAT-001-page-templates.md
+[QA-001]: ../04-quality/QA-001-accessibility-standard.md
+[QA-003]: ../04-quality/QA-003-design-quality-rules.md
+[QA-004]: ../04-quality/QA-004-design-brief-and-delivery-gate.md

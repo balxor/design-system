@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { preview_KeyFigure as KeyFigure, preview_PropertyList as PropertyList } from '../index';
 import { preview_ClickableTile as ClickableTile, preview_ExpandableTile as ExpandableTile, preview_TileGroup as TileGroup } from '../index';
 
-// CMP-019 Tile: clickable, selectable and expandable variants (Labs). All data is sample data.
+// CMP-019 Tile: clickable, selectable and expandable variants (Preview). All data is sample data.
 const meta = {
   title: 'Preview/Tile variants',
   component: ClickableTile,

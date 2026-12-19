@@ -2,7 +2,7 @@
   "$description": "Component tokens for the tag component (CMP-018), one group per theme. Only this component uses them (FND-001).",
   "$extensions": {
     "dtrust": {
-      "document": "CMP-018@2.9.4"
+      "document": "CMP-018@2.9.5"
     }
   },
   "white": {

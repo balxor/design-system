@@ -3,7 +3,7 @@ import { Inbox, Plus, SearchX } from '@balxor/icons';
 import { preview_Button as Button, preview_Link as Link, preview_Tile as Tile } from '../index';
 import { preview_EmptyState as EmptyState, preview_ErrorPage as ErrorPage, type ErrorPageProps } from '../index';
 
-// CMP-054 Empty state and error page (Preview candidate). All data is sample data.
+// CMP-054 Empty state and error page (Preview). All data is sample data.
 const meta = {
   title: 'Preview/Empty state and error page',
   component: EmptyState,

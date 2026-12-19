@@ -1,11 +1,11 @@
 ---
 id: CMP-017
 title: Data table
-version: 1.13.0
+version: 1.13.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.37.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.38.0, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1]
 related: [CMP-006, CMP-009, CMP-013, CMP-023, CON-002, ENG-002, FND-003, GOV-004, PAT-002, PAT-004, QA-002, QA-003, REL-001]
 ---
 
@@ -13,9 +13,9 @@ related: [CMP-006, CMP-009, CMP-013, CMP-023, CON-002, ENG-002, FND-003, GOV-004
 
 ## Purpose
 
-A data table shows records in rows and columns so that the user can scan, compare and act on them. PAT-002 decides between a list, a table and a data grid.
+A data table shows records in rows and columns so that the user can scan, compare and act on them. [PAT-002] decides between a list, a table and a data grid.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component is exported with the `preview_` prefix (REL-001). The specification is complete and a React implementation exists in `@balxor/react`, tested in the Contracts overview pilot (GOV-004, DEC-016). The selectable, expandable, filterable and paginated variants, column settings and the sticky header are in Preview as `preview_DataTableAdvanced` (GOV-004, DEC-059). Columns that the user arranges, virtual rows, grouped and nested rows, and editing in cells were added to it with DEC-068. The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-018]. The React component is exported with the `preview_` prefix ([REL-001]). The component was tested in the Contracts overview pilot ([DEC-016]). The selectable, expandable, filterable and paginated variants, column settings and the sticky header are in Preview as `preview_DataTableAdvanced` ([GOV-004], [DEC-059]). Columns that the user arranges, virtual rows, grouped and nested rows, and editing in cells were added to it with [DEC-068]. The inventory in [CMP-001] tracks the status.
 
 ## Anatomy
 
@@ -35,7 +35,7 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component 
 | Expandable | Rows that open to show detail. |
 | Filterable | A search field in the toolbar filters the rows; the status region says how many match. |
 | With column settings | The user shows or hides columns. Columns the record cannot be read without stay shown. |
-| Paginated | Pagination (CMP-013) below the rows, for more rows than fit one screen. |
+| Paginated | Pagination ([CMP-013]) below the rows, for more rows than fit one screen. |
 | Sticky header | The rows scroll inside a fixed height and the header stays visible, for tables inside a dashboard widget. |
 | Resizable columns | The user drags the edge of a column header, or moves it with the arrow keys. The last column takes the space that is left. |
 | Columns in another order | The user moves columns up or down in the column settings. |
@@ -43,8 +43,8 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component 
 | Virtual rows | For thousands of rows in a fixed height. Only the rows in view are in the page. Every row has the same height. |
 | Grouped | Rows with the same value in one column are placed under a heading with the number of rows. Each group can be collapsed. |
 | Nested | A row opens to show the rows below it, such as the interfaces of a device, in the same columns. |
-| Editable cells | The user changes a value in the cell, as text, a number or a choice from a list. For frequent editing of many cells, PAT-002 calls for a data grid. |
-| With saved views | A view selector above the toolbar (PAT-002). |
+| Editable cells | The user changes a value in the cell, as text, a number or a choice from a list. For frequent editing of many cells, [PAT-002] calls for a data grid. |
+| With saved views | A view selector above the toolbar ([PAT-002]). |
 
 ## States
 
@@ -65,15 +65,15 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-018. The React component 
 | md | 40px | `control-size-md` |
 | lg | 48px | `control-size-lg` |
 
-Heights are control sizes (FND-004). `md` is the default. `lg` is for forms on public-facing screens and touch use; `sm` is for dense data screens. Row heights. A dense table may also use an extra small row of 24px, only on data screens where the user compares many rows.
+Heights are control sizes ([FND-004]). `md` is the default. `lg` is for forms on public-facing screens and touch use; `sm` is for dense data screens. Row heights. A dense table may also use an extra small row of 24px, only on data screens where the user compares many rows.
 
-When the table is wider than its container, as on the small breakpoint (FND-004), the table scrolls horizontally inside the data table. The title, description and toolbar stay at the container width, and the page does not scroll sideways. On the small breakpoint pinned columns scroll with the others, because they would cover them.
+When the table is wider than its container, as on the small breakpoint ([FND-004]), the table scrolls horizontally inside the data table. The title, description and toolbar stay at the container width, and the page does not scroll sideways. On the small breakpoint pinned columns scroll with the others, because they would cover them.
 
 When columns can be resized or pinned, and with virtual rows, each column has a fixed width: 160px unless the product sets another, and from 64px to 960px when the user changes it. A value that does not fit is cut off with an ellipsis and shown in full in a tooltip.
 
 ## Tokens
 
-Color tokens resolve in every theme (FND-003). The token check compares this table with the token source (QA-002).
+Color tokens resolve in every theme ([FND-003]). The token check compares this table with the token source ([QA-002]).
 
 | Part | Tokens |
 |---|---|
@@ -90,7 +90,7 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 | Editable cell, field and error | `field-hover-02`, `field-02`, `support-error`, `text-error` |
 | Batch action bar | `background-brand`, `button-primary`, `button-primary-hover`, `text-on-color`, `focus-inverse` |
 | Focus | `focus` |
-| Corner radius | `radius-none` (FND-004) |
+| Corner radius | `radius-none` ([FND-004]) |
 | Type | `heading-compact-01`, `body-compact-01` |
 
 ## Accessibility
@@ -126,4 +126,23 @@ Keyboard:
 
 ## Related rules
 
-- Empty, loading and error states follow QA-003 DQ-04 and PAT-004. Saved views: PAT-002.
+- Empty, loading and error states follow [QA-003] [DQ-04] and [PAT-004]. Saved views: [PAT-002].
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[CMP-001]: CMP-001-component-inventory.md
+[CMP-013]: CMP-013-pagination.md
+[CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
+[DEC-016]: ../01-governance/GOV-004-decision-log.md#dec-016-component-pilot-and-its-findings
+[DEC-018]: ../01-governance/GOV-004-decision-log.md#dec-018-pilot-components-move-to-preview
+[DEC-059]: ../01-governance/GOV-004-decision-log.md#dec-059-the-monitoring-components-move-to-preview
+[DEC-068]: ../01-governance/GOV-004-decision-log.md#dec-068-ten-features-added-to-components-in-preview
+[DQ-04]: ../04-quality/QA-003-design-quality-rules.md#dq-04
+[FND-003]: ../03-foundations/FND-003-themes.md
+[FND-004]: ../03-foundations/FND-004-spacing-and-layout.md
+[GOV-004]: ../01-governance/GOV-004-decision-log.md
+[PAT-002]: ../09-patterns/PAT-002-save-and-collection-patterns.md
+[PAT-004]: ../09-patterns/PAT-004-wait-and-onboarding-patterns.md
+[QA-002]: ../04-quality/QA-002-testing-strategy.md
+[QA-003]: ../04-quality/QA-003-design-quality-rules.md
+[REL-001]: ../06-release/REL-001-versioning-and-stability.md

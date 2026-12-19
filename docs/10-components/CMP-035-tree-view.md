@@ -1,11 +1,11 @@
 ---
 id: CMP-035
 title: Tree view
-version: 1.4.0
+version: 1.4.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.37.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.38.0, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1]
 related: [CMP-006, CMP-009, CMP-014, CMP-016, CON-002, DOC-004, FND-003, FND-007, GOV-004, QA-002, REL-001]
 ---
 
@@ -13,13 +13,13 @@ related: [CMP-006, CMP-009, CMP-014, CMP-016, CON-002, DOC-004, FND-003, FND-007
 
 ## Purpose
 
-A tree view shows a hierarchy the user moves through and selects from, such as environments, clusters and services, or folders and files. Page navigation uses the side navigation of the UI shell (CMP-014), not a tree view.
+A tree view shows a hierarchy the user moves through and selects from, such as environments, clusters and services, or folders and files. Page navigation uses the side navigation of the UI shell ([CMP-014]), not a tree view.
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-046. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037). The selection of several nodes was added with DEC-068. The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-046]. The React component is exported with the `preview_` prefix ([REL-001]), tested in the Security overview pilot ([DEC-037]). The selection of several nodes was added with [DEC-068]. The inventory in [CMP-001] tracks the status.
 
 ## Anatomy
 
-1. Node row: expand and collapse chevron, optional icon (FND-007), label
+1. Node row: expand and collapse chevron, optional icon ([FND-007]), label
 2. Child nodes, indented one level per depth
 3. Checkbox, in the variant for several nodes
 4. Optional count or status after the label
@@ -41,7 +41,7 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-046. The React component 
 - Partly selected: a parent of which only some nodes are chosen
 - Focus
 - Disabled node
-- Loading children: inline loading in place of the child rows (CMP-016)
+- Loading children: inline loading in place of the child rows ([CMP-016])
 
 ## Sizes
 
@@ -49,11 +49,11 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-046. The React component 
 |---|---|---|
 | sm | 32px | `control-size-sm` |
 
-One size. Each level is indented by `spacing-05` (FND-004).
+One size. Each level is indented by `spacing-05` ([FND-004]).
 
 ## Tokens
 
-Color tokens resolve in every theme (FND-003). The token check compares this table with the token source (QA-002).
+Color tokens resolve in every theme ([FND-003]). The token check compares this table with the token source ([QA-002]).
 
 | Part | Tokens |
 |---|---|
@@ -89,4 +89,21 @@ Keyboard:
 
 ## Related rules
 
-- A tree deeper than four levels needs a search field above it (CMP-009).
+- A tree deeper than four levels needs a search field above it ([CMP-009]).
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[CMP-001]: CMP-001-component-inventory.md
+[CMP-009]: CMP-009-search.md
+[CMP-014]: CMP-014-ui-shell.md
+[CMP-016]: CMP-016-loading.md
+[CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
+[DEC-037]: ../01-governance/GOV-004-decision-log.md#dec-037-four-severity-levels-security-sample-data-and-a-security-overview-pilot
+[DEC-046]: ../01-governance/GOV-004-decision-log.md#dec-046-six-supporting-components-move-to-preview
+[DEC-068]: ../01-governance/GOV-004-decision-log.md#dec-068-ten-features-added-to-components-in-preview
+[FND-003]: ../03-foundations/FND-003-themes.md
+[FND-004]: ../03-foundations/FND-004-spacing-and-layout.md
+[FND-007]: ../03-foundations/FND-007-icons.md
+[GOV-004]: ../01-governance/GOV-004-decision-log.md
+[QA-002]: ../04-quality/QA-002-testing-strategy.md
+[REL-001]: ../06-release/REL-001-versioning-and-stability.md

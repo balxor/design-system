@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_Button as Button, preview_PropertyList as PropertyList } from '../index';
 import { preview_BottomDrawer as BottomDrawer, type BottomDrawerProps } from '../index';
 
-// CMP-055 Bottom drawer (Preview candidate). All data is sample data.
+// CMP-055 Bottom drawer (Preview). All data is sample data.
 function Area(args: BottomDrawerProps) {
   const [open, setOpen] = useState(args.open);
   return (

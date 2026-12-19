@@ -1,11 +1,11 @@
 ---
 id: FND-008
 title: Data visualization
-version: 1.4.2
+version: 1.5.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [FND-001@1.5.0, FND-002@1.7.0, FND-003@1.5.0, FND-005@1.6.1, QA-001@1.6.0, QA-003@2.1.0]
+depends_on: [FND-001@1.5.1, FND-002@1.8.0, FND-003@1.6.0, FND-005@1.6.2, QA-001@1.6.1, QA-003@2.1.1]
 related: [CMP-017, CMP-019, CMP-022, CMP-036, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, ENG-002, FND-006, FND-007, GOV-003, GOV-004, PAT-001, PAT-004]
 ---
 
@@ -13,11 +13,11 @@ related: [CMP-017, CMP-019, CMP-022, CMP-036, CMP-039, CMP-040, CMP-041, CMP-042
 
 ## Scope
 
-This foundation applies to every chart in a DTrust product: charts on dashboards, charts inside tiles and side panels, and small charts in tables. It covers when to use a chart, which chart to use, its parts, its colors and its accessibility. Dashboard layouts are page templates (PAT-001).
+This foundation applies to every chart in a DTrust product: charts on dashboards, charts inside tiles and side panels, and small charts in tables. It covers when to use a chart, which chart to use, its parts, its colors and its accessibility. Dashboard layouts are page templates ([PAT-001]).
 
 ## When to use a chart
 
-A chart answers one question that the user has, and its title states the answer (QA-003 DQ-28). When the user needs exact values, compares many attributes or acts on single records, a data table is the better choice (CMP-017). A single key figure is shown as a number in a tile, not as a chart (CMP-019).
+A chart answers one question that the user has, and its title states the answer ([QA-003] [DQ-28]). When the user needs exact values, compares many attributes or acts on single records, a data table is the better choice ([CMP-017]). A single key figure is shown as a number in a tile, not as a chart ([CMP-019]).
 
 ## Chart types
 
@@ -26,9 +26,9 @@ A chart answers one question that the user has, and its title states the answer 
 | How do values compare across categories? | Bar chart. Horizontal bars when category labels are long or there are more than about seven categories. |
 | How does a value change over time? | Line chart. Area chart when the volume under the line matters. Step chart for values that change at points in time, such as a configuration. |
 | What share does each part have of a whole? | Stacked bar chart. A donut chart only for five parts or fewer, with the total in the center. |
-| How are values distributed? | Histogram or box plot (CMP-036). |
+| How are values distributed? | Histogram or box plot ([CMP-036]). |
 | When is a value high across two dimensions, such as hour and day? | Heatmap, with sequential color and a legend of the color steps. |
-| How do two measures relate? | Scatter plot (CMP-036). Bubble chart when a third measure sets the size. |
+| How do two measures relate? | Scatter plot ([CMP-036]). Bubble chart when a third measure sets the size. |
 | How far is a value from its target or limit? | Meter or bullet chart. |
 | What is the trend in a small space, such as a table cell or a tile? | Sparkline, without axes, with the latest value as text next to it. |
 
@@ -45,10 +45,10 @@ Charts do not use 3D effects, decorative gradients or a second vertical axis. Tw
 | Axis line and zero line | | `border-strong-01` |
 | Grid lines | Horizontal only for bar and line charts, unless the reader needs to read values on both axes. | `border-subtle-01` |
 | Legend | See Legends below. | `label-01`, `text-primary` |
-| Tooltip | Repeats the values of the data point on both axes and the series name. | `background-inverse`, `text-inverse` (CMP-022) |
+| Tooltip | Repeats the values of the data point on both axes and the series name. | `background-inverse`, `text-inverse` ([CMP-022]) |
 | Plot area | No fill. The chart sits on the background or layer of its container. | None |
 
-Numbers in charts and tooltips use tabular figures, so digits line up, and the type tokens of FND-005.
+Numbers in charts and tooltips use tabular figures, so digits line up, and the type tokens of [FND-005].
 
 ## Axes and labels
 
@@ -67,7 +67,7 @@ Numbers in charts and tooltips use tabular figures, so digits line up, and the t
 
 ## Color
 
-Each chart uses one way of applying color, chosen by the question it answers. The tokens are defined in every theme (FND-002, FND-003).
+Each chart uses one way of applying color, chosen by the question it answers. The tokens are defined in every theme ([FND-002], [FND-003]).
 
 | Use | Tokens | Rule |
 |---|---|---|
@@ -82,28 +82,52 @@ Status color rules:
 
 - Status color goes only on the states with the highest priority; other states use neutral or categorical colors.
 - Status color is not placed on top of categorical or sequential color in the same mark.
-- Red and green are never the only difference between two states. A label, an icon (FND-007) or a pattern comes with them (QA-001).
+- Red and green are never the only difference between two states. A label, an icon ([FND-007]) or a pattern comes with them ([QA-001]).
 - Strong color is not used in both the foreground and the background of a chart.
 
-Every categorical color reaches 3:1 against `background` and `layer-01` in every theme, with four exceptions in Gray 90 on `layer-01`, listed in `tokens/color/pairings.json` and in the QA-001 exception register. `data-viz-alert-03`, the yellow, is below 3:1 on light backgrounds, so a yellow mark always has a text label or a dark outline in `border-strong-01`.
+Every categorical color reaches 3:1 against `background` and `layer-01` in every theme, with four exceptions in Gray 90 on `layer-01`, listed in `tokens/color/pairings.json` and in the [QA-001] exception register. `data-viz-alert-03`, the yellow, is below 3:1 on light backgrounds, so a yellow mark always has a text label or a dark outline in `border-strong-01`.
 
 ## Dashboards
 
-Dashboards use the dashboard landing template (PAT-001). Their panels are widgets (CMP-044) on the dashboard grid (CMP-043), which lets users order and size them.
+Dashboards use the dashboard landing template ([PAT-001]). Their panels are widgets ([CMP-044]) on the dashboard grid ([CMP-043]), which lets users order and size them.
 
 - A presentation dashboard shows the current state of a few key measures. The most important measure is at the top left and has the most space; the rest follow in order of importance.
 - An exploration dashboard lets the user filter, drill down and compare. When the user filters or zooms one chart, related charts on the page update to match.
-- A dashboard shows only the measures its users act on. Each additional chart needs a question it answers (QA-003 DQ-28).
+- A dashboard shows only the measures its users act on. Each additional chart needs a question it answers ([QA-003] [DQ-28]).
 - Charts on one dashboard use the same layout, spacing, legend position and units.
 
 ## Accessibility
 
 - Every chart has a text alternative: its title, and a one-sentence summary of what the chart shows, available to assistive technology.
-- Every chart offers its data as a table, through a "View as table" action next to the chart (CMP-017).
+- Every chart offers its data as a table, through a "View as table" action next to the chart ([CMP-017]).
 - Data points, legend items and toolbar actions are reachable by keyboard, and the tooltip opens on focus as well as on hover.
-- Color is never the only way to tell series or states apart (QA-001). Series also differ by direct labels, line style, markers or patterns.
-- Charts follow the `prefers-reduced-motion` setting: when it is set, they draw without movement (FND-006).
+- Color is never the only way to tell series or states apart ([QA-001]). Series also differ by direct labels, line style, markers or patterns.
+- Charts follow the `prefers-reduced-motion` setting: when it is set, they draw without movement ([FND-006]).
 
 ## Code
 
-Line, step, area, stacked area, bar, stacked bar and histogram charts use the DTrust chart component (CMP-036), which applies this guidance and draws with the tokens above (GOV-004 DEC-038, DEC-048). Sparklines, meters, donut charts and heatmaps have their own components (CMP-039 to CMP-042). Chart types none of these cover yet, such as scatter and box plots, are added to the chart component when a product needs them, through a request under GOV-003 (GOV-004 DEC-061). Until then a product draws them with the tokens above, in the order given.
+The DTrust chart component ([CMP-036]) applies this guidance and draws with the tokens above ([DEC-038]). It covers line, step, area, stacked area, bar, stacked bar, histogram, combination, scatter plot and box plot ([DEC-048], [DEC-068]). Sparklines, meters, donut charts and heatmaps have their own components ([CMP-039] to [CMP-042]). Bubble charts and bullet charts have no component. A product that needs one requests it under [GOV-003] and draws it with the tokens above, in the order given, until the component exists.
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[CMP-017]: ../10-components/CMP-017-data-table.md
+[CMP-019]: ../10-components/CMP-019-tile.md
+[CMP-022]: ../10-components/CMP-022-popover.md
+[CMP-036]: ../10-components/CMP-036-chart.md
+[CMP-039]: ../10-components/CMP-039-sparkline.md
+[CMP-042]: ../10-components/CMP-042-heatmap.md
+[CMP-043]: ../10-components/CMP-043-dashboard-grid.md
+[CMP-044]: ../10-components/CMP-044-widget.md
+[DEC-038]: ../01-governance/GOV-004-decision-log.md#dec-038-dtrust-chart-component-and-code-for-number-input-date-picker-and-form
+[DEC-048]: ../01-governance/GOV-004-decision-log.md#dec-048-more-chart-types-and-chart-features-for-monitoring
+[DEC-068]: ../01-governance/GOV-004-decision-log.md#dec-068-ten-features-added-to-components-in-preview
+[DQ-28]: ../04-quality/QA-003-design-quality-rules.md#dq-28
+[FND-002]: FND-002-color-tokens.md
+[FND-003]: FND-003-themes.md
+[FND-005]: FND-005-typography.md
+[FND-006]: FND-006-motion.md
+[FND-007]: FND-007-icons.md
+[GOV-003]: ../01-governance/GOV-003-support-and-intake.md
+[PAT-001]: ../09-patterns/PAT-001-page-templates.md
+[QA-001]: ../04-quality/QA-001-accessibility-standard.md
+[QA-003]: ../04-quality/QA-003-design-quality-rules.md

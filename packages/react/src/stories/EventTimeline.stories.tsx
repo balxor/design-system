@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_EventTimeline as EventTimeline, type TimelineEvent } from '../index';
 
-// CMP-056 Event timeline (Preview candidate). All data is sample data.
+// CMP-056 Event timeline (Preview). All data is sample data.
 const EVENTS: TimelineEvent[] = [
   { id: '1', time: '09:12', dateTime: '2026-12-15T09:12+07:00', title: 'Alert raised', actor: 'Sample rule A', status: 'error', description: 'Credential dumping on host-sample-01.', details: 'Process: sample.exe. Parent: shell.exe. User: svc-sample.' },
   { id: '2', time: '09:14', dateTime: '2026-12-15T09:14+07:00', title: 'Assigned to Rina Hartono (sample)', actor: 'Assignment rule' },

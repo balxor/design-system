@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { preview_OperationalTag as OperationalTag, preview_SelectableTag as SelectableTag } from '../index';
 
-// CMP-018 Tag: selectable and operational variants (Labs). All data is sample data.
+// CMP-018 Tag: selectable and operational variants (Preview). All data is sample data.
 const CATEGORIES = ['Phishing', 'Malware', 'Data loss', 'Policy'];
 
 function Filters({ size, disabled }: { size: 'md' | 'lg'; disabled: boolean }) {

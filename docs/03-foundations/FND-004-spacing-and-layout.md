@@ -1,12 +1,12 @@
 ---
 id: FND-004
 title: Spacing and layout
-version: 1.13.0
+version: 1.14.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [FND-001@1.5.0]
-related: [CMP-014, CMP-015, CMP-025, ENG-002, GOV-004, PAT-001, QA-001, QA-002, QA-003, QA-004, REL-001]
+last_reviewed: 2026-12-20
+depends_on: [FND-001@1.5.1]
+related: [CMP-014, CMP-015, CMP-020, CMP-025, CMP-037, CMP-043, ENG-002, GOV-004, PAT-001, QA-001, QA-002, QA-003, QA-004, REL-001]
 ---
 
 # Spacing and layout
@@ -59,11 +59,11 @@ Buttons, fields, dropdowns, content switchers and table rows come in three heigh
 | `md` | 40px | Work screens: forms, detail pages and dashboards in product applications |
 | `lg` | 48px | Public-facing forms, sign-in, onboarding and layouts designed for touch input |
 
-The heights are the tokens `control-size-sm`, `control-size-md` and `control-size-lg`. The design brief (QA-004) assigns a size to each of the product's screen types, and each page template states its default (PAT-001). A table may use a smaller row size than the other controls on its page when the user needs to see more rows. On layouts for touch input, every control meets the touch target size in QA-001; a `sm` control there gets a larger hit area or is replaced by `lg`.
+The heights are the tokens `control-size-sm`, `control-size-md` and `control-size-lg`. The design brief ([QA-004]) assigns a size to each of the product's screen types, and each page template states its default ([PAT-001]). A table may use a smaller row size than the other controls on its page when the user needs to see more rows. On layouts for touch input, every control meets the touch target size in [QA-001]; a `sm` control there gets a larger hit area or is replaced by `lg`.
 
 ## Page layout types
 
-Every page uses one of three layout types. Page templates state which types they support (PAT-001).
+Every page uses one of three layout types. Page templates state which types they support ([PAT-001]).
 
 | Type | Behavior | Use for |
 |---|---|---|
@@ -78,7 +78,7 @@ The breakpoints and margins are the grid values above. Breakpoints are also toke
 1. Layouts are designed for the smallest width first and extended upward.
 2. Each screen is designed for at least three widths: `sm`, `md` and `lg`. The range from 672px to 1056px is designed and reviewed, not left to scale.
 3. A layout changes where its content stops fitting, using the breakpoints above. Device names are not used as breakpoints.
-4. No content causes horizontal scrolling of the page at any width from 320px up (QA-003 DQ-06). Wide content such as tables and diagrams scrolls inside its own container.
+4. No content causes horizontal scrolling of the page at any width from 320px up ([QA-003] [DQ-06]). Wide content such as tables and diagrams scrolls inside its own container.
 5. Grid columns collapse at smaller widths. Fixed-width children inside a fluid container are not allowed.
 6. Section heights use content height or dynamic viewport units (`dvh`), never `100vh`.
 7. Padding and margins step down at least one spacing token at `sm`.
@@ -90,30 +90,51 @@ Fixed widths of shell parts and overlays come from width tokens, so they stay th
 
 | Token | Width | Use |
 |---|---|---|
-| `width-side-nav` | 256px | Side navigation of the UI shell (CMP-014) |
-| `width-overlay-sm` | 320px | Small side panels, popovers with content, the AI explanation |
-| `width-overlay-md` | 480px | Medium side panels |
-| `width-overlay-lg` | 640px | Large side panels and the command palette (CMP-025) |
+| `width-side-nav` | 256px | Side navigation of the UI shell ([CMP-014]) |
+| `width-overlay-sm` | 320px | Small side panels, extra small modals ([CMP-020]), popovers with content, the notification panel ([CMP-037]), the AI explanation |
+| `width-overlay-md` | 480px | Medium side panels, small modals |
+| `width-overlay-lg` | 640px | Large side panels, medium modals and the command palette ([CMP-025]) |
 
-The content width of the fixed width layout is the `breakpoint-xlg` token (1312px). CSS custom properties cannot be used in media queries, so a media query in CSS repeats the value of a breakpoint token. The style test in QA-002 fails when a media query uses a value that is not a breakpoint token.
+The content width of the fixed width layout is the `breakpoint-xlg` token (1312px). CSS custom properties cannot be used in media queries, so a media query in CSS repeats the value of a breakpoint token. The style test in [QA-002] fails when a media query uses a value that is not a breakpoint token.
 
 ## Shape and elevation tokens
 
 | Token | Value | Use |
 |---|---|---|
 | `radius-none` | 0 | Every control and surface: buttons, fields, dropdowns, checkboxes, content switchers, tags, notifications, cards, tiles, data tables, charts, panels, dialogs, popovers, menus and tooltips |
-| `radius-sm` | 0 | Deprecated: use `radius-none`. Kept with the same value until the next major version (REL-001). |
-| `radius-md` | 0 | Deprecated: use `radius-none`. Kept with the same value until the next major version (REL-001). |
+| `radius-sm` | 0 | Deprecated: use `radius-none`. Kept with the same value until the next major version ([REL-001]). |
+| `radius-md` | 0 | Deprecated: use `radius-none`. Kept with the same value until the next major version ([REL-001]). |
 | `radius-full` | 9999px | Shapes that are round by design: avatars, toggles, radio buttons, status dots and count badges |
 | `border-width-01` | 1px | Dividers and subtle borders |
 | `border-width-02` | 2px | Focus indicators and selected borders |
 | `shadow-01` | 0 2px 6px, black at 30% | Menus, popovers and dropdowns |
 | `shadow-02` | 0 8px 24px, black at 30% | Dialogs and side panels |
 
-All controls and surfaces have square corners, so a page never mixes square and round corners. Shadows show elevation only (QA-003 DQ-13). Values were set by DEC-012 and changed to square corners by DEC-040 and DEC-041 in GOV-004.
+All controls and surfaces have square corners, so a page never mixes square and round corners. Shadows show elevation only ([QA-003] [DQ-13]). Values were set by [DEC-012] and changed to square corners by [DEC-040] and [DEC-041] in [GOV-004].
 
 `radius-full` is not a rounded corner but a round shape. It stays on radio buttons and toggles so they cannot be mistaken for checkboxes and buttons, and on status dots and count badges.
 
 ## Code
 
-The tokens package exports the spacing scale and breakpoints. The components package provides a grid component and a stack component that applies spacing tokens to its children (ENG-002).
+The tokens package exports the spacing scale, the breakpoints, the control sizes and the layout widths. `@balxor/react` has no component for the page grid or for stacking elements. Products lay out a page with the utilities of the Tailwind CSS theme or with CSS that uses the tokens ([ENG-002]). Widgets on a dashboard use the dashboard grid ([CMP-043]).
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[CMP-014]: ../10-components/CMP-014-ui-shell.md
+[CMP-020]: ../10-components/CMP-020-modal.md
+[CMP-025]: ../10-components/CMP-025-command-palette.md
+[CMP-037]: ../10-components/CMP-037-notification-panel.md
+[CMP-043]: ../10-components/CMP-043-dashboard-grid.md
+[DEC-012]: ../01-governance/GOV-004-decision-log.md#dec-012-corner-radius-fixed-width-limit-and-telemetry-retention
+[DEC-040]: ../01-governance/GOV-004-decision-log.md#dec-040-one-corner-radius-for-controls-and-surfaces
+[DEC-041]: ../01-governance/GOV-004-decision-log.md#dec-041-square-corners-for-all-controls-and-surfaces
+[DQ-06]: ../04-quality/QA-003-design-quality-rules.md#dq-06
+[DQ-13]: ../04-quality/QA-003-design-quality-rules.md#dq-13
+[ENG-002]: ../05-engineering/ENG-002-package-architecture.md
+[GOV-004]: ../01-governance/GOV-004-decision-log.md
+[PAT-001]: ../09-patterns/PAT-001-page-templates.md
+[QA-001]: ../04-quality/QA-001-accessibility-standard.md
+[QA-002]: ../04-quality/QA-002-testing-strategy.md
+[QA-003]: ../04-quality/QA-003-design-quality-rules.md
+[QA-004]: ../04-quality/QA-004-design-brief-and-delivery-gate.md
+[REL-001]: ../06-release/REL-001-versioning-and-stability.md

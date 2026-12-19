@@ -2,7 +2,7 @@
   "$description": "Type tokens. Sizes are in rem on a 16px root. Fluid tokens hold their smallest value and list the changes at larger breakpoints.",
   "$extensions": {
     "dtrust": {
-      "document": "FND-005@1.6.1"
+      "document": "FND-005@1.6.2"
     }
   },
   "font-family-sans": {

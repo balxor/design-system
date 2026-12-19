@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_AnchorNav as AnchorNav } from '../index';
 
-// CMP-053 Anchor navigation (Preview candidate). All data is sample data.
+// CMP-053 Anchor navigation (Preview). All data is sample data.
 const ITEMS = [
   { id: 'general', label: 'General' },
   { id: 'conditions', label: 'Conditions', items: [{ id: 'source', label: 'Source' }, { id: 'threshold', label: 'Threshold' }] },

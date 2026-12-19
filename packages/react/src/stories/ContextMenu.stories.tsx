@@ -3,7 +3,7 @@ import { fireEvent } from 'storybook/test';
 import { preview_OverflowMenu as OverflowMenu, type MenuItem } from '../index';
 import { preview_ContextMenu as ContextMenu } from '../index';
 
-// CMP-023 Menu: context menu variant (Labs). All data is sample data.
+// CMP-023 Menu: context menu variant (Preview). All data is sample data.
 const HOSTS = [
   { name: 'host-sample-01', owner: 'Rina Hartono (sample)' },
   { name: 'host-sample-02', owner: 'Budi Santoso (sample)' },

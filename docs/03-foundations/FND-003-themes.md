@@ -1,11 +1,11 @@
 ---
 id: FND-003
 title: Themes
-version: 1.5.0
+version: 1.6.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-16
-depends_on: [FND-001@1.5.0, FND-002@1.7.0]
+last_reviewed: 2026-12-20
+depends_on: [FND-001@1.5.1, FND-002@1.8.0]
 related: [ENG-002, GOV-002, GOV-004, PAT-001, QA-001, QA-002]
 ---
 
@@ -13,7 +13,7 @@ related: [ENG-002, GOV-002, GOV-004, PAT-001, QA-001, QA-002]
 
 ## Definition
 
-A theme is a complete set of values for the semantic and component color tokens, held in `tokens/color/themes/<key>.json`. All themes use the same token names and roles (FND-001); the token check fails when a theme leaves a token out. DTrust ships four themes, named after their page background.
+A theme is a complete set of values for the semantic and component color tokens, held in `tokens/color/themes/<key>.json`. All themes use the same token names and roles ([FND-001]); the token check fails when a theme leaves a token out. DTrust ships four themes, named after their page background.
 
 | Theme | Key | Type | `background` | `layer-01` | `layer-02` | `layer-03` |
 |---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ A theme is a complete set of values for the semantic and component color tokens,
 
 White is the default theme.
 
-Three Gray 90 values were changed so that every contrast pairing in FND-002 passes (GOV-004, DEC-014):
+Three Gray 90 values were changed so that every contrast pairing in [FND-002] passes ([GOV-004], [DEC-014]):
 
 | Token | First value | DTrust value | Pairing it fixes |
 |---|---|---|---|
@@ -53,22 +53,36 @@ Products choose one light theme and one dark theme. When a product supports syst
 
 ## Custom themes
 
-A product extension may override token values for its own product only through the theme configuration in the tokens package (ENG-002). Overrides must pass every contrast pairing in FND-002 and QA-001. A new theme for all products requires a decision under GOV-002, and the accessibility specialist can veto it.
+A product extension may override token values for its own product only through the theme configuration in the tokens package, which is not built yet ([ENG-002]). Overrides must pass every contrast pairing in [FND-002] and [QA-001]. A new theme for all products requires a decision under [GOV-002], and the accessibility specialist can veto it.
 
 ## Client branding
+
+The administration of client brands is not built yet ([ENG-002]). These rules apply when it is.
 
 When a DTrust product is deployed for several client organizations, an administrator of each organization can apply that organization's brand. Branding is limited so that every task area keeps the tested contrast and usability.
 
 | Option | Content |
 |---|---|
 | Default | The DTrust theme with no client brand. |
-| Predefined | A theme built from one hue ramp of the DTrust palette (FND-002), chosen by the administrator. Applies to all products of that organization. |
+| Predefined | A theme built from one hue ramp of the DTrust palette ([FND-002]), chosen by the administrator. Applies to all products of that organization. |
 | Custom | The administrator enters a primary brand color and an optional accent color. The system generates a ten-grade ramp from the primary color, adjusted so that each grade meets the same contrast steps as the DTrust ramps. The exact color entered may not appear in the ramp if it does not meet a contrast step. |
 
-Brand color may appear only in these areas: the product header, the logo area, the page header of templates (PAT-001) except dashboards, the step indicator of the guided process template, in-app navigation background and welcome page imagery. The accent color may appear only on section markers. Forms, tables, data visualization, status colors, focus indicators and text keep the DTrust tokens. A client logo replaces the DTrust logo in the header.
+Brand color may appear only in these areas: the product header, the logo area, the page header of templates ([PAT-001]) except dashboards, the step indicator of the guided process template, in-app navigation background and welcome page imagery. The accent color may appear only on section markers. Forms, tables, data visualization, status colors, focus indicators and text keep the DTrust tokens. A client logo replaces the DTrust logo in the header.
 
-Branding is applied at runtime by changing token values for the brand areas only. It does not change token names. Every generated ramp is checked against the contrast pairings in FND-002 before it is saved; a ramp that fails is rejected with the failing pair shown to the administrator.
+Branding is applied at runtime by changing token values for the brand areas only. It does not change token names. Every generated ramp is checked against the contrast pairings in [FND-002] before it is saved; a ramp that fails is rejected with the failing pair shown to the administrator.
 
 ## Testing
 
-Visual regression tests run in the themes listed in QA-002. Contrast pairings are tested in all four themes.
+Visual regression tests run in the themes listed in [QA-002]. Contrast pairings are tested in all four themes.
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[DEC-014]: ../01-governance/GOV-004-decision-log.md#dec-014-gray-90-contrast-fixes
+[ENG-002]: ../05-engineering/ENG-002-package-architecture.md
+[FND-001]: FND-001-token-architecture.md
+[FND-002]: FND-002-color-tokens.md
+[GOV-002]: ../01-governance/GOV-002-governance-and-decision-rights.md
+[GOV-004]: ../01-governance/GOV-004-decision-log.md
+[PAT-001]: ../09-patterns/PAT-001-page-templates.md
+[QA-001]: ../04-quality/QA-001-accessibility-standard.md
+[QA-002]: ../04-quality/QA-002-testing-strategy.md

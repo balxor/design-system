@@ -2,7 +2,7 @@
   "$description": "Spacing, layout, control size, shape and elevation tokens. Sizes are in rem on a 16px root.",
   "$extensions": {
     "dtrust": {
-      "document": "FND-004@1.13.0"
+      "document": "FND-004@1.14.0"
     }
   },
   "spacing-01": {

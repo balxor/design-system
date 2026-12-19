@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_Schedule as Schedule, type ScheduleTask } from '../index';
 
-// CMP-057 Gantt schedule (Preview candidate). All data is sample data.
+// CMP-057 Gantt schedule (Preview). All data is sample data.
 const TASKS: ScheduleTask[] = [
   { id: 'fw', name: 'Firewall upgrade' },
   { id: 'fw1', parentId: 'fw', name: 'Export the rule set', start: '2026-12-07', end: '2026-12-08', progress: 100, status: 'done' },

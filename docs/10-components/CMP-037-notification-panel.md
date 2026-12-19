@@ -1,11 +1,11 @@
 ---
 id: CMP-037
 title: Notification panel
-version: 1.2.6
+version: 1.2.7
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.37.0, CMP-014@2.10.4, CMP-015@1.16.6, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, PAT-009@1.2.6, QA-001@1.6.0]
+depends_on: [CMP-001@2.38.0, CMP-014@2.10.5, CMP-015@1.16.7, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, PAT-009@1.2.7, QA-001@1.6.1]
 related: [CMP-027, CON-002, CON-004, DOC-004, FND-003, FND-007, GOV-004, QA-002, REL-001]
 ---
 
@@ -13,9 +13,9 @@ related: [CMP-027, CON-002, CON-004, DOC-004, FND-003, FND-007, GOV-004, QA-002,
 
 ## Purpose
 
-The notification panel keeps the recent notifications that concern the user, such as an alert assigned to them or a finished report, so they can find a notification after its toast has closed or when it arrived while they were on another page. It opens from a button in the UI shell header (CMP-014). When to send a notification follows PAT-009.
+The notification panel keeps the recent notifications that concern the user, such as an alert assigned to them or a finished report, so they can find a notification after its toast has closed or when it arrived while they were on another page. It opens from a button in the UI shell header ([CMP-014]). When to send a notification follows [PAT-009].
 
-Lifecycle status: Preview (CON-002), since GOV-004 DEC-042. The React component is exported with the `preview_` prefix (REL-001), tested in the Security overview pilot (DEC-037). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-042]. The React component is exported with the `preview_` prefix ([REL-001]), tested in the Security overview pilot ([DEC-037]). The inventory in [CMP-001] tracks the status.
 
 ## Anatomy
 
@@ -28,7 +28,7 @@ Lifecycle status: Preview (CON-002), since GOV-004 DEC-042. The React component 
 
 ## Variants
 
-One variant. The panel opens below the header on the right. At the `sm` breakpoint it takes the full width of the screen (FND-004).
+One variant. The panel opens below the header on the right. At the `sm` breakpoint it takes the full width of the screen ([FND-004]).
 
 ## States
 
@@ -44,7 +44,7 @@ One size. The panel is `width-overlay-sm` wide and at most the height of the scr
 
 ## Tokens
 
-Color tokens resolve in every theme (FND-003). The token check compares this table with the token source (QA-002).
+Color tokens resolve in every theme ([FND-003]). The token check compares this table with the token source ([QA-002]).
 
 | Part | Tokens |
 |---|---|
@@ -63,8 +63,8 @@ Color tokens resolve in every theme (FND-003). The token check compares this tab
 
 - The header button has the name "Notifications, 3 unread", so the count is read without the badge. It has `aria-expanded`.
 - The panel is a non-modal dialog named by its title. It takes focus when it opens.
-- An unread item starts with the hidden text "Unread" for screen readers, so unread is not shown by weight and color alone (QA-001).
-- A new notification does not open the panel. It is announced by the toast or inline notification that reports it (PAT-009).
+- An unread item starts with the hidden text "Unread" for screen readers, so unread is not shown by weight and color alone ([QA-001]).
+- A new notification does not open the panel. It is announced by the toast or inline notification that reports it ([PAT-009]).
 
 Keyboard:
 
@@ -84,4 +84,20 @@ A click outside the panel closes it.
 
 ## Related rules
 
-- Which events send a notification and their status follows PAT-009. Severity of security alerts uses the scale in CMP-027.
+- Which events send a notification and their status follows [PAT-009]. Severity of security alerts uses the scale in [CMP-027].
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[CMP-001]: CMP-001-component-inventory.md
+[CMP-014]: CMP-014-ui-shell.md
+[CMP-027]: CMP-027-status-indicator.md
+[CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
+[DEC-037]: ../01-governance/GOV-004-decision-log.md#dec-037-four-severity-levels-security-sample-data-and-a-security-overview-pilot
+[DEC-042]: ../01-governance/GOV-004-decision-log.md#dec-042-nine-labs-components-move-to-preview
+[FND-003]: ../03-foundations/FND-003-themes.md
+[FND-004]: ../03-foundations/FND-004-spacing-and-layout.md
+[GOV-004]: ../01-governance/GOV-004-decision-log.md
+[PAT-009]: ../09-patterns/PAT-009-notifications.md
+[QA-001]: ../04-quality/QA-001-accessibility-standard.md
+[QA-002]: ../04-quality/QA-002-testing-strategy.md
+[REL-001]: ../06-release/REL-001-versioning-and-stability.md

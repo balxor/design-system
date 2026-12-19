@@ -1,11 +1,11 @@
 ---
 id: PAT-010
 title: Disabled and read-only states
-version: 1.1.3
+version: 1.1.4
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CON-003@1.10.3, FND-002@1.7.0, QA-001@1.6.0]
+depends_on: [CON-003@1.10.4, FND-002@1.8.0, QA-001@1.6.1]
 related: [CMP-002, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-015, CMP-028, CMP-029, CMP-030, CMP-034, GOV-004, PAT-001, PAT-006]
 ---
 
@@ -13,7 +13,7 @@ related: [CMP-002, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-015, CMP-028
 
 ## Scope
 
-A control can be unavailable for three reasons: a condition is not met yet, the user may view but not change the value, or the user has no permission to see it. Each reason has its own state. This document sets which state to use and how it looks and behaves. CON-003 requires every component to show the states that apply to it.
+A control can be unavailable for three reasons: a condition is not met yet, the user may view but not change the value, or the user has no permission to see it. Each reason has its own state. This document sets which state to use and how it looks and behaves. [CON-003] requires every component to show the states that apply to it.
 
 ## Choosing a state
 
@@ -25,19 +25,19 @@ A control can be unavailable for three reasons: a condition is not met yet, the 
 
 - Do not use disabled for information the user needs to read; use read-only.
 - Do not turn a disabled control into a read-only one because the whole page is in a view mode. A control that is disabled for a reason stays disabled.
-- Do not use read-only to show static information that is never editable. Show it as text, for example in a structured list (CMP-034).
+- Do not use read-only to show static information that is never editable. Show it as text, for example in a structured list ([CMP-034]).
 
 ## Disabled
 
-- Uses the disabled tokens of the component (`text-disabled`, `icon-disabled`, `border-disabled`), not an opacity change, so the result is the same in every theme (FND-002).
+- Uses the disabled tokens of the component (`text-disabled`, `icon-disabled`, `border-disabled`), not an opacity change, so the result is the same in every theme ([FND-002]).
 - No hover state; the cursor is `not-allowed`.
-- The reason is shown when it is not obvious: helper text next to a disabled field, or a tooltip on the element that wraps a disabled button. When a disabled control blocks the main action of a page, an inline warning notification says how to enable it (CMP-015).
-- Primary actions in long forms stay enabled; PAT-006 sets when a form may disable its primary action.
+- The reason is shown when it is not obvious: helper text next to a disabled field, or a tooltip on the element that wraps a disabled button. When a disabled control blocks the main action of a page, an inline warning notification says how to enable it ([CMP-015]).
+- Primary actions in long forms stay enabled; [PAT-006] sets when a form may disable its primary action.
 
 ## Read-only
 
 - The field background blends with the layer behind it, and the border becomes subtle.
-- Text, values and content icons keep the colors of the enabled state and meet 4.5:1 contrast (QA-001).
+- Text, values and content icons keep the colors of the enabled state and meet 4.5:1 contrast ([QA-001]).
 - Icons that signal an interaction, such as a chevron, a calendar or a clear button, use `icon-disabled`. The cursor is the default arrow.
 - Structure and spacing stay the same as the enabled state, so switching between edit and view does not move the layout.
 - When a value is empty, show "None" or "Not set" instead of placeholder text, which would read as an instruction.
@@ -54,5 +54,14 @@ A control can be unavailable for three reasons: a condition is not met yet, the 
 
 ## Verification
 
-- Every input component documents disabled and read-only states (CON-003).
+- Every input component documents disabled and read-only states ([CON-003]).
 - A read-only page can be read in full with a screen reader, and every value meets contrast requirements.
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[CMP-015]: ../10-components/CMP-015-notification.md
+[CMP-034]: ../10-components/CMP-034-structured-list.md
+[CON-003]: ../02-contribution/CON-003-definition-of-done.md
+[FND-002]: ../03-foundations/FND-002-color-tokens.md
+[PAT-006]: PAT-006-forms.md
+[QA-001]: ../04-quality/QA-001-accessibility-standard.md

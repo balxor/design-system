@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Database, Globe, Layers, Server } from '@balxor/icons';
 import { preview_Dropdown as Dropdown, type DropdownProps } from '../index';
 
-// CMP-005 Select and dropdown: dropdown variant (Labs). All data is sample data.
+// CMP-005 Select and dropdown: dropdown variant (Preview). All data is sample data.
 const TYPES = [
   { id: 'service', label: 'Service', description: 'Receives requests from users or services', icon: Server },
   { id: 'database', label: 'Database', description: 'Stores records', icon: Database },

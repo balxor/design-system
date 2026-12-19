@@ -57,11 +57,11 @@ Start with [DS-001 System overview](docs/00-system/DS-001-system-overview.md).
 
 ## Storybook
 
-The components can be tried in the browser at https://balxor.github.io/design-system/. Every component has a playground story, and the toolbar switches between the four themes. The page is updated after every push to `main` (ENG-001).
+The components can be tried in the browser at https://balxor.github.io/design-system/. Every component has a playground story, and the toolbar switches between the four themes. The page is updated after every push to `main` ([ENG-001]).
 
 ## Install the packages
 
-The packages are published to GitHub Packages under the scope `@balxor` (ENG-002). GitHub asks for a token on every installation, also for public packages.
+The packages are published to GitHub Packages under the scope `@balxor` ([ENG-002]). GitHub asks for a token on every installation, also for public packages.
 
 1. Create a [personal access token (classic)](https://github.com/settings/tokens/new?scopes=read:packages&description=DTrust%20packages) with the scope `read:packages`, and put it in the environment variable `GITHUB_PACKAGES_TOKEN`. Do not commit the token.
 
@@ -87,7 +87,7 @@ The packages are published to GitHub Packages under the scope `@balxor` (ENG-002
 
 ## Design tokens
 
-The token source is in `tokens/`, written in the W3C Design Tokens Community Group format (FND-001). The build writes the `@balxor/tokens` package to `packages/tokens/dist/`: CSS custom properties for all four themes, Sass variables, JavaScript with TypeScript declarations and a Tailwind CSS theme.
+The token source is in `tokens/`, written in the W3C Design Tokens Community Group format ([FND-001]). The build writes the `@balxor/tokens` package to `packages/tokens/dist/`: CSS custom properties for all four themes, Sass variables, JavaScript with TypeScript declarations and a Tailwind CSS theme.
 
 Requires Node.js 22 or later.
 
@@ -101,7 +101,7 @@ npm run tokens:check
 
 ## Components
 
-`@balxor/react` holds the components; those in Preview are exported with the `preview_` prefix (REL-001). `@balxor/react/labs` holds the components in Discovery (CON-004); CMP-001 lists them. `@balxor/styles` holds their CSS and fonts, and `@balxor/icons` the icons. Products built with Tailwind CSS v4 import the theme in `@balxor/tokens/tailwind` (ENG-002). The inventory and the specification of each component are in [CMP-001](docs/10-components/CMP-001-component-inventory.md). `apps/pilot` holds three pilot pages built only from these packages: Security overview, the default, Contracts overview at `?page=contracts` and Service health at `?page=services` (GOV-004, DEC-016, DEC-037 and DEC-053).
+`@balxor/react` holds the components; those in Preview are exported with the `preview_` prefix ([REL-001]). `@balxor/react/labs` is the entry point for components in Discovery ([CON-004]) and is empty at present. `@balxor/styles` holds their CSS and fonts, and `@balxor/icons` the icons. Products built with Tailwind CSS v4 import the theme in `@balxor/tokens/tailwind` ([ENG-002]). The inventory and the specification of each component are in [CMP-001](docs/10-components/CMP-001-component-inventory.md). `apps/pilot` holds four pilot pages built only from these packages: Security overview, the default ([DEC-037]), Contracts overview at `?page=contracts` ([DEC-016]), Service health at `?page=services` ([DEC-053]) and Maintenance schedule at `?page=maintenance` ([DEC-065]).
 
 ```
 npm test
@@ -111,9 +111,9 @@ npm run vrt
 npm run pilot:dev
 ```
 
-`npm run vrt` compares screenshots of every Storybook story with the baselines in `tests/vrt/__screenshots__`. It needs Docker and a fresh `npm run storybook:build`, and `npm run vrt:update` replaces the baselines after an intended change (QA-002).
+`npm run vrt` compares screenshots of every Storybook story with the baselines in `tests/vrt/__screenshots__`. It needs Docker and a fresh `npm run storybook:build`, and `npm run vrt:update` replaces the baselines after an intended change ([QA-002]).
 
-CI runs the type check, the tests, the Storybook build, the visual regression tests, the pilot build and an installation of the packages in an empty product on every pull request that touches the packages (`.github/workflows/packages.yml`). A version tag publishes the packages (`.github/workflows/publish.yml`, REL-002).
+CI runs the type check, the tests, the Storybook build, the visual regression tests, the pilot build and an installation of the packages in an empty product on every pull request that touches the packages (`.github/workflows/packages.yml`). A version tag publishes the packages (`.github/workflows/publish.yml`, [REL-002]).
 
 ## Traceability
 
@@ -121,12 +121,13 @@ Every document declares the documents it depends on, pinned to a version, in its
 
 - block a change when a dependent document has not been reviewed against it,
 - list every document affected by a change, directly or transitively, with the dependency path,
-- reject isolated documents, undeclared references and dependency cycles,
-- generate the traceability matrix in DOC-002.
+- reject isolated documents, undeclared references, dependency cycles, codes without a link and broken links,
+- generate the traceability matrix in [DOC-002].
 
 Requires Python 3.10 or later. No packages to install.
 
 ```
+python scripts/doctrace.py links
 python scripts/doctrace.py validate
 python scripts/doctrace.py impact FND-002
 python scripts/doctrace.py check --base origin/main
@@ -137,7 +138,7 @@ The procedure is in [DOC-003](docs/07-documentation/DOC-003-change-impact-proced
 
 ## How to use with AI agents
 
-Product teams that write interface code with a coding agent install `@balxor/agents` in the product repository. The agent then builds screens from the DTrust components, tokens, icons and rules instead of writing its own (ENG-003).
+Product teams that write interface code with a coding agent install `@balxor/agents` in the product repository. The agent then builds screens from the DTrust components, tokens, icons and rules instead of writing its own ([ENG-003]).
 
 1. Give the repository access to the registry, as in [Install the packages](#install-the-packages). Then install the package and write the guidance:
 
@@ -185,3 +186,19 @@ npx dtrust-agents print rules
 Maintainers of this repository: the guidance is generated from the documents and the `@balxor/react` exports. After a change to either, run `npm run agents:build` and commit `packages/agents/dist/`. CI fails when the committed guidance differs from a fresh build (`npm run agents:check`).
 
 Author: Kenshin Himura, DTrust.
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[CON-004]: docs/02-contribution/CON-004-labs.md
+[DEC-016]: docs/01-governance/GOV-004-decision-log.md#dec-016-component-pilot-and-its-findings
+[DEC-037]: docs/01-governance/GOV-004-decision-log.md#dec-037-four-severity-levels-security-sample-data-and-a-security-overview-pilot
+[DEC-053]: docs/01-governance/GOV-004-decision-log.md#dec-053-trace-waterfall-and-service-map
+[DEC-065]: docs/01-governance/GOV-004-decision-log.md#dec-065-six-components-for-page-structure-schedules-and-history
+[DOC-002]: docs/07-documentation/DOC-002-traceability-matrix.md
+[ENG-001]: docs/05-engineering/ENG-001-design-to-code-workflow.md
+[ENG-002]: docs/05-engineering/ENG-002-package-architecture.md
+[ENG-003]: docs/05-engineering/ENG-003-coding-agent-guidance.md
+[FND-001]: docs/03-foundations/FND-001-token-architecture.md
+[QA-002]: docs/04-quality/QA-002-testing-strategy.md
+[REL-001]: docs/06-release/REL-001-versioning-and-stability.md
+[REL-002]: docs/06-release/REL-002-release-process.md

@@ -1,11 +1,11 @@
 ---
 id: ENG-003
 title: Coding agent guidance
-version: 1.3.0
+version: 1.3.1
 status: approved
 owner: Engineering Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [ENG-002@1.21.2, CMP-001@2.37.0, QA-001@1.6.0, QA-003@2.1.0, DOC-004@1.4.0, FND-003@1.5.0, FND-007@2.15.0, PAT-001@1.5.0]
+depends_on: [ENG-002@1.22.0, CMP-001@2.38.0, QA-001@1.6.1, QA-003@2.1.1, DOC-004@1.4.1, FND-003@1.6.0, FND-007@2.15.1, PAT-001@1.5.1]
 related: [CON-004, DOC-001, DOC-003, GOV-003, GOV-004, QA-002, QA-004, REL-002]
 ---
 
@@ -13,13 +13,13 @@ related: [CON-004, DOC-001, DOC-003, GOV-003, GOV-004, QA-002, QA-004, REL-002]
 
 ## Purpose
 
-Product teams write interface code with coding agents such as Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode, Hermes Agent, DeepSeek Harness and CodeWhale. QA-003 and DOC-004 already apply to work produced with such tools. This document defines how the DTrust rules reach the agent in a product repository, so that the agent uses the DTrust packages and documents instead of writing its own components, colors and text.
+Product teams write interface code with coding agents such as Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode, Hermes Agent, DeepSeek Harness and CodeWhale. [QA-003] and [DOC-004] already apply to work produced with such tools. This document defines how the DTrust rules reach the agent in a product repository, so that the agent uses the DTrust packages and documents instead of writing its own components, colors and text.
 
-The guidance does not replace review. Interface code written by an agent passes the delivery gate in QA-004 in the same way as code written by a person.
+The guidance does not replace review. Interface code written by an agent passes the delivery gate in [QA-004] in the same way as code written by a person.
 
 ## Sources
 
-The guidance is kept in one place, the `@balxor/agents` package in `packages/agents/` (ENG-002).
+The guidance is kept in one place, the `@balxor/agents` package in `packages/agents/` ([ENG-002]).
 
 | File | Content | Edited by |
 |---|---|---|
@@ -35,7 +35,7 @@ The guidance is kept in one place, the `@balxor/agents` package in `packages/age
 
 - the front matter of every document in `docs/`, for the document index,
 - the export lines of `@balxor/react` and `@balxor/react/labs`, each of which names its specification in a comment, for the component index,
-- the status column of the inventory in CMP-001, for the lifecycle status of each component.
+- the status column of the inventory in [CMP-001], for the lifecycle status of each component.
 
 The published package also ships a copy of `docs/` in `dist/docs/`. The copy is made when the package is packed and is not committed.
 
@@ -83,7 +83,7 @@ The file names were checked against the documentation of each tool on 2026-12-20
 
 ## Use in a product repository
 
-The product repository first gets access to the package registry, as described in ENG-002. A product engineer then runs these commands at the root of the product repository and commits the result:
+The product repository first gets access to the package registry, as described in [ENG-002]. A product engineer then runs these commands at the root of the product repository and commits the result:
 
 ```
 npm install --save-dev @balxor/agents
@@ -103,16 +103,16 @@ After an upgrade of `@balxor/agents`, the product engineer runs `npx dtrust-agen
 
 ## Rules
 
-1. The rules in `src/core.md` summarize documents and name them. They add no rule of their own. A new rule is first added to the document that owns it (DOC-001), then summarized here.
-2. When a document in `depends_on` changes, the Engineering Lead (core) reviews `src/core.md` and the templates against it in the same pull request (DOC-003).
+1. The rules in `src/core.md` summarize documents and name them. They add no rule of their own. A new rule is first added to the document that owns it ([DOC-001]), then summarized here.
+2. When a document in `depends_on` changes, the Engineering Lead (core) reviews `src/core.md` and the templates against it in the same pull request ([DOC-003]).
 3. After a change to `docs/`, to the entry points of `@balxor/react` or to `packages/agents/src/`, the author runs `npm run agents:build` and commits the generated files.
 4. The build fails when the guidance names a document that does not exist, or when an export line of `@balxor/react` names no specification.
-5. `@balxor/agents` is released with the other packages (REL-002), so the guidance a product receives matches the component version it installs.
-6. The guidance is delivered as files in the product repository. Files work with every listed agent and offline, and the product team reviews them in its own pull requests. GOV-004, DEC-060, records why DTrust does not run a server for the guidance.
+5. `@balxor/agents` is released with the other packages ([REL-002]), so the guidance a product receives matches the component version it installs.
+6. The guidance is delivered as files in the product repository. Files work with every listed agent and offline, and the product team reviews them in its own pull requests. [GOV-004], [DEC-060], records why DTrust does not run a server for the guidance.
 
 ## Verification
 
-CI runs `node scripts/agents/build.mjs --check` in the documentation workflow (`.github/workflows/docs-traceability.yml`) and fails when the committed guidance differs from a fresh build. The tests in `packages/agents/agents.test.ts` run with the other tests (QA-002) and check that:
+CI runs `node scripts/agents/build.mjs --check` in the documentation workflow (`.github/workflows/docs-traceability.yml`) and fails when the committed guidance differs from a fresh build. The tests in `packages/agents/agents.test.ts` run with the other tests ([QA-002]) and check that:
 
 - the committed guidance matches a fresh build,
 - the component index names every export of `@balxor/react`,
@@ -123,3 +123,17 @@ CI runs `node scripts/agents/build.mjs --check` in the documentation workflow (`
 - the Hermes section is written only when `.hermes.md` exists,
 - `--skip` leaves out the named files,
 - `remove` restores the product team's text, with its line endings, and deletes the files the tool wrote.
+
+<!-- link targets: written by scripts/doctrace.py links -->
+
+[CMP-001]: ../10-components/CMP-001-component-inventory.md
+[DEC-060]: ../01-governance/GOV-004-decision-log.md#dec-060-guidance-for-coding-agents-in-product-repositories
+[DOC-001]: ../07-documentation/DOC-001-documentation-standard.md
+[DOC-003]: ../07-documentation/DOC-003-change-impact-procedure.md
+[DOC-004]: ../07-documentation/DOC-004-writing-standard.md
+[ENG-002]: ENG-002-package-architecture.md
+[GOV-004]: ../01-governance/GOV-004-decision-log.md
+[QA-002]: ../04-quality/QA-002-testing-strategy.md
+[QA-003]: ../04-quality/QA-003-design-quality-rules.md
+[QA-004]: ../04-quality/QA-004-design-brief-and-delivery-gate.md
+[REL-002]: ../06-release/REL-002-release-process.md
