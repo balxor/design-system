@@ -59,15 +59,43 @@ export const StickyHeader: Story = { args: { pageSizes: undefined, scrollHeight:
 export const Loading: Story = { args: { loading: true } };
 
 // Columns the user arranges, with one pinned column.
-const WIDE: DataTableAdvancedHeader<Alert>[] = [
-  { key: 'name', header: 'Alert', sortable: true, required: true, pinned: true, width: 240 },
-  { key: 'host', header: 'Host', sortable: true, width: 200 },
-  { key: 'severity', header: 'Severity', sortable: true, sortValue: (a) => SEVERITIES.indexOf(a.severity), width: 320 },
-  { key: 'score', header: 'Risk score', align: 'end', sortable: true, sortValue: (a) => a.score, width: 320 },
-  { key: 'owner', header: 'Owner', width: 360 },
+type WideAlert = Alert & { category: string; source: string; address: string; site: string; seen: string };
+const WIDE_ALERTS: WideAlert[] = ALERTS.slice(0, 8).map((a, i) => ({
+  ...a,
+  category: ['Credential access', 'Exfiltration', 'Execution', 'Privilege escalation'][i % 4],
+  source: ['Identity provider', 'Network sensor', 'Endpoint agent', 'Audit log'][i % 4],
+  address: `192.0.2.${10 + i}`,
+  site: ['Jakarta', 'Surabaya', 'Bandung'][i % 3],
+  seen: `2026-12-15 0${i + 1}:12`,
+}));
+const WIDE: DataTableAdvancedHeader<WideAlert>[] = [
+  { key: 'name', header: 'Alert', sortable: true, required: true, pinned: true, width: 224 },
+  { key: 'host', header: 'Host', sortable: true, width: 168 },
+  { key: 'severity', header: 'Severity', sortable: true, sortValue: (a) => SEVERITIES.indexOf(a.severity), width: 128 },
+  { key: 'score', header: 'Risk score', align: 'end', sortable: true, sortValue: (a) => a.score, width: 136 },
+  { key: 'owner', header: 'Owner', width: 184 },
+  { key: 'category', header: 'Category', sortable: true, width: 184 },
+  { key: 'source', header: 'Source', sortable: true, width: 168 },
+  { key: 'address', header: 'Address', width: 136 },
+  { key: 'site', header: 'Site', sortable: true, width: 128 },
+  { key: 'seen', header: 'First seen', sortable: true, width: 176 },
 ];
-export const ArrangedColumns: Story = {
-  args: { headers: WIDE, rows: ALERTS.slice(0, 8), pageSizes: undefined, renderExpanded: undefined, description: 'Drag the edge of a column header, or use Columns to move and pin columns.', resizableColumns: true, reorderColumns: true, pinColumns: true },
+export const ArrangedColumns: StoryObj = {
+  render: () => (
+    <DataTableAdvanced
+      title="Open alerts"
+      description="Drag the edge of a column header, or use Columns to move and pin columns."
+      headers={WIDE}
+      rows={WIDE_ALERTS}
+      itemName="alerts"
+      searchLabel="Search alerts"
+      batchActions={[{ label: 'Assign to me', onClick: () => undefined }]}
+      columnSettings
+      resizableColumns
+      reorderColumns
+      pinColumns
+    />
+  ),
 };
 
 // Ten thousand rows. Only the rows in view are in the document.

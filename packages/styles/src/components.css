@@ -1284,6 +1284,8 @@ button.dt--progress-indicator__button:focus-visible { outline: var(--dt-border-w
 .dt--table td.dt--table__cell--pinned { position: sticky; z-index: 1; background: var(--dt-layer-01); }
 .dt--table thead th.dt--table__cell--pinned { position: sticky; z-index: 2; }
 .dt--table .dt--table__cell--pinned-last { border-inline-end: var(--dt-border-width-01) solid var(--dt-border-strong-01); }
+/* The border of the last pinned column already marks its edge, so the handle shows its line only when used. */
+.dt--table__cell--pinned-last .dt--table__resize:not(:hover, :focus-visible)::after { border: 0; }
 .dt--table-columns { display: grid; gap: var(--dt-spacing-01); margin: 0; padding: 0; list-style: none; }
 .dt--table-columns__item { display: flex; align-items: center; justify-content: space-between; gap: var(--dt-spacing-05); }
 .dt--table-columns__actions { display: flex; flex: none; }
