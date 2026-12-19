@@ -1,11 +1,11 @@
 ---
 id: CMP-030
 title: Form
-version: 1.3.4
+version: 1.3.5
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.35.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.36.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-002, CMP-004, CMP-015, CMP-020, CMP-021, CON-002, DOC-004, FND-003, GOV-004, PAT-002, PAT-006, PAT-010, QA-002, QA-004, REL-001]
 ---
 

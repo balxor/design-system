@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AnchorNav } from '../labs';
+import { preview_AnchorNav as AnchorNav } from '../index';
 
 // CMP-053 Anchor navigation (Preview candidate). All data is sample data.
 const ITEMS = [
@@ -11,7 +11,7 @@ const ITEMS = [
 const SECTIONS = ITEMS.flatMap((i) => [i, ...(i.items ?? [])]);
 
 const meta = {
-  title: 'Labs/Anchor navigation',
+  title: 'Preview/Anchor navigation',
   component: AnchorNav,
   args: { items: ITEMS, label: 'On this page', orientation: 'vertical' },
   argTypes: { orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] }, items: { control: 'object' } },

@@ -1,7 +1,7 @@
 ---
 id: CMP-001
 title: Component inventory
-version: 2.35.0
+version: 2.36.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
@@ -69,16 +69,16 @@ This document lists the core components of DTrust, their lifecycle status and th
 | [CMP-049](CMP-049-network-topology.md) | Network topology | Data display | One size | None | Preview | Done | React |
 | [CMP-050](CMP-050-uptime-bar.md) | Uptime bar | Data display | One size | None | Preview | Done | React |
 | [CMP-051](CMP-051-slider.md) | Slider | Inputs | One size | None | Preview | Done | React |
-| [CMP-052](CMP-052-page-header.md) | Page header | Navigation | One size | None | Preview candidate | Done | React |
-| [CMP-053](CMP-053-anchor-navigation.md) | Anchor navigation | Navigation | One size | None | Preview candidate | Done | React |
-| [CMP-054](CMP-054-empty-state.md) | Empty state and error page | Feedback | sm, md | None | Preview candidate | Done | React |
-| [CMP-055](CMP-055-bottom-drawer.md) | Bottom drawer | Overlays | sm, md, lg | None | Preview candidate | Done | React |
-| [CMP-056](CMP-056-event-timeline.md) | Event timeline | Data display | One size | None | Preview candidate | Done | React |
-| [CMP-057](CMP-057-gantt-schedule.md) | Gantt schedule | Data display | One size | None | Preview candidate | Done | React |
+| [CMP-052](CMP-052-page-header.md) | Page header | Navigation | One size | None | Preview | Done | React |
+| [CMP-053](CMP-053-anchor-navigation.md) | Anchor navigation | Navigation | One size | None | Preview | Done | React |
+| [CMP-054](CMP-054-empty-state.md) | Empty state and error page | Feedback | sm, md | None | Preview | Done | React |
+| [CMP-055](CMP-055-bottom-drawer.md) | Bottom drawer | Overlays | sm, md, lg | None | Preview | Done | React |
+| [CMP-056](CMP-056-event-timeline.md) | Event timeline | Data display | One size | None | Preview | Done | React |
+| [CMP-057](CMP-057-gantt-schedule.md) | Gantt schedule | Data display | One size | None | Preview | Done | React |
 
 Every component starts at Draft (CON-002). It becomes a Preview candidate when its contributors decide that it meets the definition in CON-002: partially complete, with measurable results, named stakeholder teams and a stated business value. It moves to Preview only through the exit gate in CON-002, which the core team decides, and to Stable only when it meets every item in CON-003.
 
-Of the 56 components, 50 are in Preview. The page header, anchor navigation, empty state and error page, bottom drawer, event timeline and Gantt schedule (CMP-052 to CMP-057) are Preview candidates. They are exported from `@balxor/react/labs` and used in the Maintenance schedule pilot (GOV-004, DEC-065). The 50 components reached Preview in six steps, each recorded in GOV-004:
+All 56 components are in Preview. Labs holds no component, and `@balxor/react/labs` exports nothing. The components reached Preview in seven steps, each recorded in GOV-004:
 
 | Decision | Date | Components | Tested in |
 |---|---|---|---|
@@ -88,6 +88,7 @@ Of the 56 components, 50 are in Preview. The page header, anchor navigation, emp
 | DEC-046 | 2026-12-16 | CMP-024, 031, 032, 033, 034, 035 | Security overview pilot (DEC-037) |
 | DEC-059 | 2026-12-16 | CMP-038 to CMP-051; the combo box and multiselect (CMP-005), text area (CMP-004), header user menu (CMP-014), toast (CMP-015) and advanced data table (CMP-017) variants | Security overview pilot (DEC-037) and Service health pilot (DEC-053) |
 | DEC-064 | 2026-12-20 | The dropdown (CMP-005), loading for a region or a page (CMP-016), selectable and operational tag (CMP-018), clickable, selectable and expandable tile (CMP-019) and context menu (CMP-023) variants | Storybook; not used in a pilot yet |
+| DEC-066 | 2026-12-20 | CMP-052 to CMP-057 | Maintenance schedule pilot (DEC-065) |
 
 For every decision:
 
@@ -97,7 +98,7 @@ For every decision:
 
 In Preview, the React components are exported with the `preview_` prefix, for example `import { preview_DataTable as DataTable } from '@balxor/react'` (REL-001). Their API can change in a minor version.
 
-Each component has a default story and a playground story in the React Storybook (ENG-001), and visual regression baselines for every story (QA-002). The design lead reviewed each component in Storybook and tested it with a keyboard and the NVDA screen reader before its decision (DEC-024 to DEC-027 and DEC-030 for the first 15; DEC-042, DEC-044, DEC-046 and DEC-059 for the others). Stable also needs the full screen reader sign-off in QA-001 and three months in Preview, counted from the date of each decision (CON-002).
+Each component has a default story and a playground story in the React Storybook (ENG-001), and visual regression baselines for every story (QA-002). The design lead reviewed each component in Storybook and tested it with a keyboard and the NVDA screen reader before its decision (DEC-024 to DEC-027 and DEC-030 for the first 15; DEC-042, DEC-044, DEC-046, DEC-059 and DEC-066 for the others). Stable also needs the full screen reader sign-off in QA-001 and three months in Preview, counted from the date of each decision (CON-002).
 
 ## What each specification contains
 

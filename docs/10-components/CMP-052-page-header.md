@@ -1,11 +1,11 @@
 ---
 id: CMP-052
 title: Page header
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.35.0, CON-003@1.10.3, QA-001@1.6.0]
+depends_on: [CMP-001@2.36.0, CON-003@1.10.3, QA-001@1.6.0]
 related: [CMP-010, CMP-011, CMP-012, CMP-014, CMP-018, CMP-023, CMP-027, CMP-053, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, GOV-004, PAT-001, QA-002, QA-003, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-010, CMP-011, CMP-012, CMP-014, CMP-018, CMP-023, CMP-027, CMP-053
 
 A page header stands at the top of the main area. It names the page or the object on it, says what it is for, and holds the actions that concern the whole page. The product header is part of the UI shell (CMP-014).
 
-Lifecycle status: Preview candidate (CON-002), since GOV-004 DEC-065. The React component is exported from `@balxor/react/labs` (REL-001) and used in the Maintenance schedule pilot (GOV-004, DEC-065). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-066. The React component is exported with the `preview_` prefix (REL-001), tested in the Maintenance schedule pilot (DEC-065). The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 

@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.64.0
+version: 1.65.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
@@ -788,6 +788,22 @@ This log holds every decision record required by GOV-002. Records are never dele
 - Decision: six components are Preview candidates in `@balxor/react/labs`: page header (CMP-052), anchor navigation (CMP-053), empty state and error page (CMP-054), bottom drawer (CMP-055), event timeline (CMP-056) and Gantt schedule (CMP-057). The schedule shows dates and does not change them by dragging: tasks are edited in a form, which also works with the keyboard. A fourth pilot page, Maintenance schedule, uses all six, and the pilot shows the error page for an unknown address. FND-007 adds five icons. The stakeholder teams and business value are those of DEC-017. The heatmap (CMP-042) now scrolls inside its frame below the `lg` breakpoint, because it still made the Security overview pilot wider than the window between the `md` and `lg` breakpoints.
 - Principle applied (DS-002): P3 Accessible by default.
 - Documents changed: CMP-052 to CMP-057 (new), CMP-001, CMP-012, CMP-021, CMP-042, ENG-002, FND-007, PAT-001, PAT-004, PAT-007.
+
+### DEC-066 The page structure, schedule and history components move to Preview
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: six components were Preview candidates in `@balxor/react/labs` (DEC-065): page header (CMP-052), anchor navigation (CMP-053), empty state and error page (CMP-054), bottom drawer (CMP-055), event timeline (CMP-056) and Gantt schedule (CMP-057). During the review Betha found two layout faults, which were corrected the same day: the error icon of the anchor navigation stood far from its link text, and the times in the event timeline did not line up.
+- Options: keep the components in Labs until more evidence exists; move them to Preview.
+- Decision: the components move to Preview. They are exported from `@balxor/react` with the `preview_` prefix (REL-001), their stories move to the Preview group, and `@balxor/react/labs` is empty again. The version in the registry, 0.3.0, does not contain them; they are part of the next release. The exit gate criteria are met as follows:
+  - Evidence of need from two product teams: the same teams and products as DEC-018.
+  - No duplication: the components are the only implementations of their specifications (CMP-001).
+  - Feasibility: the React components pass their tests and are used in the Maintenance schedule pilot (DEC-065).
+  - Accessibility: the automated tests, including keyboard and focus tests, pass. Betha reported on 2026-12-20 that the design review in Storybook and the NVDA screen reader test passed.
+  - Business impact: as stated in DEC-017.
+- Principle applied (DS-002): P5 Consistency.
+- Documents changed: CMP-001, CMP-052 to CMP-057.
 
 ## Open decisions
 

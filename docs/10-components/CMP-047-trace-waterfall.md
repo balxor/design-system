@@ -1,11 +1,11 @@
 ---
 id: CMP-047
 title: Trace waterfall
-version: 1.2.4
+version: 1.2.5
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.35.0, CON-003@1.10.3, FND-008@1.4.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.36.0, CON-003@1.10.3, FND-008@1.4.1, QA-001@1.6.0]
 related: [CMP-035, CMP-044, CMP-046, CMP-048, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, FND-007, GOV-004, QA-002, REL-001]
 ---
 

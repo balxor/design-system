@@ -1,11 +1,11 @@
 ---
 id: CMP-038
 title: Time range picker
-version: 1.2.4
+version: 1.2.5
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.35.0, CMP-004@1.11.2, CMP-005@1.12.2, CMP-022@1.7.4, CON-003@1.10.3, FND-004@1.13.0, QA-001@1.6.0]
+depends_on: [CMP-001@2.36.0, CMP-004@1.11.3, CMP-005@1.12.3, CMP-022@1.7.5, CON-003@1.10.3, FND-004@1.13.0, QA-001@1.6.0]
 related: [CMP-002, CMP-028, CMP-036, CON-002, CON-004, DOC-004, FND-003, FND-007, GOV-004, PAT-001, PAT-007, QA-002, REL-001]
 ---
 

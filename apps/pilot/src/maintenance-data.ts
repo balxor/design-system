@@ -1,4 +1,4 @@
-import type { ScheduleTask, TimelineEvent } from '@balxor/react/labs';
+import type { ScheduleTask, TimelineEvent } from '@balxor/react';
 
 // Sample data for the Maintenance schedule pilot. Nothing here describes a real system.
 export const TODAY = '2026-12-15';

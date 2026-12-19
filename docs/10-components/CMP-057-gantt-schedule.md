@@ -1,11 +1,11 @@
 ---
 id: CMP-057
 title: Gantt schedule
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.35.0, CON-003@1.10.3, QA-001@1.6.0]
+depends_on: [CMP-001@2.36.0, CON-003@1.10.3, QA-001@1.6.0]
 related: [CMP-011, CMP-021, CMP-047, CMP-055, CMP-056, CON-002, CON-004, DOC-004, FND-002, FND-003, FND-004, FND-005, GOV-004, PAT-001, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-011, CMP-021, CMP-047, CMP-055, CMP-056, CON-002, CON-004, DOC-004
 
 A Gantt schedule shows planned work: each task with its dates on a shared calendar, its progress, and the tasks it waits for. Time inside one request is shown by the trace waterfall (CMP-047), and past events by the event timeline (CMP-056).
 
-Lifecycle status: Preview candidate (CON-002), since GOV-004 DEC-065. The React component is exported from `@balxor/react/labs` (REL-001) and used in the Maintenance schedule pilot (GOV-004, DEC-065). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-066. The React component is exported with the `preview_` prefix (REL-001), tested in the Maintenance schedule pilot (DEC-065). The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 

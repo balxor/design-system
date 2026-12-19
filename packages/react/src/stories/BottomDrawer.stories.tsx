@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_Button as Button, preview_PropertyList as PropertyList } from '../index';
-import { BottomDrawer, type BottomDrawerProps } from '../labs';
+import { preview_BottomDrawer as BottomDrawer, type BottomDrawerProps } from '../index';
 
 // CMP-055 Bottom drawer (Preview candidate). All data is sample data.
 function Area(args: BottomDrawerProps) {
@@ -19,7 +19,7 @@ function Area(args: BottomDrawerProps) {
 }
 
 const meta = {
-  title: 'Labs/Bottom drawer',
+  title: 'Preview/Bottom drawer',
   component: BottomDrawer,
   parameters: { layout: 'fullscreen' },
   args: {

@@ -1,11 +1,11 @@
 ---
 id: CMP-056
 title: Event timeline
-version: 1.0.1
+version: 1.0.2
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.35.0, CON-003@1.10.3, QA-001@1.6.0]
+depends_on: [CMP-001@2.36.0, CON-003@1.10.3, QA-001@1.6.0]
 related: [CMP-027, CMP-036, CMP-046, CON-002, CON-004, DOC-004, FND-002, FND-003, FND-004, FND-005, FND-006, GOV-004, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-027, CMP-036, CMP-046, CON-002, CON-004, DOC-004, FND-002, FND-003
 
 An event timeline shows what happened to one object, in order: the history of an incident, a change or a device. A log (CMP-046) shows raw messages, and a chart (CMP-036) shows measurements over time.
 
-Lifecycle status: Preview candidate (CON-002), since GOV-004 DEC-065. The React component is exported from `@balxor/react/labs` (REL-001) and used in the Maintenance schedule pilot (GOV-004, DEC-065). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-066. The React component is exported with the `preview_` prefix (REL-001), tested in the Maintenance schedule pilot (DEC-065). The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 

@@ -1,11 +1,11 @@
 ---
 id: CMP-014
 title: UI shell
-version: 2.10.2
+version: 2.10.3
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.35.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
+depends_on: [CMP-001@2.36.0, CON-003@1.10.3, FND-002@1.7.0, FND-004@1.13.0, FND-005@1.6.1, QA-001@1.6.0]
 related: [CMP-015, CMP-023, CMP-037, CON-002, ENG-002, FND-003, GOV-004, PAT-005, QA-002, REL-001]
 ---
 

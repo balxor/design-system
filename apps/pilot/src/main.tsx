@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@balxor/styles';
 import './pilot.css';
 import { preview_Link as Link } from '@balxor/react';
-import { ErrorPage } from '@balxor/react/labs';
+import { preview_ErrorPage as ErrorPage } from '@balxor/react';
 import { ContractsOverview } from './ContractsOverview';
 import { MaintenanceSchedule } from './MaintenanceSchedule';
 import { SecurityOverview } from './SecurityOverview';

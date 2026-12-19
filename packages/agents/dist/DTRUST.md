@@ -104,12 +104,12 @@ The table lists every component that `@balxor/react` exports, with its specifica
 | CMP-018 Tag operational variant | Preview | `@balxor/react` | `preview_OperationalTag` |
 | CMP-019 Tile clickable, selectable and expandable variants | Preview | `@balxor/react` | `preview_ClickableTile`, `preview_TileGroup`, `preview_ExpandableTile` |
 | CMP-023 Menu context menu variant | Preview | `@balxor/react` | `preview_ContextMenu` |
-| CMP-052 Page header | Preview candidate | `@balxor/react/labs` | `PageHeader` |
-| CMP-053 Anchor navigation | Preview candidate | `@balxor/react/labs` | `AnchorNav` |
-| CMP-054 Empty state and error page | Preview candidate | `@balxor/react/labs` | `EmptyState`, `ErrorPage` |
-| CMP-055 Bottom drawer | Preview candidate | `@balxor/react/labs` | `BottomDrawer` |
-| CMP-056 Event timeline | Preview candidate | `@balxor/react/labs` | `EventTimeline` |
-| CMP-057 Gantt schedule | Preview candidate | `@balxor/react/labs` | `Schedule` |
+| CMP-052 Page header | Preview | `@balxor/react` | `preview_PageHeader` |
+| CMP-053 Anchor navigation | Preview | `@balxor/react` | `preview_AnchorNav` |
+| CMP-054 Empty state and error page | Preview | `@balxor/react` | `preview_EmptyState`, `preview_ErrorPage` |
+| CMP-055 Bottom drawer | Preview | `@balxor/react` | `preview_BottomDrawer` |
+| CMP-056 Event timeline | Preview | `@balxor/react` | `preview_EventTimeline` |
+| CMP-057 Gantt schedule | Preview | `@balxor/react` | `preview_Schedule` |
 
 ## Documents
 

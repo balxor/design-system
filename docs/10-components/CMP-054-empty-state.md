@@ -1,11 +1,11 @@
 ---
 id: CMP-054
 title: Empty state and error page
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.35.0, CON-003@1.10.3, QA-001@1.6.0]
+depends_on: [CMP-001@2.36.0, CON-003@1.10.3, QA-001@1.6.0]
 related: [CMP-015, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, FND-007, GOV-004, PAT-004, PAT-007, QA-002, QA-003, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-015, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, FND-007
 
 An empty state stands where content is missing. It says why the area is empty and what the user can do. An error page replaces a whole page that cannot be shown.
 
-Lifecycle status: Preview candidate (CON-002), since GOV-004 DEC-065. The React component is exported from `@balxor/react/labs` (REL-001) and used in the Maintenance schedule pilot (GOV-004, DEC-065). The inventory in CMP-001 tracks the status.
+Lifecycle status: Preview (CON-002), since GOV-004 DEC-066. The React component is exported with the `preview_` prefix (REL-001), tested in the Maintenance schedule pilot (DEC-065). The inventory in CMP-001 tracks the status.
 
 ## Anatomy
 

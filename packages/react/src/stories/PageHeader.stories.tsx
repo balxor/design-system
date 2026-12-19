@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Download, Plus } from '@balxor/icons';
 import { preview_Breadcrumb as Breadcrumb, preview_Button as Button, preview_OverflowMenu as OverflowMenu, preview_StatusIndicator as StatusIndicator } from '../index';
-import { AnchorNav, PageHeader } from '../labs';
+import { preview_AnchorNav as AnchorNav, preview_PageHeader as PageHeader } from '../index';
 
 // CMP-052 Page header (Preview candidate). All data is sample data.
 const meta = {
-  title: 'Labs/Page header',
+  title: 'Preview/Page header',
   component: PageHeader,
   args: {
     title: 'Alerts',

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { EventTimeline, type TimelineEvent } from '../labs';
+import { preview_EventTimeline as EventTimeline, type TimelineEvent } from '../index';
 
 // CMP-056 Event timeline (Preview candidate). All data is sample data.
 const EVENTS: TimelineEvent[] = [
@@ -10,7 +10,7 @@ const EVENTS: TimelineEvent[] = [
 ];
 
 const meta = {
-  title: 'Labs/Event timeline',
+  title: 'Preview/Event timeline',
   component: EventTimeline,
   args: { label: 'History of incident INC-0042 (sample)', events: EVENTS, headingLevel: 2 },
   argTypes: { events: { control: 'object' } },

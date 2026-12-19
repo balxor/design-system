@@ -10,7 +10,7 @@ import {
   preview_Select as Select,
   preview_SideNav as SideNav,
 } from '@balxor/react';
-import { AnchorNav, BottomDrawer, EmptyState, EventTimeline, PageHeader, Schedule, type ScheduleTask } from '@balxor/react/labs';
+import { preview_AnchorNav as AnchorNav, preview_BottomDrawer as BottomDrawer, preview_EmptyState as EmptyState, preview_EventTimeline as EventTimeline, preview_PageHeader as PageHeader, preview_Schedule as Schedule, type ScheduleTask } from '@balxor/react';
 import { HISTORY, TASKS, TODAY } from './maintenance-data';
 
 // Pilot: Maintenance schedule, the Schedule template of PAT-001 (GOV-004 DEC-065). All data is sample data.

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Inbox, Plus, SearchX } from '@balxor/icons';
 import { preview_Button as Button, preview_Link as Link, preview_Tile as Tile } from '../index';
-import { EmptyState, ErrorPage, type ErrorPageProps } from '../labs';
+import { preview_EmptyState as EmptyState, preview_ErrorPage as ErrorPage, type ErrorPageProps } from '../index';
 
 // CMP-054 Empty state and error page (Preview candidate). All data is sample data.
 const meta = {
-  title: 'Labs/Empty state and error page',
+  title: 'Preview/Empty state and error page',
   component: EmptyState,
   args: {
     title: 'No detection rules yet',

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Schedule, type ScheduleTask } from '../labs';
+import { preview_Schedule as Schedule, type ScheduleTask } from '../index';
 
 // CMP-057 Gantt schedule (Preview candidate). All data is sample data.
 const TASKS: ScheduleTask[] = [
@@ -23,7 +23,7 @@ const YEAR: ScheduleTask[] = [
 ];
 
 const meta = {
-  title: 'Labs/Gantt schedule',
+  title: 'Preview/Gantt schedule',
   component: Schedule,
   args: { label: 'Maintenance schedule, December 2026', tasks: TASKS, scale: 'week', today: '2026-12-15', selectedId: 'fw3' },
   argTypes: { scale: { control: 'inline-radio', options: ['day', 'week', 'month'] }, tasks: { control: 'object' } },

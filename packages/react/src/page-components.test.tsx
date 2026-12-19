@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { preview_Button as Button } from './index';
-import { AnchorNav, BottomDrawer, EmptyState, ErrorPage, EventTimeline, PageHeader, Schedule, type ScheduleTask } from './labs';
+import { preview_AnchorNav as AnchorNav, preview_BottomDrawer as BottomDrawer, preview_EmptyState as EmptyState, preview_ErrorPage as ErrorPage, preview_EventTimeline as EventTimeline, preview_PageHeader as PageHeader, preview_Schedule as Schedule, type ScheduleTask } from './index';
 import { expectNoAxeViolations } from './test-utils';
 
 describe('CMP-052 Page header', () => {
