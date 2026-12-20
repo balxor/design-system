@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Treemap } from '../labs';
+import { preview_Treemap as Treemap } from '../index';
 
 // CMP-070 Treemap. All data is sample data.
 const meta = {
-  title: 'Labs/Treemap',
+  title: 'Preview/Treemap',
   component: Treemap,
   args: {
     title: 'Firewall logs take the most storage (sample)',

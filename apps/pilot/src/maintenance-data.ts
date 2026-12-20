@@ -1,5 +1,5 @@
 import type { ScheduleTask, TimelineEvent } from '@balxor/react';
-import type { CalendarCategory, CalendarEvent, TreemapGroup } from '@balxor/react/labs';
+import type { CalendarCategory, CalendarEvent, TreemapGroup } from '@balxor/react';
 
 // Sample data for the Maintenance schedule pilot. Nothing here describes a real system.
 export const TODAY = '2026-12-15';

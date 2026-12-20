@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Download } from '@balxor/icons';
-import { SplitButton } from '../labs';
+import { preview_SplitButton as SplitButton } from '../index';
 
 // CMP-068 Split button
 const noop = () => {};
 const meta = {
-  title: 'Labs/Split button',
+  title: 'Preview/Split button',
   component: SplitButton,
   args: {
     label: 'Save rule',

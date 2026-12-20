@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { EventCalendar, type CalendarEvent } from '../labs';
+import { preview_EventCalendar as EventCalendar, type CalendarEvent } from '../index';
 
 // CMP-071 Event calendar. All data is sample data.
 const EVENTS: CalendarEvent[] = [
@@ -18,7 +18,7 @@ const EVENTS: CalendarEvent[] = [
 const CATEGORIES = [{ id: 'change', label: 'Change' }, { id: 'oncall', label: 'On call' }, { id: 'meeting', label: 'Meeting' }, { id: 'freeze', label: 'Change freeze' }];
 
 const meta = {
-  title: 'Labs/Event calendar',
+  title: 'Preview/Event calendar',
   component: EventCalendar,
   args: { label: 'Change calendar (sample)', events: EVENTS, categories: CATEGORIES, today: '2026-12-15', defaultView: 'month' },
   argTypes: {

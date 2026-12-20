@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { EditInPlace, EventCalendar, SplitButton, Treemap, type CalendarEvent, type EditInPlaceProps } from './labs';
+import { preview_EditInPlace as EditInPlace, preview_EventCalendar as EventCalendar, preview_SplitButton as SplitButton, preview_Treemap as Treemap, type CalendarEvent, type EditInPlaceProps } from './index';
 import { expectNoAxeViolations } from './test-utils';
 
 describe('CMP-068 Split button', () => {

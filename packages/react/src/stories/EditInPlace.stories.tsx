@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { userEvent, within } from 'storybook/test';
-import { EditInPlace, type EditInPlaceProps } from '../labs';
+import { preview_EditInPlace as EditInPlace, type EditInPlaceProps } from '../index';
 
 // CMP-069 Edit in place. All data is sample data.
 const required = (value: string) => (value ? undefined : 'Enter a title');
@@ -10,7 +10,7 @@ function Demo(args: EditInPlaceProps) {
   return <EditInPlace {...args} value={value} onSave={setValue} />;
 }
 const meta = {
-  title: 'Labs/Edit in place',
+  title: 'Preview/Edit in place',
   component: EditInPlace,
   args: { label: 'Incident title', value: 'Unusual sign-in on host-sample-01', onSave: () => {}, validate: required, showLabel: true, size: 'md', text: 'body' },
   argTypes: {

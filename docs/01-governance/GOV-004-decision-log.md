@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.73.0
+version: 1.74.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
@@ -928,6 +928,33 @@ This log holds every decision record required by [GOV-002]. Records are never de
 - Principle applied ([DS-002]): P5 Consistency.
 - Documents changed: [CMP-068] to [CMP-071] (new), [CMP-001], [CMP-002], [CMP-023], [CMP-057], [FND-007], [FND-008], [PAT-001].
 
+### DEC-076 Split button, edit in place, treemap and event calendar move to Preview
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: four components were Preview candidates in `@balxor/react/labs` ([DEC-075]): split button ([CMP-068]), edit in place ([CMP-069]), treemap ([CMP-070]) and event calendar ([CMP-071]).
+- Options: keep the components in Labs until more evidence exists; move them to Preview.
+- Decision: the components move to Preview. They are exported from `@balxor/react` with the `preview_` prefix ([REL-001]), their stories move to the Preview group, and `@balxor/react/labs` is empty again. The exit gate criteria are met as follows:
+  - Evidence of need from two product teams: the same teams and products as [DEC-018].
+  - No duplication: the components are the only implementations of their specifications ([CMP-001]).
+  - Feasibility: the React components pass their tests and are used in the Maintenance schedule pilot ([DEC-075]).
+  - Accessibility: the automated tests, including keyboard and focus tests, pass. Betha reported on 2026-12-20 that the design review in Storybook and the NVDA screen reader test passed.
+  - Business impact: as stated in [DEC-017].
+- Principle applied ([DS-002]): P5 Consistency.
+- Documents changed: [CMP-001], [CMP-068] to [CMP-071].
+
+### DEC-077 Version 0.7.0
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: version 0.6.0 in the registry does not contain the four components that moved to Preview with [DEC-076].
+- Options: follow the two week cadence of [REL-002] with a prerelease; release version 0.7.0 at once.
+- Decision: the Design System Lead, Betha Morrison, releases version 0.7.0 of the five packages at once, without a prerelease. It adds the four components of [DEC-076]. A menu ([CMP-023]) now opens to the other side when it would leave the window on a narrow page. No export is removed or renamed.
+- Principle applied ([DS-002]): P5 Consistency.
+- Documents changed: [REL-002].
+
 ## Open decisions
 
 None. A new open item is added here with the document that needs it.
@@ -1051,6 +1078,8 @@ None. A new open item is added here with the document that needs it.
 [DEC-070]: #dec-070-one-shared-skill-for-the-coding-agents
 [DEC-072]: #dec-072-ten-components-for-rules-people-places-and-guidance
 [DEC-073]: #dec-073-the-components-for-rules-people-places-and-guidance-move-to-preview
+[DEC-075]: #dec-075-split-button-edit-in-place-treemap-and-event-calendar
+[DEC-076]: #dec-076-split-button-edit-in-place-treemap-and-event-calendar-move-to-preview
 [DOC-001]: ../07-documentation/DOC-001-documentation-standard.md
 [DOC-002]: ../07-documentation/DOC-002-traceability-matrix.md
 [DOC-003]: ../07-documentation/DOC-003-change-impact-procedure.md

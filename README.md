@@ -101,7 +101,7 @@ npm run tokens:check
 
 ## Components
 
-`@balxor/react` holds the components; those in Preview are exported with the `preview_` prefix ([REL-001]). `@balxor/react/labs` is the entry point for components in Discovery ([CON-004]). It holds four components at present, [CMP-068] to [CMP-071]. `@balxor/styles` holds their CSS and fonts, and `@balxor/icons` the icons. Products built with Tailwind CSS v4 import the theme in `@balxor/tokens/tailwind` ([ENG-002]). The inventory and the specification of each component are in [CMP-001](docs/10-components/CMP-001-component-inventory.md). `apps/pilot` holds five pilot pages built only from these packages: Security overview, the default ([DEC-037]), Contracts overview at `?page=contracts` ([DEC-016]), Service health at `?page=services` ([DEC-053]), Maintenance schedule at `?page=maintenance` ([DEC-065]) and Detection rules at `?page=rules` ([DEC-072]).
+`@balxor/react` holds the components; those in Preview are exported with the `preview_` prefix ([REL-001]). `@balxor/react/labs` is the entry point for components in Discovery ([CON-004]). It is empty at present. `@balxor/styles` holds their CSS and fonts, and `@balxor/icons` the icons. Products built with Tailwind CSS v4 import the theme in `@balxor/tokens/tailwind` ([ENG-002]). The inventory and the specification of each component are in [CMP-001](docs/10-components/CMP-001-component-inventory.md). `apps/pilot` holds five pilot pages built only from these packages: Security overview, the default ([DEC-037]), Contracts overview at `?page=contracts` ([DEC-016]), Service health at `?page=services` ([DEC-053]), Maintenance schedule at `?page=maintenance` ([DEC-065]) and Detection rules at `?page=rules` ([DEC-072]).
 
 ```
 npm test
@@ -189,8 +189,6 @@ Author: Kenshin Himura, DTrust.
 
 <!-- link targets: written by scripts/doctrace.py links -->
 
-[CMP-068]: docs/10-components/CMP-068-split-button.md
-[CMP-071]: docs/10-components/CMP-071-event-calendar.md
 [CON-004]: docs/02-contribution/CON-004-labs.md
 [DEC-016]: docs/01-governance/GOV-004-decision-log.md#dec-016-component-pilot-and-its-findings
 [DEC-037]: docs/01-governance/GOV-004-decision-log.md#dec-037-four-severity-levels-security-sample-data-and-a-security-overview-pilot

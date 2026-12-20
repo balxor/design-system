@@ -1,6 +1,6 @@
 {
   "name": "@balxor/styles",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "CSS for DTrust components, built on @balxor/tokens.",
   "repository": {
     "type": "git",
@@ -19,7 +19,7 @@
     "*.css"
   ],
   "dependencies": {
-    "@balxor/tokens": "0.6.0",
+    "@balxor/tokens": "0.7.0",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/ibm-plex-sans": "^5.3.1"
   }

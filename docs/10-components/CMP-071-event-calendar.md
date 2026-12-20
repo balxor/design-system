@@ -1,11 +1,11 @@
 ---
 id: CMP-071
 title: Event calendar
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.41.0, CON-003@1.10.4, QA-001@1.6.1]
+depends_on: [CMP-001@2.42.0, CON-003@1.10.4, QA-001@1.6.1]
 related: [CMP-011, CMP-028, CMP-056, CMP-057, CON-002, CON-004, DOC-004, FND-002, FND-003, FND-004, FND-005, GOV-004, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-011, CMP-028, CMP-056, CMP-057, CON-002, CON-004, DOC-004, FND-002
 
 An event calendar shows what happens on which day: planned changes, on-call duty or maintenance. Work with progress and with tasks that wait for each other is shown in a Gantt schedule ([CMP-057]), events in the past as a history in an event timeline ([CMP-056]), and one date is chosen with a date picker ([CMP-028]).
 
-Lifecycle status: Preview candidate ([CON-002]), since [GOV-004] [DEC-075]. The React component is exported from `@balxor/react/labs` ([REL-001]) and used in the Maintenance schedule pilot ([DEC-075]). The inventory in [CMP-001] tracks the status.
+Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-076]. The React component is exported with the `preview_` prefix ([REL-001]), tested in the Maintenance schedule pilot ([DEC-075]). The inventory in [CMP-001] tracks the status.
 
 ## Anatomy
 
@@ -103,6 +103,7 @@ Keyboard:
 [CMP-057]: CMP-057-gantt-schedule.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [DEC-075]: ../01-governance/GOV-004-decision-log.md#dec-075-split-button-edit-in-place-treemap-and-event-calendar
+[DEC-076]: ../01-governance/GOV-004-decision-log.md#dec-076-split-button-edit-in-place-treemap-and-event-calendar-move-to-preview
 [DOC-004]: ../07-documentation/DOC-004-writing-standard.md
 [FND-003]: ../03-foundations/FND-003-themes.md
 [GOV-004]: ../01-governance/GOV-004-decision-log.md

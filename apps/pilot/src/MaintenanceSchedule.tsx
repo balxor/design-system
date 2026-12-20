@@ -11,7 +11,7 @@ import {
   preview_SideNav as SideNav,
 } from '@balxor/react';
 import { preview_AnchorNav as AnchorNav, preview_BottomDrawer as BottomDrawer, preview_EmptyState as EmptyState, preview_EventTimeline as EventTimeline, preview_PageHeader as PageHeader, preview_Schedule as Schedule, type ScheduleTask } from '@balxor/react';
-import { EditInPlace, EventCalendar, SplitButton, Treemap } from '@balxor/react/labs';
+import { preview_EditInPlace as EditInPlace, preview_EventCalendar as EventCalendar, preview_SplitButton as SplitButton, preview_Treemap as Treemap } from '@balxor/react';
 import { CATEGORIES, DOWNTIME, EVENTS, HISTORY, NOTES, TASKS, TODAY } from './maintenance-data';
 
 // Pilot: Maintenance schedule, the Schedule template of PAT-001 (GOV-004 DEC-065, DEC-075). All data is sample data.

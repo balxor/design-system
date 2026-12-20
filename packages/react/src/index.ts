@@ -53,4 +53,8 @@ export { SetupChecklist as preview_SetupChecklist, type SetupChecklistProps, typ
 export { GuidedTip as preview_GuidedTip, type GuidedTipProps, type GuidedTipStep } from './Onboarding'; // CMP-065
 export { DocumentViewer as preview_DocumentViewer, type DocumentViewerProps, type ViewerFile } from './DocumentViewer'; // CMP-066
 export { CountBadge as preview_CountBadge, type CountBadgeProps } from './CountBadge'; // CMP-067
+export { SplitButton as preview_SplitButton, type SplitButtonProps } from './Overlay'; // CMP-068
+export { EditInPlace as preview_EditInPlace, type EditInPlaceProps } from './EditInPlace'; // CMP-069
+export { Treemap as preview_Treemap, type TreemapProps, type TreemapItem, type TreemapGroup } from './Treemap'; // CMP-070
+export { EventCalendar as preview_EventCalendar, type EventCalendarProps, type CalendarEvent, type CalendarCategory, type CalendarView } from './EventCalendar'; // CMP-071
 export type { ControlSize } from './util';

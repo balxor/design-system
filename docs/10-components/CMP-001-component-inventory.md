@@ -1,7 +1,7 @@
 ---
 id: CMP-001
 title: Component inventory
-version: 2.41.0
+version: 2.42.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
@@ -85,14 +85,14 @@ This document lists the core components of DTrust, their lifecycle status and th
 | [CMP-065](CMP-065-guided-tip.md) | Guided tip | Feedback | One size | None | Preview | Done | React |
 | [CMP-066](CMP-066-document-viewer.md) | Document viewer | Data display | One size | None | Preview | Done | React |
 | [CMP-067](CMP-067-count-badge.md) | Count badge | Data display | One size | None | Preview | Done | React |
-| [CMP-068](CMP-068-split-button.md) | Split button | Actions | sm, md, lg | None | Preview candidate | Done | React, in Labs |
-| [CMP-069](CMP-069-edit-in-place.md) | Edit in place | Inputs | sm, md, lg | None | Preview candidate | Done | React, in Labs |
-| [CMP-070](CMP-070-treemap.md) | Treemap | Data display | One size | None | Preview candidate | Done | React, in Labs |
-| [CMP-071](CMP-071-event-calendar.md) | Event calendar | Data display | One size | None | Preview candidate | Done | React, in Labs |
+| [CMP-068](CMP-068-split-button.md) | Split button | Actions | sm, md, lg | None | Preview | Done | React |
+| [CMP-069](CMP-069-edit-in-place.md) | Edit in place | Inputs | sm, md, lg | None | Preview | Done | React |
+| [CMP-070](CMP-070-treemap.md) | Treemap | Data display | One size | None | Preview | Done | React |
+| [CMP-071](CMP-071-event-calendar.md) | Event calendar | Data display | One size | None | Preview | Done | React |
 
 Every component starts at Draft ([CON-002]). It becomes a Preview candidate when its contributors decide that it meets the definition in [CON-002]: partially complete, with measurable results, named stakeholder teams and a stated business value. It moves to Preview only through the exit gate in [CON-002], which the core team decides, and to Stable only when it meets every item in [CON-003].
 
-66 components are in Preview. The four components [CMP-068] to [CMP-071] are Preview candidates ([DEC-075]) and are exported from `@balxor/react/labs`. The components and the variants added later reached Preview in nine steps, each recorded in [GOV-004]:
+All 70 components are in Preview. Labs holds no component, and `@balxor/react/labs` exports nothing. The components and the variants added later reached Preview in ten steps, each recorded in [GOV-004]:
 
 | Decision | Date | Components | Tested in |
 |---|---|---|---|
@@ -105,6 +105,7 @@ Every component starts at Draft ([CON-002]). It becomes a Preview candidate when
 | [DEC-068] | 2026-12-20 | Additions to tabs ([CMP-010]), data table ([CMP-017]), menu ([CMP-023]), date picker ([CMP-028]), tree view ([CMP-035]), chart ([CMP-036]) and slider ([CMP-051]) | Storybook; not used in a pilot yet |
 | [DEC-066] | 2026-12-20 | [CMP-052] to [CMP-057] | Maintenance schedule pilot ([DEC-065]) |
 | [DEC-073] | 2026-12-20 | [CMP-058] to [CMP-067] | Detection rules pilot ([DEC-072]) |
+| [DEC-076] | 2026-12-20 | [CMP-068] to [CMP-071] | Maintenance schedule pilot ([DEC-075]) |
 
 For every decision:
 
@@ -114,7 +115,7 @@ For every decision:
 
 In Preview, the React components are exported with the `preview_` prefix, for example `import { preview_DataTable as DataTable } from '@balxor/react'` ([REL-001]). Their API can change in a minor version.
 
-Each component has a default story and a playground story in the React Storybook ([ENG-001]), and visual regression baselines for every story ([QA-002]). The design lead reviewed each component in Storybook and tested it with a keyboard and the NVDA screen reader before its decision ([DEC-024] to [DEC-027] and [DEC-030] for the first 15; [DEC-042], [DEC-044], [DEC-046], [DEC-059], [DEC-064], [DEC-066], [DEC-069] and [DEC-073] for the others). Stable also needs the full screen reader sign-off in [QA-001] and three months in Preview, counted from the date of each decision ([CON-002]).
+Each component has a default story and a playground story in the React Storybook ([ENG-001]), and visual regression baselines for every story ([QA-002]). The design lead reviewed each component in Storybook and tested it with a keyboard and the NVDA screen reader before its decision ([DEC-024] to [DEC-027] and [DEC-030] for the first 15; [DEC-042], [DEC-044], [DEC-046], [DEC-059], [DEC-064], [DEC-066], [DEC-069], [DEC-073] and [DEC-076] for the others). Stable also needs the full screen reader sign-off in [QA-001] and three months in Preview, counted from the date of each decision ([CON-002]).
 
 ## What each specification contains
 
@@ -216,6 +217,7 @@ A new component follows the asset lifecycle in [CON-002] and starts in Labs ([CO
 [DEC-072]: ../01-governance/GOV-004-decision-log.md#dec-072-ten-components-for-rules-people-places-and-guidance
 [DEC-073]: ../01-governance/GOV-004-decision-log.md#dec-073-the-components-for-rules-people-places-and-guidance-move-to-preview
 [DEC-075]: ../01-governance/GOV-004-decision-log.md#dec-075-split-button-edit-in-place-treemap-and-event-calendar
+[DEC-076]: ../01-governance/GOV-004-decision-log.md#dec-076-split-button-edit-in-place-treemap-and-event-calendar-move-to-preview
 [DOC-004]: ../07-documentation/DOC-004-writing-standard.md
 [ENG-001]: ../05-engineering/ENG-001-design-to-code-workflow.md
 [FND-001]: ../03-foundations/FND-001-token-architecture.md

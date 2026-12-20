@@ -1,11 +1,11 @@
 ---
 id: CMP-068
 title: Split button
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.41.0, CON-003@1.10.4, QA-001@1.6.1]
+depends_on: [CMP-001@2.42.0, CON-003@1.10.4, QA-001@1.6.1]
 related: [CMP-002, CMP-023, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, GOV-004, PAT-008, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-002, CMP-023, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005
 
 A split button joins the most used action to a menu with variants of that action, such as "Save rule" with "Save as a copy". Actions that have nothing to do with each other use a menu button ([CMP-023]), and one action alone uses a button ([CMP-002]).
 
-Lifecycle status: Preview candidate ([CON-002]), since [GOV-004] [DEC-075]. The React component is exported from `@balxor/react/labs` ([REL-001]) and used in the Maintenance schedule pilot ([DEC-075]). The inventory in [CMP-001] tracks the status.
+Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-076]. The React component is exported with the `preview_` prefix ([REL-001]), tested in the Maintenance schedule pilot ([DEC-075]). The inventory in [CMP-001] tracks the status.
 
 ## Anatomy
 
@@ -93,6 +93,7 @@ Keyboard:
 [CMP-023]: CMP-023-menu.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [DEC-075]: ../01-governance/GOV-004-decision-log.md#dec-075-split-button-edit-in-place-treemap-and-event-calendar
+[DEC-076]: ../01-governance/GOV-004-decision-log.md#dec-076-split-button-edit-in-place-treemap-and-event-calendar-move-to-preview
 [FND-003]: ../03-foundations/FND-003-themes.md
 [FND-004]: ../03-foundations/FND-004-spacing-and-layout.md
 [GOV-004]: ../01-governance/GOV-004-decision-log.md
