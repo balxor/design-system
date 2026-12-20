@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Check, ChevronDown, ChevronRight, EllipsisVertical, Info, X } from '@balxor/icons';
 import { Button, type ButtonKind } from './Button';
 import type { TagColor } from './Display';
-import { cx, useDtId, type ControlSize } from './util';
+import { cx, initials, useDtId, type ControlSize } from './util';
 
 // Dialog behavior shared by CMP-020 Modal and CMP-021 Side panel (PAT-008).
 
@@ -192,7 +192,7 @@ export function SidePanel({ open, onClose, title, subtitle, size = 'md', variant
 
 // CMP-022 Popover, tooltip and toggletip
 
-function useDismiss(open: boolean, close: (returnFocus: boolean) => void, refs: RefObject<HTMLElement | null>[]) {
+export function useDismiss(open: boolean, close: (returnFocus: boolean) => void, refs: RefObject<HTMLElement | null>[]) {
   useEffect(() => {
     if (!open) return;
     const onDown = (e: globalThis.PointerEvent) => {
@@ -732,15 +732,6 @@ export interface HeaderUserMenuProps {
   detail?: string;
   items: MenuItem[];
 }
-
-const initials = (name: string) =>
-  name
-    .replace(/\(.*?\)/g, '')
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() ?? '')
-    .join('');
 
 /** The user menu at the end of the header: who is signed in, and account actions such as signing out. */
 export function HeaderUserMenu({ name, detail, items }: HeaderUserMenuProps) {

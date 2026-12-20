@@ -5,7 +5,7 @@ version: 1.10.4
 status: approved
 owner: Design System Core Team
 last_reviewed: 2026-12-20
-depends_on: [QA-003@2.1.1, QA-004@2.1.4, DOC-004@1.4.1, ENG-002@1.22.0, CON-002@1.5.1, FND-001@1.5.1, QA-001@1.6.1, QA-002@1.17.0, DOC-001@2.0.0, ENG-001@1.10.0]
+depends_on: [QA-003@2.1.1, QA-004@2.1.4, DOC-004@1.4.1, ENG-002@1.22.0, CON-002@1.5.1, FND-001@1.5.1, QA-001@1.6.1, QA-002@1.17.1, DOC-001@2.0.0, ENG-001@1.10.0]
 related: [CMP-001, FND-002, FND-003, FND-004, FND-005, FND-006, GOV-004, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-010, REL-004]
 ---
 

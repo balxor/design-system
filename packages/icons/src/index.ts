@@ -30,6 +30,9 @@ import {
   EllipsisVertical as LucideEllipsisVertical,
   Eye as LucideEye,
   EyeOff as LucideEyeOff,
+  File as LucideFile,
+  FileImage as LucideFileImage,
+  FileText as LucideFileText,
   Globe as LucideGlobe,
   GripVertical as LucideGripVertical,
   HardDrive as LucideHardDrive,
@@ -59,11 +62,15 @@ import {
   Server as LucideServer,
   ShieldAlert as LucideShieldAlert,
   Siren as LucideSiren,
+  Trash2 as LucideTrash2,
   TriangleAlert as LucideTriangleAlert,
   Upload as LucideUpload,
+  User as LucideUser,
   Wifi as LucideWifi,
   Wrench as LucideWrench,
   X as LucideX,
+  ZoomIn as LucideZoomIn,
+  ZoomOut as LucideZoomOut,
 } from 'lucide-react';
 
 export type IconProps = LucideProps;
@@ -138,3 +145,10 @@ export const SearchX = dtrustIcon(LucideSearchX, 'SearchX');
 export const Wrench = dtrustIcon(LucideWrench, 'Wrench');
 export const Pencil = dtrustIcon(LucidePencil, 'Pencil');
 export const Pin = dtrustIcon(LucidePin, 'Pin');
+export const File = dtrustIcon(LucideFile, 'File');
+export const FileImage = dtrustIcon(LucideFileImage, 'FileImage');
+export const FileText = dtrustIcon(LucideFileText, 'FileText');
+export const Trash2 = dtrustIcon(LucideTrash2, 'Trash2');
+export const User = dtrustIcon(LucideUser, 'User');
+export const ZoomIn = dtrustIcon(LucideZoomIn, 'ZoomIn');
+export const ZoomOut = dtrustIcon(LucideZoomOut, 'ZoomOut');

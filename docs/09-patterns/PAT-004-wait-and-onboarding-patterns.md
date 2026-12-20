@@ -1,19 +1,19 @@
 ---
 id: PAT-004
 title: Wait and onboarding patterns
-version: 1.4.4
+version: 1.5.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
 depends_on: [DOC-004@1.4.1, QA-001@1.6.1, FND-006@1.4.4]
-related: [CMP-054, CON-003, FND-007, PAT-002, PAT-003, QA-003, QA-004]
+related: [CMP-054, CMP-064, CMP-065, CON-003, FND-007, PAT-002, PAT-003, QA-003, QA-004]
 ---
 
 # Wait and onboarding patterns
 
 ## Scope
 
-This document defines what a DTrust product shows while the user waits for a result, and how a product introduces itself or a feature to a user. The components come from the core packages: loading, inline loading, skeleton, progress bar, notification, popover, toggletip and empty state. Feedback after a save is defined in [PAT-002]. A wait for an AI response follows this document and [PAT-003].
+This document defines what a DTrust product shows while the user waits for a result, and how a product introduces itself or a feature to a user. The components come from the core packages: loading, inline loading, skeleton, progress bar, notification, toggletip, empty state, guided tip and setup checklist. Feedback after a save is defined in [PAT-002]. A wait for an AI response follows this document and [PAT-003].
 
 ## Wait
 
@@ -58,10 +58,10 @@ Onboarding is the guidance a product shows on first use, after a significant cha
 | Goal | Component and content |
 |---|---|
 | Welcome | A first sign-in panel: the product name, what it does and one action to begin. |
-| Orient | A sequence of popovers that point to key areas, with a step count and a close action on each. |
+| Orient | Guided tips ([CMP-065]): a sequence that points to key areas, with a step count and a close action on each. |
 | Notify | A notification or dismissible banner that announces a change and links to its release note. |
 | Explain | A toggletip next to a concept, or an empty state at the point of use. |
-| Take action | An empty state or a setup checklist that shows which steps are complete. |
+| Take action | An empty state ([CMP-054]), or a setup checklist ([CMP-064]) that shows which steps are complete. |
 
 ### Empty states
 
@@ -78,6 +78,8 @@ The delivery gate evidence ([QA-004]) includes the loading state of each changed
 <!-- link targets: written by scripts/doctrace.py links -->
 
 [CMP-054]: ../10-components/CMP-054-empty-state.md
+[CMP-064]: ../10-components/CMP-064-setup-checklist.md
+[CMP-065]: ../10-components/CMP-065-guided-tip.md
 [CON-003]: ../02-contribution/CON-003-definition-of-done.md
 [DOC-004]: ../07-documentation/DOC-004-writing-standard.md
 [DQ-04]: ../04-quality/QA-003-design-quality-rules.md#dq-04

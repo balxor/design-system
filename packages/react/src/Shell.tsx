@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type AnchorHTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import { ChevronDown, Menu as MenuIcon, PanelLeftClose, PanelLeftOpen, type Icon } from '@balxor/icons';
+import { CountBadge, countText } from './CountBadge';
 import { cx, useDtId } from './util';
 
 // CMP-014 UI shell: header and side navigation
@@ -31,6 +32,10 @@ export interface SideNavItem {
   label: string;
   href: string;
   current?: boolean;
+  /** A count after the label, such as the number of open alerts (CMP-067). The rail hides it; the name of the link keeps it. */
+  count?: number;
+  /** What the count counts, read after it, such as "open alerts". */
+  countLabel?: string;
   /** Shown before the label, and alone in the rail. */
   icon?: Icon;
 }
@@ -85,6 +90,12 @@ function SideNavLink({ item, onNavigate }: { item: SideNavItem; onNavigate: () =
     >
       {ItemIcon && <ItemIcon size={16} aria-hidden className="dt--side-nav__icon" />}
       <span className="dt--side-nav__text">{item.label}</span>
+      {item.count !== undefined && (
+        <>
+          <CountBadge count={item.count} decorative />
+          <span className="dt--visually-hidden">, {countText(item.count, item.countLabel)}</span>
+        </>
+      )}
     </a>
   );
 }

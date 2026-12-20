@@ -111,6 +111,16 @@ The table lists every component that `@balxor/react` exports, with its specifica
 | CMP-055 Bottom drawer | Preview | `@balxor/react` | `preview_BottomDrawer` |
 | CMP-056 Event timeline | Preview | `@balxor/react` | `preview_EventTimeline` |
 | CMP-057 Gantt schedule | Preview | `@balxor/react` | `preview_Schedule` |
+| CMP-058 Condition builder | Preview candidate | `@balxor/react/labs` | `ConditionBuilder`, `countIncomplete`, `describeConditions` |
+| CMP-059 Time picker | Preview candidate | `@balxor/react/labs` | `TimePicker`, `DateTimePicker` |
+| CMP-060 Avatar and person | Preview candidate | `@balxor/react/labs` | `Avatar`, `Person`, `AvatarGroup` |
+| CMP-061 Toolbar | Preview candidate | `@balxor/react/labs` | `Toolbar` |
+| CMP-062 Geographic map | Preview candidate | `@balxor/react/labs` | `GeoMap` |
+| CMP-063 Sankey chart | Preview candidate | `@balxor/react/labs` | `SankeyChart` |
+| CMP-064 Setup checklist | Preview candidate | `@balxor/react/labs` | `SetupChecklist` |
+| CMP-065 Guided tip | Preview candidate | `@balxor/react/labs` | `GuidedTip` |
+| CMP-066 Document viewer | Preview candidate | `@balxor/react/labs` | `DocumentViewer` |
+| CMP-067 Count badge | Preview candidate | `@balxor/react/labs` | `CountBadge` |
 
 ## Documents
 
@@ -272,3 +282,13 @@ The DTrust documents are in `.dtrust/docs/`. Read the specification of a compone
 | CMP-055 | Bottom drawer | `.dtrust/docs/10-components/CMP-055-bottom-drawer.md` |
 | CMP-056 | Event timeline | `.dtrust/docs/10-components/CMP-056-event-timeline.md` |
 | CMP-057 | Gantt schedule | `.dtrust/docs/10-components/CMP-057-gantt-schedule.md` |
+| CMP-058 | Condition builder | `.dtrust/docs/10-components/CMP-058-condition-builder.md` |
+| CMP-059 | Time picker | `.dtrust/docs/10-components/CMP-059-time-picker.md` |
+| CMP-060 | Avatar and person | `.dtrust/docs/10-components/CMP-060-avatar-and-person.md` |
+| CMP-061 | Toolbar | `.dtrust/docs/10-components/CMP-061-toolbar.md` |
+| CMP-062 | Geographic map | `.dtrust/docs/10-components/CMP-062-geographic-map.md` |
+| CMP-063 | Sankey chart | `.dtrust/docs/10-components/CMP-063-sankey-chart.md` |
+| CMP-064 | Setup checklist | `.dtrust/docs/10-components/CMP-064-setup-checklist.md` |
+| CMP-065 | Guided tip | `.dtrust/docs/10-components/CMP-065-guided-tip.md` |
+| CMP-066 | Document viewer | `.dtrust/docs/10-components/CMP-066-document-viewer.md` |
+| CMP-067 | Count badge | `.dtrust/docs/10-components/CMP-067-count-badge.md` |

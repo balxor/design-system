@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, X } from '@balxor/icons';
+import { CountBadge, countText } from './CountBadge';
 import { OverflowMenu } from './Overlay';
 import { cx, useDtId, type ControlSize } from './util';
 
@@ -10,6 +11,10 @@ export interface TabItem {
   label: string;
   /** Shown before the label. Give every tab of the list an icon, or none. */
   icon?: ComponentType<{ size?: number; 'aria-hidden'?: boolean }>;
+  /** A count after the label, such as the number of open alerts (CMP-067). */
+  count?: number;
+  /** What the count counts, read after it, such as "open". */
+  countLabel?: string;
   /** Adds a close button, for tabs that the user opened. Needs onClose. */
   closable?: boolean;
   disabled?: boolean;
@@ -134,7 +139,7 @@ export function Tabs({ label, tabs, variant = 'line', selectedId, defaultSelecte
                 role="tab"
                 id={`${id}-${t.id}`}
                 data-tab={t.id}
-                className={cx('dt--tabs__tab', (t.icon || closes) && 'dt--tabs__tab--parts')}
+                className={cx('dt--tabs__tab', (t.icon || closes || t.count !== undefined) && 'dt--tabs__tab--parts')}
                 aria-selected={t.id === current}
                 aria-controls={`${id}-${t.id}-panel`}
                 aria-describedby={closes ? `${id}-close` : undefined}
@@ -145,6 +150,12 @@ export function Tabs({ label, tabs, variant = 'line', selectedId, defaultSelecte
               >
                 {t.icon && <t.icon size={16} aria-hidden />}
                 {t.label}
+                {t.count !== undefined && (
+                  <>
+                    <CountBadge count={t.count} decorative />
+                    <span className="dt--visually-hidden">, {countText(t.count, t.countLabel)}</span>
+                  </>
+                )}
                 {closes && (
                   <span
                     className="dt--tabs__close"

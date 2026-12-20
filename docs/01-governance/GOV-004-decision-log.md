@@ -1,12 +1,12 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.70.0
+version: 1.71.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
 depends_on: [GOV-002@1.1.1]
-related: [CMP-001, CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CMP-052, CMP-053, CMP-054, CMP-055, CMP-056, CMP-057, CON-001, CON-002, CON-003, CON-004, DOC-001, DOC-002, DOC-003, DOC-004, DS-001, DS-002, ENG-001, ENG-002, ENG-003, FND-001, FND-002, FND-003, FND-004, FND-005, FND-006, FND-007, FND-008, GLO-001, GOV-001, GOV-003, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-001, QA-002, QA-003, QA-004, REL-001, REL-002, REL-004]
+related: [CMP-001, CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CMP-052, CMP-053, CMP-054, CMP-055, CMP-056, CMP-057, CMP-058, CMP-059, CMP-060, CMP-061, CMP-062, CMP-063, CMP-064, CMP-065, CMP-066, CMP-067, CON-001, CON-002, CON-003, CON-004, DOC-001, DOC-002, DOC-003, DOC-004, DS-001, DS-002, ENG-001, ENG-002, ENG-003, FND-001, FND-002, FND-003, FND-004, FND-005, FND-006, FND-007, FND-008, GLO-001, GOV-001, GOV-003, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-001, QA-002, QA-003, QA-004, REL-001, REL-002, REL-004]
 ---
 
 # Decision log
@@ -867,6 +867,24 @@ This log holds every decision record required by [GOV-002]. Records are never de
 - Principle applied ([DS-002]): P6 Traceability.
 - Documents changed: every document, as a patch version for the links. With changes to the content: [CMP-001], [CMP-020], [CMP-038] to [CMP-051], [CON-004], [DOC-001], [DOC-003], [ENG-001], [ENG-002], [FND-002], [FND-003], [FND-004], [FND-008], [GOV-003], [PAT-003], [QA-002], [REL-002], [REL-004].
 
+### DEC-072 Ten components for rules, people, places and guidance
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: a review of the system against the needs of security monitoring, network and application performance monitoring and analytics dashboards found components that these products need and the system did not have. Betha asked for the ten with medium priority. [PAT-004] already names two of them, the setup checklist and the sequence of tips.
+- Options: leave these parts to the products; add a map library and a chart library; build them with DTrust tokens, the existing inputs and the keyboard model of the existing charts.
+- Decision: ten components are Preview candidates in `@balxor/react/labs`: condition builder ([CMP-058]), time picker ([CMP-059]), avatar and person ([CMP-060]), toolbar ([CMP-061]), geographic map ([CMP-062]), Sankey chart ([CMP-063]), setup checklist ([CMP-064]), guided tip ([CMP-065]), document viewer ([CMP-066]) and count badge ([CMP-067]). They add no runtime dependency.
+  - The map uses coastlines from Natural Earth, which are in the public domain, and has no borders between countries. It loads nothing from another server.
+  - The PDF viewer of the browser shows PDF files. The document viewer never renders a file as HTML.
+  - The condition builder returns data and not a query, so the server stays responsible for the query.
+  - Tabs ([CMP-010]) and the side navigation ([CMP-014]) can show a count.
+  - The text of an empty dropdown ([CMP-005]) now uses `text-secondary`. The text is the content of a button, and `text-placeholder` did not reach the contrast of 4.5:1 that [QA-001] requires.
+  - The error icon of a number input ([CMP-029]) without step buttons stands at the edge of the field.
+  - A fifth pilot page, Detection rules, uses all ten. [FND-007] adds seven icons. The stakeholder teams and business value are those of [DEC-017].
+- Principle applied ([DS-002]): P2 Inclusive.
+- Documents changed: [CMP-058] to [CMP-067] (new), [CMP-001], [CMP-005], [CMP-010], [CMP-014], [FND-007], [FND-008], [PAT-004], [PAT-007], [QA-002].
+
 ## Open decisions
 
 None. A new open item is added here with the document that needs it.
@@ -930,6 +948,16 @@ None. A new open item is added here with the document that needs it.
 [CMP-055]: ../10-components/CMP-055-bottom-drawer.md
 [CMP-056]: ../10-components/CMP-056-event-timeline.md
 [CMP-057]: ../10-components/CMP-057-gantt-schedule.md
+[CMP-058]: ../10-components/CMP-058-condition-builder.md
+[CMP-059]: ../10-components/CMP-059-time-picker.md
+[CMP-060]: ../10-components/CMP-060-avatar-and-person.md
+[CMP-061]: ../10-components/CMP-061-toolbar.md
+[CMP-062]: ../10-components/CMP-062-geographic-map.md
+[CMP-063]: ../10-components/CMP-063-sankey-chart.md
+[CMP-064]: ../10-components/CMP-064-setup-checklist.md
+[CMP-065]: ../10-components/CMP-065-guided-tip.md
+[CMP-066]: ../10-components/CMP-066-document-viewer.md
+[CMP-067]: ../10-components/CMP-067-count-badge.md
 [CON-001]: ../02-contribution/CON-001-contribution-model.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [CON-003]: ../02-contribution/CON-003-definition-of-done.md

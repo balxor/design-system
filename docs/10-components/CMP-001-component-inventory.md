@@ -1,12 +1,12 @@
 ---
 id: CMP-001
 title: Component inventory
-version: 2.38.0
+version: 2.39.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
 depends_on: [CON-002@1.5.1, CON-003@1.10.4, FND-001@1.5.1, FND-004@1.14.0, QA-001@1.6.1]
-related: [CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CMP-052, CMP-053, CMP-054, CMP-055, CMP-056, CMP-057, CON-004, DOC-004, ENG-001, ENG-002, FND-008, GOV-004, PAT-001, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-002, REL-001]
+related: [CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CMP-052, CMP-053, CMP-054, CMP-055, CMP-056, CMP-057, CMP-058, CMP-059, CMP-060, CMP-061, CMP-062, CMP-063, CMP-064, CMP-065, CMP-066, CMP-067, CON-004, DOC-004, ENG-001, ENG-002, FND-008, GOV-004, PAT-001, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-002, REL-001]
 ---
 
 # Component inventory
@@ -75,10 +75,20 @@ This document lists the core components of DTrust, their lifecycle status and th
 | [CMP-055](CMP-055-bottom-drawer.md) | Bottom drawer | Overlays | sm, md, lg | None | Preview | Done | React |
 | [CMP-056](CMP-056-event-timeline.md) | Event timeline | Data display | One size | None | Preview | Done | React |
 | [CMP-057](CMP-057-gantt-schedule.md) | Gantt schedule | Data display | One size | None | Preview | Done | React |
+| [CMP-058](CMP-058-condition-builder.md) | Condition builder | Inputs | sm | None | Preview candidate | Done | React, in Labs |
+| [CMP-059](CMP-059-time-picker.md) | Time picker | Inputs | sm, md, lg | None | Preview candidate | Done | React, in Labs |
+| [CMP-060](CMP-060-avatar-and-person.md) | Avatar and person | Data display | sm, md, lg | None | Preview candidate | Done | React, in Labs |
+| [CMP-061](CMP-061-toolbar.md) | Toolbar | Actions | sm, md, lg | None | Preview candidate | Done | React, in Labs |
+| [CMP-062](CMP-062-geographic-map.md) | Geographic map | Data display | One size | None | Preview candidate | Done | React, in Labs |
+| [CMP-063](CMP-063-sankey-chart.md) | Sankey chart | Data display | One size | None | Preview candidate | Done | React, in Labs |
+| [CMP-064](CMP-064-setup-checklist.md) | Setup checklist | Feedback | One size | None | Preview candidate | Done | React, in Labs |
+| [CMP-065](CMP-065-guided-tip.md) | Guided tip | Feedback | One size | None | Preview candidate | Done | React, in Labs |
+| [CMP-066](CMP-066-document-viewer.md) | Document viewer | Data display | One size | None | Preview candidate | Done | React, in Labs |
+| [CMP-067](CMP-067-count-badge.md) | Count badge | Data display | One size | None | Preview candidate | Done | React, in Labs |
 
 Every component starts at Draft ([CON-002]). It becomes a Preview candidate when its contributors decide that it meets the definition in [CON-002]: partially complete, with measurable results, named stakeholder teams and a stated business value. It moves to Preview only through the exit gate in [CON-002], which the core team decides, and to Stable only when it meets every item in [CON-003].
 
-All 56 components are in Preview. Labs holds no component, and `@balxor/react/labs` exports nothing. The components and the variants added later reached Preview in eight steps, each recorded in [GOV-004]:
+56 components are in Preview. The ten components [CMP-058] to [CMP-067] are Preview candidates ([GOV-004], [DEC-072]) and are exported from `@balxor/react/labs`. The components and the variants added later reached Preview in eight steps, each recorded in [GOV-004]:
 
 | Decision | Date | Components | Tested in |
 |---|---|---|---|
@@ -175,6 +185,8 @@ A new component follows the asset lifecycle in [CON-002] and starts in Labs ([CO
 [CMP-051]: CMP-051-slider.md
 [CMP-052]: CMP-052-page-header.md
 [CMP-057]: CMP-057-gantt-schedule.md
+[CMP-058]: CMP-058-condition-builder.md
+[CMP-067]: CMP-067-count-badge.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [CON-003]: ../02-contribution/CON-003-definition-of-done.md
 [CON-004]: ../02-contribution/CON-004-labs.md
@@ -194,10 +206,12 @@ A new component follows the asset lifecycle in [CON-002] and starts in Labs ([CO
 [DEC-066]: ../01-governance/GOV-004-decision-log.md#dec-066-the-page-structure-schedule-and-history-components-move-to-preview
 [DEC-068]: ../01-governance/GOV-004-decision-log.md#dec-068-ten-features-added-to-components-in-preview
 [DEC-069]: ../01-governance/GOV-004-decision-log.md#dec-069-version-050
+[DEC-072]: ../01-governance/GOV-004-decision-log.md#dec-072-ten-components-for-rules-people-places-and-guidance
 [DOC-004]: ../07-documentation/DOC-004-writing-standard.md
 [ENG-001]: ../05-engineering/ENG-001-design-to-code-workflow.md
 [FND-001]: ../03-foundations/FND-001-token-architecture.md
 [FND-004]: ../03-foundations/FND-004-spacing-and-layout.md
+[GOV-004]: ../01-governance/GOV-004-decision-log.md
 [PAT-001]: ../09-patterns/PAT-001-page-templates.md
 [PAT-011]: ../09-patterns/PAT-011-overflow-content.md
 [QA-001]: ../04-quality/QA-001-accessibility-standard.md

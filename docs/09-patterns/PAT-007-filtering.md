@@ -1,12 +1,12 @@
 ---
 id: PAT-007
 title: Filtering
-version: 1.1.3
+version: 1.2.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
 depends_on: [PAT-002@1.4.1, DOC-004@1.4.1, QA-001@1.6.1]
-related: [CMP-005, CMP-006, CMP-007, CMP-009, CMP-017, CMP-018, CMP-021, CMP-054, FND-008, GOV-004, PAT-001, PAT-004, PAT-006]
+related: [CMP-005, CMP-006, CMP-007, CMP-009, CMP-017, CMP-018, CMP-021, CMP-054, CMP-058, FND-008, GOV-004, PAT-001, PAT-004, PAT-006]
 ---
 
 # Filtering
@@ -22,6 +22,7 @@ Filtering narrows a collection, such as a data table or a list of tiles, to the 
 | Single selection | Radio buttons | Dropdown, inline dropdown or radio group ([CMP-005], [CMP-007]) |
 | Multiple selection in one category | Checkboxes | Multiselect dropdown or checkbox group ([CMP-005], [CMP-006]) |
 | Several categories | One group per category | A filter panel at the left of the collection or a filter bar above it. Categories are never nested inside a menu or dropdown. |
+| Conditions with operators, such as "CPU usage is more than 90%" | A list of rules | Condition builder ([CMP-058]). A saved set of conditions, such as an alert rule, uses the same component. |
 
 ## When results update
 
@@ -63,6 +64,7 @@ When the filters match nothing, the collection shows an empty state that says no
 [CMP-009]: ../10-components/CMP-009-search.md
 [CMP-018]: ../10-components/CMP-018-tag.md
 [CMP-054]: ../10-components/CMP-054-empty-state.md
+[CMP-058]: ../10-components/CMP-058-condition-builder.md
 [DOC-004]: ../07-documentation/DOC-004-writing-standard.md
 [PAT-002]: PAT-002-save-and-collection-patterns.md
 [PAT-004]: PAT-004-wait-and-onboarding-patterns.md

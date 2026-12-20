@@ -323,6 +323,7 @@ export function SecurityOverview({ initial }: { initial?: PageState }) {
         <Link href="?page=contracts">Open the Contracts overview pilot</Link>
         <Link href="?page=services">Open the Service health pilot</Link>
         <Link href="?page=maintenance">Open the Maintenance schedule pilot</Link>
+        <Link href="?page=rules">Open the Detection rules pilot</Link>
       </div>
 
       <Header productName="DTrust Security">

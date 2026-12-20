@@ -1,12 +1,12 @@
 ---
 id: CMP-014
 title: UI shell
-version: 2.10.5
+version: 2.11.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.38.0, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1]
-related: [CMP-015, CMP-023, CMP-037, CON-002, ENG-002, FND-003, GOV-004, PAT-005, QA-002, REL-001]
+depends_on: [CMP-001@2.39.0, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1]
+related: [CMP-015, CMP-023, CMP-037, CMP-067, CON-002, ENG-002, FND-003, GOV-004, PAT-005, QA-002, REL-001]
 ---
 
 # UI shell
@@ -21,7 +21,7 @@ Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-018]. The React comp
 
 1. Header: product name, global actions, command palette button, notification panel button ([CMP-037]), user menu
    A banner ([CMP-015]) sits below the header, across the full width, when one is shown.
-2. Side navigation: links and groups of links by area, each with an optional icon, and a button that collapses the navigation
+2. Side navigation: links and groups of links by area, each with an optional icon and count ([CMP-067]), and a button that collapses the navigation
 3. Content area
 
 ## Variants
@@ -30,7 +30,7 @@ Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-018]. The React comp
 |---|---|
 | Header only | Products with one area. |
 | Header and side navigation | Products with several areas. |
-| Rail | A collapsed side navigation that shows icons only. Every item and group then has an icon. The label appears on hover and focus. A group in the rail opens the full navigation with the group open. |
+| Rail | A collapsed side navigation that shows icons only. Every item and group then has an icon. The label appears on hover and focus. A group in the rail opens the full navigation with the group open. The rail hides the counts, and the name of the link keeps them. |
 | With user menu | The last header action: the initials of the signed in user open a menu with the name, a second line such as the role, and account actions. Sign out goes last, after a divider. |
 
 ## States
@@ -96,6 +96,7 @@ Header action buttons are `control-size-lg` square, use `icon-primary`, and show
 [CMP-015]: CMP-015-notification.md
 [CMP-023]: CMP-023-menu.md
 [CMP-037]: CMP-037-notification-panel.md
+[CMP-067]: CMP-067-count-badge.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [DEC-016]: ../01-governance/GOV-004-decision-log.md#dec-016-component-pilot-and-its-findings
 [DEC-018]: ../01-governance/GOV-004-decision-log.md#dec-018-pilot-components-move-to-preview

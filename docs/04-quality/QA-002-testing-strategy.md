@@ -1,7 +1,7 @@
 ---
 id: QA-002
 title: Testing strategy
-version: 1.17.0
+version: 1.17.1
 status: approved
 owner: Engineering Lead (core)
 last_reviewed: 2026-12-20
@@ -20,7 +20,7 @@ related: [CMP-001, CON-003, DOC-003, ENG-001, ENG-003, FND-002, FND-006, GOV-004
 | Automated accessibility (AVT) | End-to-end browser tests with an accessibility rules engine | Default state, advanced states, keyboard navigation | No new violations |
 | Contrast pairing | `npm run tokens:check` | Every pairing in `tokens/color/pairings.json`, in every theme ([FND-002]) | All pairings pass, except listed exceptions |
 | Token build | `npm run tokens:build` | The source builds to every output without error; outputs are identical to the committed files in `packages/tokens/dist/` | Build passes and nothing differs |
-| Component tests | `npm test` | Behavior, keyboard interaction and an axe-core accessibility scan for every component in `@balxor/react` and every state of the pilot pages (Security overview, Contracts overview, Service health and Maintenance schedule), without the color contrast rule, which the contrast pairing check covers; a style test that fails on raw colors, lengths and durations in `@balxor/styles`; a test that the Tailwind theme gives utilities only for tokens ([CON-003], [ENG-002]) | All tests pass |
+| Component tests | `npm test` | Behavior, keyboard interaction and an axe-core accessibility scan for every component in `@balxor/react` and every state of the pilot pages (Security overview, Contracts overview, Service health, Maintenance schedule and Detection rules), without the color contrast rule, which the contrast pairing check covers; a style test that fails on raw colors, lengths and durations in `@balxor/styles`; a test that the Tailwind theme gives utilities only for tokens ([CON-003], [ENG-002]) | All tests pass |
 | Type check | `npm run typecheck` | The public interfaces of `@balxor/react` and `@balxor/icons` | No type errors |
 | Package installation | `npm run packages:build`, then `npm run packages:check` | The packages in the form in which they are published, installed in an empty product: type check, build, server rendering and the `dtrust-agents` tool ([ENG-002], [REL-002]) | Every step passes |
 | Token sync | `npm run tokens:check` | Token structure, identical token names in every theme, document pins, the values in [FND-002] to [FND-006] against the source ([DOC-003]), and every component specification against the token source ([CMP-001]) | All checks pass |

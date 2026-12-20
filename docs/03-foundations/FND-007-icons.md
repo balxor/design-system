@@ -1,12 +1,12 @@
 ---
 id: FND-007
 title: Icons
-version: 2.15.1
+version: 2.16.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
 depends_on: [FND-001@1.5.1, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1, ENG-002@1.22.0]
-related: [CMP-002, CMP-004, CMP-006, CMP-009, CMP-011, CMP-012, CMP-014, CMP-015, CMP-017, CMP-019, CMP-022, CMP-023, CMP-025, CMP-027, CMP-028, CMP-031, CMP-032, CMP-033, CMP-035, CMP-037, CMP-038, CMP-043, CMP-044, CMP-048, CMP-049, CMP-054, CMP-055, CON-001, GOV-004, PAT-004, QA-003]
+related: [CMP-002, CMP-004, CMP-006, CMP-009, CMP-011, CMP-012, CMP-014, CMP-015, CMP-017, CMP-019, CMP-022, CMP-023, CMP-025, CMP-027, CMP-028, CMP-031, CMP-032, CMP-033, CMP-035, CMP-037, CMP-038, CMP-043, CMP-044, CMP-048, CMP-049, CMP-054, CMP-055, CMP-058, CMP-059, CMP-060, CMP-066, CON-001, GOV-004, PAT-004, QA-003]
 ---
 
 # Icons
@@ -35,7 +35,7 @@ The package exports these icons:
 | `CircleDot` | The current step in a progress indicator ([CMP-032]) |
 | `Copy` | Copies a code snippet to the clipboard ([CMP-033]) |
 | `Upload` | Opens the file browser from a file uploader ([CMP-031]) |
-| `Clock` | Opens the time range picker ([CMP-038]) |
+| `Clock` | Opens the time range picker ([CMP-038]) and the list of a time picker ([CMP-059]) |
 | `RefreshCw` | Refreshes the data of a page now ([CMP-038]) or of a widget ([CMP-044]) |
 | `GripVertical` | Move handle of a widget on a dashboard ([CMP-043]) |
 | `Server`, `Database`, `Layers`, `Globe` | Service, database, queue and external service in a service map ([CMP-048]) |
@@ -54,6 +54,10 @@ The package exports these icons:
 | `Check`, `Minus` | Selected and partly selected mark of a checkbox ([CMP-006]) and of a tree node ([CMP-035]). `Check` also marks the options that are on in a menu ([CMP-023]). |
 | `Pencil` | Edit the value of a table cell ([CMP-017]) |
 | `Pin` | Keep a table column in view ([CMP-017]) |
+| `Trash2` | Removes a condition or a group ([CMP-058]), or deletes an item |
+| `User` | No person is assigned ([CMP-060]) |
+| `File`, `FileImage`, `FileText` | Type of a file: other, image, and text or PDF ([CMP-066]) |
+| `ZoomIn`, `ZoomOut` | Makes an image larger or smaller ([CMP-066]) |
 | `OctagonAlert`, `TriangleAlert`, `Diamond`, `CircleArrowDown` | Critical, High, Medium and Low severity ([CMP-027]) |
 | `Calendar`, `ChevronLeft`, `ChevronRight` | Opens the calendar of a date picker and moves between months ([CMP-028]) |
 | `Bell` | Opens the notification panel from the UI shell header ([CMP-037]) |
@@ -139,6 +143,10 @@ Components pass `size` when it is not 16, and `aria-hidden` for decorative icons
 [CMP-049]: ../10-components/CMP-049-network-topology.md
 [CMP-054]: ../10-components/CMP-054-empty-state.md
 [CMP-055]: ../10-components/CMP-055-bottom-drawer.md
+[CMP-058]: ../10-components/CMP-058-condition-builder.md
+[CMP-059]: ../10-components/CMP-059-time-picker.md
+[CMP-060]: ../10-components/CMP-060-avatar-and-person.md
+[CMP-066]: ../10-components/CMP-066-document-viewer.md
 [CON-001]: ../02-contribution/CON-001-contribution-model.md
 [DEC-031]: ../01-governance/GOV-004-decision-log.md#dec-031-icons-foundation-and-no-pictograms
 [DEC-032]: ../01-governance/GOV-004-decision-log.md#dec-032-lucide-icons

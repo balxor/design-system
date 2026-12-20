@@ -1,12 +1,12 @@
 ---
 id: FND-008
 title: Data visualization
-version: 1.5.0
+version: 1.6.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
 depends_on: [FND-001@1.5.1, FND-002@1.8.0, FND-003@1.6.0, FND-005@1.6.2, QA-001@1.6.1, QA-003@2.1.1]
-related: [CMP-017, CMP-019, CMP-022, CMP-036, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, ENG-002, FND-006, FND-007, GOV-003, GOV-004, PAT-001, PAT-004]
+related: [CMP-017, CMP-019, CMP-022, CMP-036, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-062, CMP-063, ENG-002, FND-006, FND-007, GOV-003, GOV-004, PAT-001, PAT-004]
 ---
 
 # Data visualization
@@ -29,6 +29,8 @@ A chart answers one question that the user has, and its title states the answer 
 | How are values distributed? | Histogram or box plot ([CMP-036]). |
 | When is a value high across two dimensions, such as hour and day? | Heatmap, with sequential color and a legend of the color steps. |
 | How do two measures relate? | Scatter plot ([CMP-036]). Bubble chart when a third measure sets the size. |
+| Where do values or problems occur? | Geographic map ([CMP-062]), when the place helps the reader to decide. Otherwise a bar chart by place. |
+| How does an amount divide between sources and destinations? | Sankey chart ([CMP-063]) |
 | How far is a value from its target or limit? | Meter or bullet chart. |
 | What is the trend in a small space, such as a table cell or a tile? | Sparkline, without axes, with the latest value as text next to it. |
 
@@ -106,7 +108,7 @@ Dashboards use the dashboard landing template ([PAT-001]). Their panels are widg
 
 ## Code
 
-The DTrust chart component ([CMP-036]) applies this guidance and draws with the tokens above ([DEC-038]). It covers line, step, area, stacked area, bar, stacked bar, histogram, combination, scatter plot and box plot ([DEC-048], [DEC-068]). Sparklines, meters, donut charts and heatmaps have their own components ([CMP-039] to [CMP-042]). Bubble charts and bullet charts have no component. A product that needs one requests it under [GOV-003] and draws it with the tokens above, in the order given, until the component exists.
+The DTrust chart component ([CMP-036]) applies this guidance and draws with the tokens above ([DEC-038]). It covers line, step, area, stacked area, bar, stacked bar, histogram, combination, scatter plot and box plot ([DEC-048], [DEC-068]). Sparklines, meters, donut charts and heatmaps have their own components ([CMP-039] to [CMP-042]). The geographic map and the Sankey chart are Preview candidates ([CMP-062], [CMP-063]). Bubble charts and bullet charts have no component. A product that needs one requests it under [GOV-003] and draws it with the tokens above, in the order given, until the component exists.
 
 <!-- link targets: written by scripts/doctrace.py links -->
 
@@ -118,6 +120,8 @@ The DTrust chart component ([CMP-036]) applies this guidance and draws with the 
 [CMP-042]: ../10-components/CMP-042-heatmap.md
 [CMP-043]: ../10-components/CMP-043-dashboard-grid.md
 [CMP-044]: ../10-components/CMP-044-widget.md
+[CMP-062]: ../10-components/CMP-062-geographic-map.md
+[CMP-063]: ../10-components/CMP-063-sankey-chart.md
 [DEC-038]: ../01-governance/GOV-004-decision-log.md#dec-038-dtrust-chart-component-and-code-for-number-input-date-picker-and-form
 [DEC-048]: ../01-governance/GOV-004-decision-log.md#dec-048-more-chart-types-and-chart-features-for-monitoring
 [DEC-068]: ../01-governance/GOV-004-decision-log.md#dec-068-ten-features-added-to-components-in-preview

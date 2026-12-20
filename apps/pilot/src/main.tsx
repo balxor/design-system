@@ -5,12 +5,13 @@ import './pilot.css';
 import { preview_Link as Link } from '@balxor/react';
 import { preview_ErrorPage as ErrorPage } from '@balxor/react';
 import { ContractsOverview } from './ContractsOverview';
+import { DetectionRules } from './DetectionRules';
 import { MaintenanceSchedule } from './MaintenanceSchedule';
 import { SecurityOverview } from './SecurityOverview';
 import { ServiceHealth } from './ServiceHealth';
 
-// Four pilot pages, chosen with `?page=`. The Security overview is the default. Any other name opens the error page.
-const PAGES = { security: SecurityOverview, contracts: ContractsOverview, services: ServiceHealth, maintenance: MaintenanceSchedule };
+// Five pilot pages, chosen with `?page=`. The Security overview is the default. Any other name opens the error page.
+const PAGES = { security: SecurityOverview, contracts: ContractsOverview, services: ServiceHealth, maintenance: MaintenanceSchedule, rules: DetectionRules };
 
 function NotFound() {
   useEffect(() => document.documentElement.setAttribute('data-dt-theme', 'g100'), []);

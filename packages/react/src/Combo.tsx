@@ -33,7 +33,7 @@ const matches = (item: ComboItem, text: string) => {
   return !t || item.label.toLowerCase().includes(t) || (item.description ?? '').toLowerCase().includes(t);
 };
 
-function useListbox(options: ComboItem[], open: boolean) {
+export function useListbox(options: ComboItem[], open: boolean) {
   const [active, setActive] = useState(-1);
   const list = useRef<HTMLUListElement>(null);
   useEffect(() => {
@@ -61,7 +61,7 @@ function useListbox(options: ComboItem[], open: boolean) {
   return { active, setActive, step, list };
 }
 
-function Options({
+export function Options({
   id,
   label,
   options,
@@ -118,7 +118,7 @@ function Options({
   );
 }
 
-function FieldFrame({ id, label, helperText, invalid, invalidText, className, size, disabled, children }: { id: string; label: string; helperText?: ReactNode; invalid: boolean; invalidText?: string; className?: string; size: ControlSize; disabled: boolean; children: ReactNode }) {
+export function FieldFrame({ id, label, helperText, invalid, invalidText, className, size, disabled, children }: { id: string; label: string; helperText?: ReactNode; invalid: boolean; invalidText?: string; className?: string; size: ControlSize; disabled: boolean; children: ReactNode }) {
   return (
     <div className={cx('dt--field', 'dt--combo', `dt--size-${size}`, invalid && 'dt--field--invalid', disabled && 'dt--combo--disabled', className)}>
       <label className="dt--label" htmlFor={`${id}-input`} id={`${id}-label`}>

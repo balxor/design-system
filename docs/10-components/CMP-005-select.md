@@ -1,11 +1,11 @@
 ---
 id: CMP-005
 title: Select and dropdown
-version: 1.12.5
+version: 1.12.6
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.38.0, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1]
+depends_on: [CMP-001@2.39.0, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1]
 related: [CMP-007, CON-002, ENG-002, FND-003, GOV-004, PAT-002, QA-002, REL-001]
 ---
 
@@ -66,7 +66,7 @@ Color tokens resolve in every theme ([FND-003]). The token check compares this t
 | Bottom border | `border-strong-01`, `border-strong-02` |
 | Option list surface, hover, selected | `layer-01`, `layer-hover-01`, `layer-selected-01` |
 | List shadow | `shadow-01` |
-| Text | `text-primary`, `text-secondary`, `text-placeholder` |
+| Text | `text-primary`, `text-secondary` |
 | Chevron, checkmark and option icon | `icon-primary` |
 | Multiselect checkbox mark and count | `icon-inverse`, `background-inverse`, `background-inverse-hover`, `text-inverse` |
 | Option description | `text-helper`, `helper-text-01` |

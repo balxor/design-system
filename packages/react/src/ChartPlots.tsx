@@ -5,7 +5,7 @@ import { cx, useDtId } from './util';
 
 // CMP-036 Chart: scatter plot and box plot (FND-008). They take points or distributions instead of one value per category.
 
-interface PlotProps {
+export interface PlotProps {
   /** States the insight or the question, such as "Slow requests come with high memory use". */
   title: string;
   subtitle?: string;
@@ -38,9 +38,9 @@ function scale(values: number[], count: number) {
 }
 
 /** Puts the tooltip on the side of the mark that has more room, so it does not cover the mark. */
-const beside = (x: number, width: number, gap: number) => (x > width / 2 ? { insetInlineEnd: width - x + gap } : { insetInlineStart: x + gap });
+export const beside = (x: number, width: number, gap: number) => (x > width / 2 ? { insetInlineEnd: width - x + gap } : { insetInlineStart: x + gap });
 
-function usePlotWidth(redraw: unknown) {
+export function usePlotWidth(redraw: unknown) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(640);
   useLayoutEffect(() => {
@@ -54,7 +54,7 @@ function usePlotWidth(redraw: unknown) {
 }
 
 /** Moves the highlighted mark with the arrow keys, Home, End and Esc. */
-function moveWith(e: KeyboardEvent, active: number | null, count: number, set: (i: number | null) => void) {
+export function moveWith(e: KeyboardEvent, active: number | null, count: number, set: (i: number | null) => void) {
   if (e.key === 'Escape') return set(null);
   const next = { ArrowRight: (active ?? -1) + 1, ArrowLeft: (active ?? count) - 1, Home: 0, End: count - 1 }[e.key];
   if (next === undefined || !count) return;
