@@ -1,12 +1,12 @@
 ---
 id: CMP-002
 title: Button
-version: 1.8.7
+version: 1.8.8
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.40.0, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1]
-related: [CMP-003, CMP-016, CON-002, DOC-004, ENG-002, FND-001, FND-003, GOV-004, PAT-002, PAT-005, QA-002, QA-003, REL-001]
+depends_on: [CMP-001@2.41.0, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1]
+related: [CMP-003, CMP-016, CMP-068, CON-002, DOC-004, ENG-002, FND-001, FND-003, GOV-004, PAT-002, PAT-005, QA-002, QA-003, REL-001]
 ---
 
 # Button
@@ -32,6 +32,7 @@ Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-018]. The React comp
 | Tertiary | Further actions in a group, with less emphasis than secondary. |
 | Ghost | Actions inside toolbars, tables and dense areas. |
 | Danger | An action that deletes data or cannot be undone. The label names the action, such as "Delete contract". |
+| Split | A main action joined to a menu with its variants. See the split button ([CMP-068]). |
 | Icon only | A ghost or secondary button with an icon. A tooltip gives its name. |
 
 ## States
@@ -101,6 +102,7 @@ Keyboard:
 [CMP-001]: CMP-001-component-inventory.md
 [CMP-003]: CMP-003-link.md
 [CMP-016]: CMP-016-loading.md
+[CMP-068]: CMP-068-split-button.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [DEC-016]: ../01-governance/GOV-004-decision-log.md#dec-016-component-pilot-and-its-findings
 [DEC-018]: ../01-governance/GOV-004-decision-log.md#dec-018-pilot-components-move-to-preview

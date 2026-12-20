@@ -204,7 +204,7 @@ function dateFormat(locale: string | undefined, month: boolean): DateFormat {
 }
 
 /** Intl gives the first day of the week in some browsers only. The regions below start on Sunday or Saturday; most others on Monday. */
-function firstDayOf(locale: string) {
+export function firstDayOf(locale: string) {
   const l = new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } };
   const info = l.getWeekInfo?.() ?? l.weekInfo;
   if (info) return info.firstDay % 7;

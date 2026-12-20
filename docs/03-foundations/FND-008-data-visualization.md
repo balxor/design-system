@@ -1,12 +1,12 @@
 ---
 id: FND-008
 title: Data visualization
-version: 1.6.1
+version: 1.6.2
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
 depends_on: [FND-001@1.5.1, FND-002@1.8.0, FND-003@1.6.0, FND-005@1.6.2, QA-001@1.6.1, QA-003@2.1.1]
-related: [CMP-017, CMP-019, CMP-022, CMP-036, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-062, CMP-063, ENG-002, FND-006, FND-007, GOV-003, GOV-004, PAT-001, PAT-004]
+related: [CMP-017, CMP-019, CMP-022, CMP-036, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-062, CMP-063, CMP-070, ENG-002, FND-006, FND-007, GOV-003, GOV-004, PAT-001, PAT-004]
 ---
 
 # Data visualization
@@ -26,6 +26,7 @@ A chart answers one question that the user has, and its title states the answer 
 | How do values compare across categories? | Bar chart. Horizontal bars when category labels are long or there are more than about seven categories. |
 | How does a value change over time? | Line chart. Area chart when the volume under the line matters. Step chart for values that change at points in time, such as a configuration. |
 | What share does each part have of a whole? | Stacked bar chart. A donut chart only for five parts or fewer, with the total in the center. |
+| Which of many parts take the most of a whole, in one or two levels? | Treemap ([CMP-070]) |
 | How are values distributed? | Histogram or box plot ([CMP-036]). |
 | When is a value high across two dimensions, such as hour and day? | Heatmap, with sequential color and a legend of the color steps. |
 | How do two measures relate? | Scatter plot ([CMP-036]). Bubble chart when a third measure sets the size. |
@@ -122,6 +123,7 @@ The DTrust chart component ([CMP-036]) applies this guidance and draws with the 
 [CMP-044]: ../10-components/CMP-044-widget.md
 [CMP-062]: ../10-components/CMP-062-geographic-map.md
 [CMP-063]: ../10-components/CMP-063-sankey-chart.md
+[CMP-070]: ../10-components/CMP-070-treemap.md
 [DEC-038]: ../01-governance/GOV-004-decision-log.md#dec-038-dtrust-chart-component-and-code-for-number-input-date-picker-and-form
 [DEC-048]: ../01-governance/GOV-004-decision-log.md#dec-048-more-chart-types-and-chart-features-for-monitoring
 [DEC-068]: ../01-governance/GOV-004-decision-log.md#dec-068-ten-features-added-to-components-in-preview

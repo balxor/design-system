@@ -11,9 +11,10 @@ import {
   preview_SideNav as SideNav,
 } from '@balxor/react';
 import { preview_AnchorNav as AnchorNav, preview_BottomDrawer as BottomDrawer, preview_EmptyState as EmptyState, preview_EventTimeline as EventTimeline, preview_PageHeader as PageHeader, preview_Schedule as Schedule, type ScheduleTask } from '@balxor/react';
-import { HISTORY, TASKS, TODAY } from './maintenance-data';
+import { EditInPlace, EventCalendar, SplitButton, Treemap } from '@balxor/react/labs';
+import { CATEGORIES, DOWNTIME, EVENTS, HISTORY, NOTES, TASKS, TODAY } from './maintenance-data';
 
-// Pilot: Maintenance schedule, the Schedule template of PAT-001 (GOV-004 DEC-065). All data is sample data.
+// Pilot: Maintenance schedule, the Schedule template of PAT-001 (GOV-004 DEC-065, DEC-075). All data is sample data.
 
 type Theme = 'white' | 'g10' | 'g90' | 'g100';
 type Scale = 'day' | 'week' | 'month';
@@ -24,6 +25,8 @@ export function MaintenanceSchedule() {
   const [theme, setTheme] = useState<Theme>('g100');
   const [scale, setScale] = useState<Scale>('day');
   const [task, setTask] = useState<ScheduleTask | null>(null);
+  const [notes, setNotes] = useState(NOTES);
+  const [message, setMessage] = useState('');
   useEffect(() => {
     document.documentElement.setAttribute('data-dt-theme', theme);
   }, [theme]);
@@ -58,6 +61,16 @@ export function MaintenanceSchedule() {
                 title="Maintenance schedule"
                 breadcrumb={<Breadcrumb items={[{ label: 'Operations', href: '?page=services' }]} />}
                 description="Planned work on the network and the log platform. Select a task to see its details."
+                actions={
+                  <SplitButton
+                    label="New task"
+                    onClick={() => setMessage('New task opened (sample)')}
+                    items={[
+                      { label: 'New from a template', onSelect: () => setMessage('Templates opened (sample)') },
+                      { label: 'Import a plan', onSelect: () => setMessage('Import opened (sample)') },
+                    ]}
+                  />
+                }
                 fields={[
                   { label: 'Window', value: '22:00 to 23:00' },
                   { label: 'Owner', value: 'Network operations (sample)' },
@@ -68,12 +81,17 @@ export function MaintenanceSchedule() {
                     label="Sections of the maintenance schedule"
                     items={[
                       { id: 'plan', label: 'Plan' },
+                      { id: 'calendar', label: 'Calendar' },
+                      { id: 'downtime', label: 'Downtime' },
                       { id: 'history', label: 'History' },
                       { id: 'approvals', label: 'Approvals' },
                     ]}
                   />
                 }
               />
+              <p role="status" className="pilot-helper pilot-page__status">
+                {message}
+              </p>
               <section id="plan" className="pilot-section" aria-labelledby="plan-title">
                 <div className="pilot-summary__header">
                   <h2 id="plan-title" className="pilot-summary__title">
@@ -92,6 +110,26 @@ export function MaintenanceSchedule() {
                   />
                 </div>
                 <Schedule label="Maintenance schedule, December 2026" tasks={TASKS} scale={scale} today={TODAY} selectedId={task?.id} onSelect={setTask} />
+              </section>
+              <section id="calendar" className="pilot-section" aria-labelledby="calendar-title">
+                <h2 id="calendar-title" className="pilot-summary__title">
+                  Calendar
+                </h2>
+                <EventCalendar label="Change calendar (sample)" events={EVENTS} categories={CATEGORIES} today={TODAY} selectedId={task?.id} onSelect={(e) => setTask(TASKS.find((t) => t.id === e.id) ?? null)} />
+              </section>
+              <section id="downtime" className="pilot-section" aria-labelledby="downtime-title">
+                <h2 id="downtime-title" className="pilot-summary__title">
+                  Downtime
+                </h2>
+                <Treemap
+                  title="The log platform has the most planned downtime (sample)"
+                  summary="The log platform has 260 of 470 minutes of planned downtime in December. The collectors alone have 120 minutes."
+                  valueTitle="Planned downtime (minutes)"
+                  groupTitle="Platform"
+                  itemTitle="Service"
+                  groups={DOWNTIME}
+                  height={280}
+                />
               </section>
               <section id="history" className="pilot-section" aria-labelledby="history-title">
                 <h2 id="history-title" className="pilot-summary__title">
@@ -132,6 +170,11 @@ export function MaintenanceSchedule() {
                 ...(inside.length ? [{ label: 'Tasks', value: inside.map((t) => t.name).join(', ') }] : []),
               ]}
             />
+            {task && (
+              <div className="pilot-drawer-note">
+                <EditInPlace key={task.id} label="Note" showLabel multiline emptyText="Add a note" value={notes[task.id] ?? ''} onSave={(note) => setNotes({ ...notes, [task.id]: note })} />
+              </div>
+            )}
           </BottomDrawer>
         </div>
       </div>

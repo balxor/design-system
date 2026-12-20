@@ -1,12 +1,12 @@
 ---
 id: PAT-001
 title: Page templates
-version: 1.5.1
+version: 1.5.2
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
 depends_on: [CON-002@1.5.1, FND-004@1.14.0, QA-003@2.1.1]
-related: [CMP-010, CMP-021, CMP-052, CMP-053, CMP-055, CMP-057, CON-003, ENG-002, FND-008, PAT-002, PAT-004, PAT-005, QA-004, REL-001]
+related: [CMP-010, CMP-021, CMP-052, CMP-053, CMP-055, CMP-057, CMP-071, CON-003, ENG-002, FND-008, PAT-002, PAT-004, PAT-005, QA-004, REL-001]
 ---
 
 # Page templates
@@ -40,7 +40,7 @@ Each template has a default control size ([FND-004]). A product may raise it to 
 | Transactional | Create and edit | An object with many attributes. Sections are revealed progressively, using tabs ([CMP-010]) or anchor navigation ([CMP-053]) for long forms. | `md` |
 | Transactional | Guided process | A complex process split into 2 to 25 steps, with a step overview, step status, and the option to save and resume. | `md` |
 | Transactional | Data management | Large data collections edited as part of a transaction, with detail drawers. | `sm` |
-| Transactional | Schedule | Work planned and tracked on a Gantt schedule ([CMP-057]) with a detail drawer ([CMP-021]) and a bottom drawer ([CMP-055]). | `sm` |
+| Transactional | Schedule | Work planned and tracked on a Gantt schedule ([CMP-057]) with a detail drawer ([CMP-021]) and a bottom drawer ([CMP-055]). An event calendar ([CMP-071]) shows the same work by day. | `sm` |
 | Transactional | Collection detail | A list on one side and the selected item's details on the other, with actions on the item. | `md` |
 | Transactional | Create and edit drawer | A short create or edit task that opens over the current page so the user keeps context. Sizes small, medium, large and extra large. | `md` |
 
@@ -82,6 +82,7 @@ Product teams extend a template only through its configurations and region slots
 [CMP-053]: ../10-components/CMP-053-anchor-navigation.md
 [CMP-055]: ../10-components/CMP-055-bottom-drawer.md
 [CMP-057]: ../10-components/CMP-057-gantt-schedule.md
+[CMP-071]: ../10-components/CMP-071-event-calendar.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [CON-003]: ../02-contribution/CON-003-definition-of-done.md
 [DQ-04]: ../04-quality/QA-003-design-quality-rules.md#dq-04

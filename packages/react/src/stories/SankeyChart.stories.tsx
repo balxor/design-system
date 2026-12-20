@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_SankeyChart as SankeyChart } from '../index';
 
-// CMP-063 Sankey chart (Labs). All data is sample data.
+// CMP-063 Sankey chart. All data is sample data.
 const meta = {
   title: 'Preview/Sankey chart',
   component: SankeyChart,

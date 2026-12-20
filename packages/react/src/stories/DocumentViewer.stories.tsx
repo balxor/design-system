@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_DocumentViewer as DocumentViewer, type ViewerFile } from '../index';
 
-// CMP-066 Document viewer (Labs). All files are sample files.
+// CMP-066 Document viewer. All files are sample files.
 const DRAWING = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="sans-serif" font-size="20"><rect width="960" height="420" fill="white"/><g fill="none" stroke="black" stroke-width="2"><rect x="60" y="160" width="200" height="90"/><rect x="380" y="160" width="200" height="90"/><rect x="700" y="60" width="200" height="90"/><rect x="700" y="260" width="200" height="90"/><path d="M260 205H380M580 205H640V105H700M640 205V305H700"/></g><g text-anchor="middle"><text x="160" y="212">Internet</text><text x="480" y="212">fw-sample-01</text><text x="800" y="112">dc-sample</text><text x="800" y="312">office-sample</text></g></svg>',
 )}`;

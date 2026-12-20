@@ -11,7 +11,7 @@ const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.sl
 const isTime = (time?: string): time is string => !!time && /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
 
 /** How a locale writes a time. A locale with other words than AM and PM uses 24 hours, so that a typed time can be read. */
-function timeFormat(locale?: string) {
+export function timeFormat(locale?: string) {
   const options = { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' } as const;
   let format = new Intl.DateTimeFormat(locale ? new Intl.Locale(locale, { numberingSystem: 'latn' }).toString() : 'en-GB', options);
   const period = format.formatToParts(0).find((p) => p.type === 'dayPeriod')?.value;

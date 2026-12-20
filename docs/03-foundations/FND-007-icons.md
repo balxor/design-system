@@ -1,12 +1,12 @@
 ---
 id: FND-007
 title: Icons
-version: 2.16.0
+version: 2.16.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
 depends_on: [FND-001@1.5.1, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1, ENG-002@1.22.0]
-related: [CMP-002, CMP-004, CMP-006, CMP-009, CMP-011, CMP-012, CMP-014, CMP-015, CMP-017, CMP-019, CMP-022, CMP-023, CMP-025, CMP-027, CMP-028, CMP-031, CMP-032, CMP-033, CMP-035, CMP-037, CMP-038, CMP-043, CMP-044, CMP-048, CMP-049, CMP-054, CMP-055, CMP-058, CMP-059, CMP-060, CMP-066, CON-001, GOV-004, PAT-004, QA-003]
+related: [CMP-002, CMP-004, CMP-006, CMP-009, CMP-011, CMP-012, CMP-014, CMP-015, CMP-017, CMP-019, CMP-022, CMP-023, CMP-025, CMP-027, CMP-028, CMP-031, CMP-032, CMP-033, CMP-035, CMP-037, CMP-038, CMP-043, CMP-044, CMP-048, CMP-049, CMP-054, CMP-055, CMP-058, CMP-059, CMP-060, CMP-066, CMP-069, CMP-071, CON-001, GOV-004, PAT-004, QA-003]
 ---
 
 # Icons
@@ -52,14 +52,14 @@ The package exports these icons:
 | `List`, `LayoutGrid` | Shows a collection as a list or as a grid ([CMP-011]) |
 | `Search` | Search field and the command palette trigger ([CMP-009], [CMP-025]) |
 | `Check`, `Minus` | Selected and partly selected mark of a checkbox ([CMP-006]) and of a tree node ([CMP-035]). `Check` also marks the options that are on in a menu ([CMP-023]). |
-| `Pencil` | Edit the value of a table cell ([CMP-017]) |
+| `Pencil` | Edit the value of a table cell ([CMP-017]) or a value in place ([CMP-069]) |
 | `Pin` | Keep a table column in view ([CMP-017]) |
 | `Trash2` | Removes a condition or a group ([CMP-058]), or deletes an item |
 | `User` | No person is assigned ([CMP-060]) |
 | `File`, `FileImage`, `FileText` | Type of a file: other, image, and text or PDF ([CMP-066]) |
 | `ZoomIn`, `ZoomOut` | Makes an image larger or smaller ([CMP-066]) |
 | `OctagonAlert`, `TriangleAlert`, `Diamond`, `CircleArrowDown` | Critical, High, Medium and Low severity ([CMP-027]) |
-| `Calendar`, `ChevronLeft`, `ChevronRight` | Opens the calendar of a date picker and moves between months ([CMP-028]) |
+| `Calendar`, `ChevronLeft`, `ChevronRight` | Opens the calendar of a date picker and moves between months ([CMP-028]). The arrows also move the event calendar ([CMP-071]). |
 | `Bell` | Opens the notification panel from the UI shell header ([CMP-037]) |
 | `EllipsisVertical` | Opens an overflow menu ([CMP-023]), such as the actions of a table row or the collapsed levels of a breadcrumb ([CMP-012]) |
 
@@ -147,6 +147,8 @@ Components pass `size` when it is not 16, and `aria-hidden` for decorative icons
 [CMP-059]: ../10-components/CMP-059-time-picker.md
 [CMP-060]: ../10-components/CMP-060-avatar-and-person.md
 [CMP-066]: ../10-components/CMP-066-document-viewer.md
+[CMP-069]: ../10-components/CMP-069-edit-in-place.md
+[CMP-071]: ../10-components/CMP-071-event-calendar.md
 [CON-001]: ../02-contribution/CON-001-contribution-model.md
 [DEC-031]: ../01-governance/GOV-004-decision-log.md#dec-031-icons-foundation-and-no-pictograms
 [DEC-032]: ../01-governance/GOV-004-decision-log.md#dec-032-lucide-icons

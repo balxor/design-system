@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_GeoMap as GeoMap, type MapLocation } from '../index';
 
-// CMP-062 Geographic map (Labs). All data is sample data.
+// CMP-062 Geographic map. All data is sample data.
 const SOURCES: MapLocation[] = [
   { id: 'us', label: 'United States', latitude: 39, longitude: -98, value: 4210 },
   { id: 'br', label: 'Brazil', latitude: -10, longitude: -52, value: 1980 },

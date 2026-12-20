@@ -3,7 +3,7 @@ import { Bell, ListChecks, ShieldAlert } from '@balxor/icons';
 import { preview_SideNav as SideNav, preview_Tabs as Tabs } from '../index';
 import { preview_CountBadge as CountBadge } from '../index';
 
-// CMP-067 Count badge (Labs)
+// CMP-067 Count badge
 const row = { display: 'flex', alignItems: 'center', gap: 16 } as const;
 
 const meta = {

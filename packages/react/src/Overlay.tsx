@@ -521,11 +521,19 @@ function MenuList({ id, labelledBy, label, items, size, align, list, onKey, clos
   const [submenu, setSubmenu] = useState<number | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
+  // On a narrow page the menu opens to the other side, so that it stays inside the window.
+  const [side, setSide] = useState(align ?? 'end');
+  useLayoutEffect(() => {
+    const box = list.current?.getBoundingClientRect();
+    if (inline || !box) return;
+    if (box.left < 0) setSide('start');
+    else if (box.right > document.documentElement.clientWidth && box.width > 0) setSide('end');
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const hasSubmenu = items.some((i) => i.items);
   // When one item can have a check mark, every label leaves room for it, so the labels line up.
   const hasChecks = items.some((i) => i.checked !== undefined);
   return (
-    <ul ref={list} id={id} role="menu" aria-labelledby={labelledBy} aria-label={label} style={style} className={cx('dt--menu', !inline && 'dt--floating', !inline && `dt--floating--${align ?? 'end'}`, menuClass)} onKeyDown={onKey}>
+    <ul ref={list} id={id} role="menu" aria-labelledby={labelledBy} aria-label={label} style={style} className={cx('dt--menu', !inline && 'dt--floating', !inline && `dt--floating--${side}`, menuClass)} onKeyDown={onKey}>
       {items.map((item, i) => {
         const className = cx('dt--menu__item', `dt--size-${size ?? 'md'}`, item.danger && 'dt--menu__item--danger');
         const select = () => {
@@ -635,6 +643,54 @@ export function MenuButton({ label, items, kind = 'tertiary', size = 'md', align
         onKeyDown={m.onTriggerKey}
       >
         {label}
+      </Button>
+      {m.open && <MenuList id={id} labelledBy={`${id}-trigger`} items={items} size={size} align={align} list={m.list} onKey={m.onMenuKey} close={m.close} />}
+    </span>
+  );
+}
+
+// CMP-068 Split button
+
+export interface SplitButtonProps extends MenuProps {
+  /** The main action, such as "Save rule". */
+  label: string;
+  onClick: () => void;
+  /** Icon of the main action. */
+  icon?: ComponentType<{ size?: number; 'aria-hidden'?: boolean }>;
+  kind?: 'primary' | 'secondary' | 'tertiary';
+  /** Names the button that opens the menu. "More options for" and the label unless given. */
+  menuLabel?: string;
+  /** Blocks both buttons. An action that is not available on its own is disabled in `items`. */
+  disabled?: boolean;
+  loading?: boolean;
+  loadingText?: string;
+}
+
+/** A button for the main action, joined to a button that opens a menu with variants of that action. */
+export function SplitButton({ label, onClick, icon, items, kind = 'primary', size = 'md', align = 'end', menuLabel = `More options for ${label}`, disabled = false, loading = false, loadingText }: SplitButtonProps) {
+  const id = useDtId('split');
+  const m = useMenu(items);
+  return (
+    <span className={cx('dt--menu-anchor dt--split', `dt--split--${kind}`)}>
+      <Button kind={kind} size={size} icon={icon} onClick={onClick} disabled={disabled} loading={loading} loadingText={loadingText}>
+        {label}
+      </Button>
+      <Button
+        ref={m.trigger}
+        id={`${id}-trigger`}
+        className={cx('dt--split__toggle', m.open && 'dt--split__toggle--open')}
+        kind={kind}
+        size={size}
+        icon={ChevronDown}
+        hideLabel
+        disabled={disabled || loading}
+        aria-haspopup="menu"
+        aria-expanded={m.open}
+        aria-controls={m.open ? id : undefined}
+        onClick={() => (m.open ? m.close(false) : m.openAt('first'))}
+        onKeyDown={m.onTriggerKey}
+      >
+        {menuLabel}
       </Button>
       {m.open && <MenuList id={id} labelledBy={`${id}-trigger`} items={items} size={size} align={align} list={m.list} onKey={m.onMenuKey} close={m.close} />}
     </span>

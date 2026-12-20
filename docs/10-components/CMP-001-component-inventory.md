@@ -1,12 +1,12 @@
 ---
 id: CMP-001
 title: Component inventory
-version: 2.40.0
+version: 2.41.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
 depends_on: [CON-002@1.5.1, CON-003@1.10.4, FND-001@1.5.1, FND-004@1.14.0, QA-001@1.6.1]
-related: [CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CMP-052, CMP-053, CMP-054, CMP-055, CMP-056, CMP-057, CMP-058, CMP-059, CMP-060, CMP-061, CMP-062, CMP-063, CMP-064, CMP-065, CMP-066, CMP-067, CON-004, DOC-004, ENG-001, ENG-002, FND-008, GOV-004, PAT-001, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-002, REL-001]
+related: [CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CMP-052, CMP-053, CMP-054, CMP-055, CMP-056, CMP-057, CMP-058, CMP-059, CMP-060, CMP-061, CMP-062, CMP-063, CMP-064, CMP-065, CMP-066, CMP-067, CMP-068, CMP-069, CMP-070, CMP-071, CON-004, DOC-004, ENG-001, ENG-002, FND-008, GOV-004, PAT-001, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-002, REL-001]
 ---
 
 # Component inventory
@@ -85,10 +85,14 @@ This document lists the core components of DTrust, their lifecycle status and th
 | [CMP-065](CMP-065-guided-tip.md) | Guided tip | Feedback | One size | None | Preview | Done | React |
 | [CMP-066](CMP-066-document-viewer.md) | Document viewer | Data display | One size | None | Preview | Done | React |
 | [CMP-067](CMP-067-count-badge.md) | Count badge | Data display | One size | None | Preview | Done | React |
+| [CMP-068](CMP-068-split-button.md) | Split button | Actions | sm, md, lg | None | Preview candidate | Done | React, in Labs |
+| [CMP-069](CMP-069-edit-in-place.md) | Edit in place | Inputs | sm, md, lg | None | Preview candidate | Done | React, in Labs |
+| [CMP-070](CMP-070-treemap.md) | Treemap | Data display | One size | None | Preview candidate | Done | React, in Labs |
+| [CMP-071](CMP-071-event-calendar.md) | Event calendar | Data display | One size | None | Preview candidate | Done | React, in Labs |
 
 Every component starts at Draft ([CON-002]). It becomes a Preview candidate when its contributors decide that it meets the definition in [CON-002]: partially complete, with measurable results, named stakeholder teams and a stated business value. It moves to Preview only through the exit gate in [CON-002], which the core team decides, and to Stable only when it meets every item in [CON-003].
 
-All 66 components are in Preview. Labs holds no component, and `@balxor/react/labs` exports nothing. The components and the variants added later reached Preview in nine steps, each recorded in [GOV-004]:
+66 components are in Preview. The four components [CMP-068] to [CMP-071] are Preview candidates ([DEC-075]) and are exported from `@balxor/react/labs`. The components and the variants added later reached Preview in nine steps, each recorded in [GOV-004]:
 
 | Decision | Date | Components | Tested in |
 |---|---|---|---|
@@ -188,6 +192,8 @@ A new component follows the asset lifecycle in [CON-002] and starts in Labs ([CO
 [CMP-057]: CMP-057-gantt-schedule.md
 [CMP-058]: CMP-058-condition-builder.md
 [CMP-067]: CMP-067-count-badge.md
+[CMP-068]: CMP-068-split-button.md
+[CMP-071]: CMP-071-event-calendar.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [CON-003]: ../02-contribution/CON-003-definition-of-done.md
 [CON-004]: ../02-contribution/CON-004-labs.md
@@ -209,6 +215,7 @@ A new component follows the asset lifecycle in [CON-002] and starts in Labs ([CO
 [DEC-069]: ../01-governance/GOV-004-decision-log.md#dec-069-version-050
 [DEC-072]: ../01-governance/GOV-004-decision-log.md#dec-072-ten-components-for-rules-people-places-and-guidance
 [DEC-073]: ../01-governance/GOV-004-decision-log.md#dec-073-the-components-for-rules-people-places-and-guidance-move-to-preview
+[DEC-075]: ../01-governance/GOV-004-decision-log.md#dec-075-split-button-edit-in-place-treemap-and-event-calendar
 [DOC-004]: ../07-documentation/DOC-004-writing-standard.md
 [ENG-001]: ../05-engineering/ENG-001-design-to-code-workflow.md
 [FND-001]: ../03-foundations/FND-001-token-architecture.md

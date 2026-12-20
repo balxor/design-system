@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_DateTimePicker as DateTimePicker, preview_TimePicker as TimePicker } from '../index';
 
-// CMP-059 Time picker (Labs)
+// CMP-059 Time picker
 const meta = {
   title: 'Preview/Time picker',
   component: TimePicker,

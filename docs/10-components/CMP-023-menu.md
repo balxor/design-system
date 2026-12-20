@@ -1,12 +1,12 @@
 ---
 id: CMP-023
 title: Menu
-version: 1.8.1
+version: 1.8.2
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.40.0, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1]
-related: [CMP-017, CON-002, FND-003, GOV-004, PAT-005, QA-002, REL-001]
+depends_on: [CMP-001@2.41.0, CON-003@1.10.4, FND-002@1.8.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.6.1]
+related: [CMP-017, CMP-068, CON-002, FND-003, GOV-004, PAT-005, QA-002, REL-001]
 ---
 
 # Menu
@@ -30,7 +30,7 @@ Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-044]. The React comp
 | Variant | Use |
 |---|---|
 | Overflow menu | Opened by an icon button with three dots. |
-| Menu button | Opened by a button with a label and a chevron. |
+| Menu button | Opened by a button with a label and a chevron. When one of the actions is the usual one, use a split button ([CMP-068]). |
 | Context menu | Opened by a right click, the Menu key or Shift+F10. Its actions are also available elsewhere, for example in the overflow menu of the same row. One context menu can serve a whole list and show the actions of the row under the pointer. |
 
 Every variant can have these items:
@@ -111,6 +111,7 @@ Keyboard:
 
 [CMP-001]: CMP-001-component-inventory.md
 [CMP-017]: CMP-017-data-table.md
+[CMP-068]: CMP-068-split-button.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [DEC-037]: ../01-governance/GOV-004-decision-log.md#dec-037-four-severity-levels-security-sample-data-and-a-security-overview-pilot
 [DEC-044]: ../01-governance/GOV-004-decision-log.md#dec-044-seven-overlay-and-navigation-components-move-to-preview

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_Button as Button } from '../index';
 import { preview_SetupChecklist as SetupChecklist, type SetupStep } from '../index';
 
-// CMP-064 Setup checklist (Labs)
+// CMP-064 Setup checklist
 const STEPS: SetupStep[] = [
   { id: 'source', title: 'Connect a log source', done: true, description: 'Send the logs of at least one firewall or server.' },
   { id: 'assets', title: 'Import the assets', done: true, description: 'Import the list of servers and network devices.' },

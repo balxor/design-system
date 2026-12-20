@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_Button as Button, preview_Search as Search } from '../index';
 import { preview_GuidedTip as GuidedTip } from '../index';
 
-// CMP-065 Guided tip (Labs)
+// CMP-065 Guided tip
 const meta = {
   title: 'Preview/Guided tip',
   component: GuidedTip,

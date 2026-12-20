@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Download, Eye, Pencil, Plus, RefreshCw, Trash2 } from '@balxor/icons';
 import { preview_Toolbar as Toolbar, type ToolbarItem } from '../index';
 
-// CMP-061 Toolbar (Labs)
+// CMP-061 Toolbar
 const noop = () => {};
 const ITEMS: ToolbarItem[] = [
   { id: 'new', label: 'New rule', icon: Plus, onSelect: noop },

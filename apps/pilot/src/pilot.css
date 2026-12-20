@@ -51,3 +51,5 @@
 .pilot-work > main { flex: 1; }
 .pilot-editor { max-inline-size: calc(var(--dt-spacing-13) * 5); }
 .pilot-editor > #mute { max-inline-size: calc(var(--dt-spacing-13) * 2.5); scroll-margin-block-start: var(--dt-spacing-10); }
+.pilot-page__status:empty { display: none; }
+.pilot-drawer-note { margin-block-start: var(--dt-spacing-05); }

@@ -121,6 +121,10 @@ The table lists every component that `@balxor/react` exports, with its specifica
 | CMP-065 Guided tip | Preview | `@balxor/react` | `preview_GuidedTip` |
 | CMP-066 Document viewer | Preview | `@balxor/react` | `preview_DocumentViewer` |
 | CMP-067 Count badge | Preview | `@balxor/react` | `preview_CountBadge` |
+| CMP-068 Split button | Preview candidate | `@balxor/react/labs` | `SplitButton` |
+| CMP-069 Edit in place | Preview candidate | `@balxor/react/labs` | `EditInPlace` |
+| CMP-070 Treemap | Preview candidate | `@balxor/react/labs` | `Treemap` |
+| CMP-071 Event calendar | Preview candidate | `@balxor/react/labs` | `EventCalendar` |
 
 ## Documents
 
@@ -292,3 +296,7 @@ The DTrust documents are in `.dtrust/docs/`. Read the specification of a compone
 | CMP-065 | Guided tip | `.dtrust/docs/10-components/CMP-065-guided-tip.md` |
 | CMP-066 | Document viewer | `.dtrust/docs/10-components/CMP-066-document-viewer.md` |
 | CMP-067 | Count badge | `.dtrust/docs/10-components/CMP-067-count-badge.md` |
+| CMP-068 | Split button | `.dtrust/docs/10-components/CMP-068-split-button.md` |
+| CMP-069 | Edit in place | `.dtrust/docs/10-components/CMP-069-edit-in-place.md` |
+| CMP-070 | Treemap | `.dtrust/docs/10-components/CMP-070-treemap.md` |
+| CMP-071 | Event calendar | `.dtrust/docs/10-components/CMP-071-event-calendar.md` |

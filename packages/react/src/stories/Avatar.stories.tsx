@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_Avatar as Avatar, preview_AvatarGroup as AvatarGroup, preview_Person as Person } from '../index';
 
-// CMP-060 Avatar and person (Labs). All names are sample names.
+// CMP-060 Avatar and person. All names are sample names.
 const PEOPLE = [
   { name: 'Rina Hartono (sample)', detail: 'Analyst, shift A' },
   { name: 'Budi Santoso (sample)', detail: 'Analyst, shift B' },

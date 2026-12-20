@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_ConditionBuilder as ConditionBuilder, type ConditionField, type ConditionGroup } from '../index';
 
-// CMP-058 Condition builder (Labs). All data is sample data.
+// CMP-058 Condition builder. All data is sample data.
 const FIELDS: ConditionField[] = [
   { id: 'severity', label: 'Severity', type: 'select', options: [{ value: 'critical', label: 'Critical' }, { value: 'high', label: 'High' }, { value: 'medium', label: 'Medium' }, { value: 'low', label: 'Low' }] },
   { id: 'host', label: 'Host name', type: 'text' },

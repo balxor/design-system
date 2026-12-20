@@ -1,12 +1,12 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.72.0
+version: 1.73.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
 depends_on: [GOV-002@1.1.1]
-related: [CMP-001, CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CMP-052, CMP-053, CMP-054, CMP-055, CMP-056, CMP-057, CMP-058, CMP-059, CMP-060, CMP-061, CMP-062, CMP-063, CMP-064, CMP-065, CMP-066, CMP-067, CON-001, CON-002, CON-003, CON-004, DOC-001, DOC-002, DOC-003, DOC-004, DS-001, DS-002, ENG-001, ENG-002, ENG-003, FND-001, FND-002, FND-003, FND-004, FND-005, FND-006, FND-007, FND-008, GLO-001, GOV-001, GOV-003, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-001, QA-002, QA-003, QA-004, REL-001, REL-002, REL-004]
+related: [CMP-001, CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CMP-052, CMP-053, CMP-054, CMP-055, CMP-056, CMP-057, CMP-058, CMP-059, CMP-060, CMP-061, CMP-062, CMP-063, CMP-064, CMP-065, CMP-066, CMP-067, CMP-068, CMP-069, CMP-070, CMP-071, CON-001, CON-002, CON-003, CON-004, DOC-001, DOC-002, DOC-003, DOC-004, DS-001, DS-002, ENG-001, ENG-002, ENG-003, FND-001, FND-002, FND-003, FND-004, FND-005, FND-006, FND-007, FND-008, GLO-001, GOV-001, GOV-003, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-001, QA-002, QA-003, QA-004, REL-001, REL-002, REL-004]
 ---
 
 # Decision log
@@ -912,6 +912,22 @@ This log holds every decision record required by [GOV-002]. Records are never de
 - Principle applied ([DS-002]): P5 Consistency.
 - Documents changed: [REL-002].
 
+### DEC-075 Split button, edit in place, treemap and event calendar
+- Date: 2026-12-20
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: the review behind [DEC-072] also found four components with low priority. Products can work without them, and would otherwise build their own versions. Betha asked for all four.
+- Options: wait for a request from a product; add a calendar library; build the four with DTrust tokens and the existing menu, field and chart parts.
+- Decision: four components are Preview candidates in `@balxor/react/labs`: split button ([CMP-068]), edit in place ([CMP-069]), treemap ([CMP-070]) and event calendar ([CMP-071]). They add no runtime dependency.
+  - The main button of a split button keeps its action. It does not take over the variant that was chosen last.
+  - Edit in place saves when the user leaves the field, as an editable table cell does ([CMP-017]).
+  - The event calendar shows events and does not move them by dragging. Below 560px it is a list.
+  - A menu ([CMP-023]) now opens to the other side when it would leave the window on a narrow page.
+  - The Maintenance schedule pilot uses all four. The stakeholder teams and business value are those of [DEC-017].
+- Principle applied ([DS-002]): P5 Consistency.
+- Documents changed: [CMP-068] to [CMP-071] (new), [CMP-001], [CMP-002], [CMP-023], [CMP-057], [FND-007], [FND-008], [PAT-001].
+
 ## Open decisions
 
 None. A new open item is added here with the document that needs it.
@@ -985,6 +1001,10 @@ None. A new open item is added here with the document that needs it.
 [CMP-065]: ../10-components/CMP-065-guided-tip.md
 [CMP-066]: ../10-components/CMP-066-document-viewer.md
 [CMP-067]: ../10-components/CMP-067-count-badge.md
+[CMP-068]: ../10-components/CMP-068-split-button.md
+[CMP-069]: ../10-components/CMP-069-edit-in-place.md
+[CMP-070]: ../10-components/CMP-070-treemap.md
+[CMP-071]: ../10-components/CMP-071-event-calendar.md
 [CON-001]: ../02-contribution/CON-001-contribution-model.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [CON-003]: ../02-contribution/CON-003-definition-of-done.md
