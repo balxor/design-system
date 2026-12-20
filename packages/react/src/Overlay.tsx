@@ -270,11 +270,13 @@ export interface PopoverProps {
   kind?: ButtonKind;
   size?: ControlSize;
   align?: 'start' | 'end';
+  /** Shows only the trigger's icon. The label becomes its accessible name and tooltip. */
+  hideLabel?: boolean;
   /** Content or controls, such as a filter form. */
   children: ReactNode | ((close: () => void) => ReactNode);
 }
 
-export function Popover({ label, icon, kind = 'ghost', size = 'md', align = 'start', children }: PopoverProps) {
+export function Popover({ label, icon, kind = 'ghost', size = 'md', align = 'start', hideLabel = false, children }: PopoverProps) {
   const id = useDtId('popover');
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -289,7 +291,7 @@ export function Popover({ label, icon, kind = 'ghost', size = 'md', align = 'sta
   }, [open]);
   return (
     <span className="dt--popover-anchor" onKeyDown={(e) => e.key === 'Escape' && open && (e.stopPropagation(), close(true))}>
-      <Button ref={button} kind={kind} size={size} icon={icon ?? ChevronDown} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+      <Button ref={button} kind={kind} size={size} icon={icon ?? ChevronDown} hideLabel={hideLabel} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
         {label}
       </Button>
       {open && (

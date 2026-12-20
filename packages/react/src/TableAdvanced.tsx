@@ -355,7 +355,7 @@ export function DataTableAdvanced<Row extends { id: string }>({
             )}
             {toolbar}
             {settings && (
-              <Popover label="Columns" icon={Columns3} align="end" size={size}>
+              <Popover label="Columns" icon={Columns3} align="end" size={size} hideLabel>
                 {reorderColumns || pinColumns ? (
                   <ColumnSettings layout={layout} headers={headers} canHide={columnSettings} canMove={reorderColumns} canPin={pinColumns} onChange={arrange} />
                 ) : (
