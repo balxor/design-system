@@ -1,11 +1,11 @@
 ---
 id: CMP-063
 title: Sankey chart
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.39.0, CON-003@1.10.4, QA-001@1.6.1]
+depends_on: [CMP-001@2.40.0, CON-003@1.10.4, QA-001@1.6.1]
 related: [CMP-017, CMP-036, CMP-048, CMP-049, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, FND-008, GOV-004, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-017, CMP-036, CMP-048, CMP-049, CON-002, CON-004, DOC-004, FND-003
 
 A Sankey chart shows how an amount divides and joins on its way from sources to destinations, such as the traffic between network zones. The thickness of a flow shows its value. The connections themselves, without amounts, are shown by the service map ([CMP-048]) and the network topology ([CMP-049]).
 
-Lifecycle status: Preview candidate ([CON-002]), since [GOV-004] [DEC-072]. The React component is exported from `@balxor/react/labs` ([REL-001]) and used in the Detection rules pilot ([DEC-072]). The inventory in [CMP-001] tracks the status.
+Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-073]. The React component is exported with the `preview_` prefix ([REL-001]), tested in the Detection rules pilot ([DEC-072]). The inventory in [CMP-001] tracks the status.
 
 ## Anatomy
 
@@ -88,6 +88,7 @@ Keyboard:
 [CMP-049]: CMP-049-network-topology.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [DEC-072]: ../01-governance/GOV-004-decision-log.md#dec-072-ten-components-for-rules-people-places-and-guidance
+[DEC-073]: ../01-governance/GOV-004-decision-log.md#dec-073-the-components-for-rules-people-places-and-guidance-move-to-preview
 [FND-003]: ../03-foundations/FND-003-themes.md
 [FND-008]: ../03-foundations/FND-008-data-visualization.md
 [GOV-004]: ../01-governance/GOV-004-decision-log.md

@@ -3,27 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { preview_SideNav as SideNav, preview_Tabs as Tabs } from './index';
-import {
-  Avatar,
-  AvatarGroup,
-  ConditionBuilder,
-  countIncomplete,
-  CountBadge,
-  DateTimePicker,
-  describeConditions,
-  DocumentViewer,
-  GeoMap,
-  GuidedTip,
-  Person,
-  SankeyChart,
-  SetupChecklist,
-  TimePicker,
-  Toolbar,
-  type ConditionField,
-  type ConditionGroup,
-  type ToolbarItem,
-  type ViewerFile,
-} from './labs';
+import { preview_Avatar as Avatar, preview_AvatarGroup as AvatarGroup, preview_ConditionBuilder as ConditionBuilder, preview_countIncomplete as countIncomplete, preview_CountBadge as CountBadge, preview_DateTimePicker as DateTimePicker, preview_describeConditions as describeConditions, preview_DocumentViewer as DocumentViewer, preview_GeoMap as GeoMap, preview_GuidedTip as GuidedTip, preview_Person as Person, preview_SankeyChart as SankeyChart, preview_SetupChecklist as SetupChecklist, preview_TimePicker as TimePicker, preview_Toolbar as Toolbar, type ConditionField, type ConditionGroup, type ToolbarItem, type ViewerFile } from './index';
 import { expectNoAxeViolations } from './test-utils';
 
 describe('CMP-058 Condition builder', () => {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ConditionBuilder, type ConditionField, type ConditionGroup } from '../labs';
+import { preview_ConditionBuilder as ConditionBuilder, type ConditionField, type ConditionGroup } from '../index';
 
 // CMP-058 Condition builder (Labs). All data is sample data.
 const FIELDS: ConditionField[] = [
@@ -27,7 +27,7 @@ const VALUE: ConditionGroup = {
 };
 
 const meta = {
-  title: 'Labs/Condition builder',
+  title: 'Preview/Condition builder',
   component: ConditionBuilder,
   args: { label: 'Create an alert when', fields: FIELDS, value: VALUE, onChange: () => {} },
   argTypes: { fields: { control: 'object' }, value: { control: 'object' } },

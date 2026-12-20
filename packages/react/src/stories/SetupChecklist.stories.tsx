@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_Button as Button } from '../index';
-import { SetupChecklist, type SetupStep } from '../labs';
+import { preview_SetupChecklist as SetupChecklist, type SetupStep } from '../index';
 
 // CMP-064 Setup checklist (Labs)
 const STEPS: SetupStep[] = [
@@ -13,7 +13,7 @@ const STEPS: SetupStep[] = [
 ];
 
 const meta = {
-  title: 'Labs/Setup checklist',
+  title: 'Preview/Setup checklist',
   component: SetupChecklist,
   args: { title: 'Set up threat detection', description: 'Alerts start when the first rule is active.', steps: STEPS, onDismiss: () => {} },
   argTypes: { steps: { control: false }, description: { control: 'text' }, completeText: { control: 'text' } },

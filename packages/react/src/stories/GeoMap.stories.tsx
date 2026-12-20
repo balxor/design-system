@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { GeoMap, type MapLocation } from '../labs';
+import { preview_GeoMap as GeoMap, type MapLocation } from '../index';
 
 // CMP-062 Geographic map (Labs). All data is sample data.
 const SOURCES: MapLocation[] = [
@@ -24,7 +24,7 @@ const SITES: MapLocation[] = [
 ];
 
 const meta = {
-  title: 'Labs/Geographic map',
+  title: 'Preview/Geographic map',
   component: GeoMap,
   args: {
     title: 'Blocked connections by country, last 24 hours (sample)',

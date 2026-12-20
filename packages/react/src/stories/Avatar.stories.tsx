@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Avatar, AvatarGroup, Person } from '../labs';
+import { preview_Avatar as Avatar, preview_AvatarGroup as AvatarGroup, preview_Person as Person } from '../index';
 
 // CMP-060 Avatar and person (Labs). All names are sample names.
 const PEOPLE = [
@@ -12,7 +12,7 @@ const PEOPLE = [
 const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16 } as const;
 
 const meta = {
-  title: 'Labs/Avatar and person',
+  title: 'Preview/Avatar and person',
   component: Person,
   args: { name: 'Rina Hartono (sample)', detail: 'Analyst, shift A', size: 'md' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, detail: { control: 'text' } },

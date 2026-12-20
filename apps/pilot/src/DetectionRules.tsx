@@ -13,7 +13,7 @@ import {
   preview_Tabs as Tabs,
   type DataTableHeader,
 } from '@balxor/react';
-import { AvatarGroup, ConditionBuilder, countIncomplete, DateTimePicker, DocumentViewer, GeoMap, GuidedTip, Person, SankeyChart, SetupChecklist, Toolbar } from '@balxor/react/labs';
+import { preview_AvatarGroup as AvatarGroup, preview_ConditionBuilder as ConditionBuilder, preview_countIncomplete as countIncomplete, preview_DateTimePicker as DateTimePicker, preview_DocumentViewer as DocumentViewer, preview_GeoMap as GeoMap, preview_GuidedTip as GuidedTip, preview_Person as Person, preview_SankeyChart as SankeyChart, preview_SetupChecklist as SetupChecklist, preview_Toolbar as Toolbar } from '@balxor/react';
 import { CONDITIONS, FIELDS, FILES, FLOWS, RULES, SOURCES, ZONES, type Rule } from './rules-data';
 
 // Pilot: Detection rules, with the components CMP-058 to CMP-067 (GOV-004 DEC-072). All data is sample data.

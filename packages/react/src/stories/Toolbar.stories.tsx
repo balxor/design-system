@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Download, Eye, Pencil, Plus, RefreshCw, Trash2 } from '@balxor/icons';
-import { Toolbar, type ToolbarItem } from '../labs';
+import { preview_Toolbar as Toolbar, type ToolbarItem } from '../index';
 
 // CMP-061 Toolbar (Labs)
 const noop = () => {};
@@ -14,7 +14,7 @@ const ITEMS: ToolbarItem[] = [
 ];
 
 const meta = {
-  title: 'Labs/Toolbar',
+  title: 'Preview/Toolbar',
   component: Toolbar,
   args: { label: 'Actions for the rules', items: ITEMS, size: 'md' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, items: { control: false } },

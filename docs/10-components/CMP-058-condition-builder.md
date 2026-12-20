@@ -1,11 +1,11 @@
 ---
 id: CMP-058
 title: Condition builder
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.39.0, CON-003@1.10.4, QA-001@1.6.1]
+depends_on: [CMP-001@2.40.0, CON-003@1.10.4, QA-001@1.6.1]
 related: [CMP-002, CMP-004, CMP-005, CMP-029, CMP-045, CON-002, CON-004, DOC-004, FND-003, FND-004, FND-005, GOV-004, PAT-006, PAT-007, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-002, CMP-004, CMP-005, CMP-029, CMP-045, CON-002, CON-004, DOC-004
 
 A condition builder lets a user define when something happens, such as when an alert is created, without writing a query. Each condition has a field, an operator and a value. A user who knows the query language uses the query editor ([CMP-045]), and a quick filter on one page follows [PAT-007].
 
-Lifecycle status: Preview candidate ([CON-002]), since [GOV-004] [DEC-072]. The React component is exported from `@balxor/react/labs` ([REL-001]) and used in the Detection rules pilot ([DEC-072]). The inventory in [CMP-001] tracks the status.
+Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-073]. The React component is exported with the `preview_` prefix ([REL-001]), tested in the Detection rules pilot ([DEC-072]). The inventory in [CMP-001] tracks the status.
 
 ## Anatomy
 
@@ -96,6 +96,7 @@ Keyboard:
 [CMP-045]: CMP-045-query-editor.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [DEC-072]: ../01-governance/GOV-004-decision-log.md#dec-072-ten-components-for-rules-people-places-and-guidance
+[DEC-073]: ../01-governance/GOV-004-decision-log.md#dec-073-the-components-for-rules-people-places-and-guidance-move-to-preview
 [FND-003]: ../03-foundations/FND-003-themes.md
 [GOV-004]: ../01-governance/GOV-004-decision-log.md
 [PAT-006]: ../09-patterns/PAT-006-forms.md

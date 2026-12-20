@@ -43,4 +43,14 @@ export { EmptyState as preview_EmptyState, ErrorPage as preview_ErrorPage, type 
 export { BottomDrawer as preview_BottomDrawer, type BottomDrawerProps } from './Drawer'; // CMP-055
 export { EventTimeline as preview_EventTimeline, type EventTimelineProps, type TimelineEvent } from './EventTimeline'; // CMP-056
 export { Schedule as preview_Schedule, type ScheduleProps, type ScheduleTask, type ScheduleStatus } from './Schedule'; // CMP-057
+export { ConditionBuilder as preview_ConditionBuilder, countIncomplete as preview_countIncomplete, describeConditions as preview_describeConditions, type ConditionBuilderProps, type ConditionField, type ConditionOperator, type Condition, type ConditionGroup } from './Conditions'; // CMP-058
+export { TimePicker as preview_TimePicker, DateTimePicker as preview_DateTimePicker, type TimePickerProps, type DateTimePickerProps } from './TimeEntry'; // CMP-059
+export { Avatar as preview_Avatar, Person as preview_Person, AvatarGroup as preview_AvatarGroup, type AvatarProps, type AvatarSize, type PersonProps, type AvatarGroupProps } from './People'; // CMP-060
+export { Toolbar as preview_Toolbar, type ToolbarProps, type ToolbarItem } from './Toolbar'; // CMP-061
+export { GeoMap as preview_GeoMap, type GeoMapProps, type MapLocation, type LocationStatus } from './GeoMap'; // CMP-062
+export { SankeyChart as preview_SankeyChart, type SankeyChartProps, type SankeyNode, type SankeyFlow } from './Sankey'; // CMP-063
+export { SetupChecklist as preview_SetupChecklist, type SetupChecklistProps, type SetupStep } from './Onboarding'; // CMP-064
+export { GuidedTip as preview_GuidedTip, type GuidedTipProps, type GuidedTipStep } from './Onboarding'; // CMP-065
+export { DocumentViewer as preview_DocumentViewer, type DocumentViewerProps, type ViewerFile } from './DocumentViewer'; // CMP-066
+export { CountBadge as preview_CountBadge, type CountBadgeProps } from './CountBadge'; // CMP-067
 export type { ControlSize } from './util';

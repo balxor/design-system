@@ -1,7 +1,7 @@
 ---
 id: CMP-001
 title: Component inventory
-version: 2.39.0
+version: 2.40.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
@@ -75,20 +75,20 @@ This document lists the core components of DTrust, their lifecycle status and th
 | [CMP-055](CMP-055-bottom-drawer.md) | Bottom drawer | Overlays | sm, md, lg | None | Preview | Done | React |
 | [CMP-056](CMP-056-event-timeline.md) | Event timeline | Data display | One size | None | Preview | Done | React |
 | [CMP-057](CMP-057-gantt-schedule.md) | Gantt schedule | Data display | One size | None | Preview | Done | React |
-| [CMP-058](CMP-058-condition-builder.md) | Condition builder | Inputs | sm | None | Preview candidate | Done | React, in Labs |
-| [CMP-059](CMP-059-time-picker.md) | Time picker | Inputs | sm, md, lg | None | Preview candidate | Done | React, in Labs |
-| [CMP-060](CMP-060-avatar-and-person.md) | Avatar and person | Data display | sm, md, lg | None | Preview candidate | Done | React, in Labs |
-| [CMP-061](CMP-061-toolbar.md) | Toolbar | Actions | sm, md, lg | None | Preview candidate | Done | React, in Labs |
-| [CMP-062](CMP-062-geographic-map.md) | Geographic map | Data display | One size | None | Preview candidate | Done | React, in Labs |
-| [CMP-063](CMP-063-sankey-chart.md) | Sankey chart | Data display | One size | None | Preview candidate | Done | React, in Labs |
-| [CMP-064](CMP-064-setup-checklist.md) | Setup checklist | Feedback | One size | None | Preview candidate | Done | React, in Labs |
-| [CMP-065](CMP-065-guided-tip.md) | Guided tip | Feedback | One size | None | Preview candidate | Done | React, in Labs |
-| [CMP-066](CMP-066-document-viewer.md) | Document viewer | Data display | One size | None | Preview candidate | Done | React, in Labs |
-| [CMP-067](CMP-067-count-badge.md) | Count badge | Data display | One size | None | Preview candidate | Done | React, in Labs |
+| [CMP-058](CMP-058-condition-builder.md) | Condition builder | Inputs | sm | None | Preview | Done | React |
+| [CMP-059](CMP-059-time-picker.md) | Time picker | Inputs | sm, md, lg | None | Preview | Done | React |
+| [CMP-060](CMP-060-avatar-and-person.md) | Avatar and person | Data display | sm, md, lg | None | Preview | Done | React |
+| [CMP-061](CMP-061-toolbar.md) | Toolbar | Actions | sm, md, lg | None | Preview | Done | React |
+| [CMP-062](CMP-062-geographic-map.md) | Geographic map | Data display | One size | None | Preview | Done | React |
+| [CMP-063](CMP-063-sankey-chart.md) | Sankey chart | Data display | One size | None | Preview | Done | React |
+| [CMP-064](CMP-064-setup-checklist.md) | Setup checklist | Feedback | One size | None | Preview | Done | React |
+| [CMP-065](CMP-065-guided-tip.md) | Guided tip | Feedback | One size | None | Preview | Done | React |
+| [CMP-066](CMP-066-document-viewer.md) | Document viewer | Data display | One size | None | Preview | Done | React |
+| [CMP-067](CMP-067-count-badge.md) | Count badge | Data display | One size | None | Preview | Done | React |
 
 Every component starts at Draft ([CON-002]). It becomes a Preview candidate when its contributors decide that it meets the definition in [CON-002]: partially complete, with measurable results, named stakeholder teams and a stated business value. It moves to Preview only through the exit gate in [CON-002], which the core team decides, and to Stable only when it meets every item in [CON-003].
 
-56 components are in Preview. The ten components [CMP-058] to [CMP-067] are Preview candidates ([GOV-004], [DEC-072]) and are exported from `@balxor/react/labs`. The components and the variants added later reached Preview in eight steps, each recorded in [GOV-004]:
+All 66 components are in Preview. Labs holds no component, and `@balxor/react/labs` exports nothing. The components and the variants added later reached Preview in nine steps, each recorded in [GOV-004]:
 
 | Decision | Date | Components | Tested in |
 |---|---|---|---|
@@ -100,6 +100,7 @@ Every component starts at Draft ([CON-002]). It becomes a Preview candidate when
 | [DEC-064] | 2026-12-20 | The dropdown ([CMP-005]), loading for a region or a page ([CMP-016]), selectable and operational tag ([CMP-018]), clickable, selectable and expandable tile ([CMP-019]) and context menu ([CMP-023]) variants | Storybook; not used in a pilot yet |
 | [DEC-068] | 2026-12-20 | Additions to tabs ([CMP-010]), data table ([CMP-017]), menu ([CMP-023]), date picker ([CMP-028]), tree view ([CMP-035]), chart ([CMP-036]) and slider ([CMP-051]) | Storybook; not used in a pilot yet |
 | [DEC-066] | 2026-12-20 | [CMP-052] to [CMP-057] | Maintenance schedule pilot ([DEC-065]) |
+| [DEC-073] | 2026-12-20 | [CMP-058] to [CMP-067] | Detection rules pilot ([DEC-072]) |
 
 For every decision:
 
@@ -109,7 +110,7 @@ For every decision:
 
 In Preview, the React components are exported with the `preview_` prefix, for example `import { preview_DataTable as DataTable } from '@balxor/react'` ([REL-001]). Their API can change in a minor version.
 
-Each component has a default story and a playground story in the React Storybook ([ENG-001]), and visual regression baselines for every story ([QA-002]). The design lead reviewed each component in Storybook and tested it with a keyboard and the NVDA screen reader before its decision ([DEC-024] to [DEC-027] and [DEC-030] for the first 15; [DEC-042], [DEC-044], [DEC-046], [DEC-059], [DEC-064], [DEC-066] and [DEC-069] for the others). Stable also needs the full screen reader sign-off in [QA-001] and three months in Preview, counted from the date of each decision ([CON-002]).
+Each component has a default story and a playground story in the React Storybook ([ENG-001]), and visual regression baselines for every story ([QA-002]). The design lead reviewed each component in Storybook and tested it with a keyboard and the NVDA screen reader before its decision ([DEC-024] to [DEC-027] and [DEC-030] for the first 15; [DEC-042], [DEC-044], [DEC-046], [DEC-059], [DEC-064], [DEC-066], [DEC-069] and [DEC-073] for the others). Stable also needs the full screen reader sign-off in [QA-001] and three months in Preview, counted from the date of each decision ([CON-002]).
 
 ## What each specification contains
 
@@ -207,11 +208,11 @@ A new component follows the asset lifecycle in [CON-002] and starts in Labs ([CO
 [DEC-068]: ../01-governance/GOV-004-decision-log.md#dec-068-ten-features-added-to-components-in-preview
 [DEC-069]: ../01-governance/GOV-004-decision-log.md#dec-069-version-050
 [DEC-072]: ../01-governance/GOV-004-decision-log.md#dec-072-ten-components-for-rules-people-places-and-guidance
+[DEC-073]: ../01-governance/GOV-004-decision-log.md#dec-073-the-components-for-rules-people-places-and-guidance-move-to-preview
 [DOC-004]: ../07-documentation/DOC-004-writing-standard.md
 [ENG-001]: ../05-engineering/ENG-001-design-to-code-workflow.md
 [FND-001]: ../03-foundations/FND-001-token-architecture.md
 [FND-004]: ../03-foundations/FND-004-spacing-and-layout.md
-[GOV-004]: ../01-governance/GOV-004-decision-log.md
 [PAT-001]: ../09-patterns/PAT-001-page-templates.md
 [PAT-011]: ../09-patterns/PAT-011-overflow-content.md
 [QA-001]: ../04-quality/QA-001-accessibility-standard.md

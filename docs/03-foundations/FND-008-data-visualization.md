@@ -1,7 +1,7 @@
 ---
 id: FND-008
 title: Data visualization
-version: 1.6.0
+version: 1.6.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
@@ -108,7 +108,7 @@ Dashboards use the dashboard landing template ([PAT-001]). Their panels are widg
 
 ## Code
 
-The DTrust chart component ([CMP-036]) applies this guidance and draws with the tokens above ([DEC-038]). It covers line, step, area, stacked area, bar, stacked bar, histogram, combination, scatter plot and box plot ([DEC-048], [DEC-068]). Sparklines, meters, donut charts and heatmaps have their own components ([CMP-039] to [CMP-042]). The geographic map and the Sankey chart are Preview candidates ([CMP-062], [CMP-063]). Bubble charts and bullet charts have no component. A product that needs one requests it under [GOV-003] and draws it with the tokens above, in the order given, until the component exists.
+The DTrust chart component ([CMP-036]) applies this guidance and draws with the tokens above ([DEC-038]). It covers line, step, area, stacked area, bar, stacked bar, histogram, combination, scatter plot and box plot ([DEC-048], [DEC-068]). Sparklines, meters, donut charts and heatmaps have their own components ([CMP-039] to [CMP-042]). The geographic map and the Sankey chart are also components of their own ([CMP-062], [CMP-063]). Bubble charts and bullet charts have no component. A product that needs one requests it under [GOV-003] and draws it with the tokens above, in the order given, until the component exists.
 
 <!-- link targets: written by scripts/doctrace.py links -->
 

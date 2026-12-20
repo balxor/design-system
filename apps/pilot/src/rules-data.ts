@@ -1,4 +1,4 @@
-import type { ConditionField, ConditionGroup, MapLocation, SankeyFlow, SankeyNode, ViewerFile } from '@balxor/react/labs';
+import type { ConditionField, ConditionGroup, MapLocation, SankeyFlow, SankeyNode, ViewerFile } from '@balxor/react';
 
 // Sample data for the Detection rules pilot.
 

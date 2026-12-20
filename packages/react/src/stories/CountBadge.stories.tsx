@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bell, ListChecks, ShieldAlert } from '@balxor/icons';
 import { preview_SideNav as SideNav, preview_Tabs as Tabs } from '../index';
-import { CountBadge } from '../labs';
+import { preview_CountBadge as CountBadge } from '../index';
 
 // CMP-067 Count badge (Labs)
 const row = { display: 'flex', alignItems: 'center', gap: 16 } as const;
 
 const meta = {
-  title: 'Labs/Count badge',
+  title: 'Preview/Count badge',
   component: CountBadge,
   args: { count: 12, label: 'open alerts', kind: 'neutral' },
   argTypes: { kind: { control: 'inline-radio', options: ['neutral', 'alert'] } },

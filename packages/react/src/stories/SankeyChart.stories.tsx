@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SankeyChart } from '../labs';
+import { preview_SankeyChart as SankeyChart } from '../index';
 
 // CMP-063 Sankey chart (Labs). All data is sample data.
 const meta = {
-  title: 'Labs/Sankey chart',
+  title: 'Preview/Sankey chart',
   component: SankeyChart,
   args: {
     title: 'Traffic between network zones, last 24 hours (sample)',

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DateTimePicker, TimePicker } from '../labs';
+import { preview_DateTimePicker as DateTimePicker, preview_TimePicker as TimePicker } from '../index';
 
 // CMP-059 Time picker (Labs)
 const meta = {
-  title: 'Labs/Time picker',
+  title: 'Preview/Time picker',
   component: TimePicker,
   args: { label: 'Start time', defaultValue: '14:30' },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, locale: { control: 'select', options: [undefined, 'en-US', 'id-ID', 'de-DE', 'ja-JP'] } },

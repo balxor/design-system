@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DocumentViewer, type ViewerFile } from '../labs';
+import { preview_DocumentViewer as DocumentViewer, type ViewerFile } from '../index';
 
 // CMP-066 Document viewer (Labs). All files are sample files.
 const DRAWING = `data:image/svg+xml,${encodeURIComponent(
@@ -19,7 +19,7 @@ const FILES: ViewerFile[] = [
 ];
 
 const meta = {
-  title: 'Labs/Document viewer',
+  title: 'Preview/Document viewer',
   component: DocumentViewer,
   args: { label: 'Attachments of incident 1042', files: FILES },
   argTypes: { files: { control: false } },

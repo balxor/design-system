@@ -1,11 +1,11 @@
 ---
 id: CMP-067
 title: Count badge
-version: 1.0.0
+version: 1.0.1
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.39.0, CON-003@1.10.4, QA-001@1.6.1]
+depends_on: [CMP-001@2.40.0, CON-003@1.10.4, QA-001@1.6.1]
 related: [CMP-010, CMP-014, CMP-015, CMP-018, CMP-027, CON-002, CON-004, DOC-004, FND-002, FND-003, FND-004, FND-005, GOV-004, PAT-009, QA-002, REL-001]
 ---
 
@@ -15,7 +15,7 @@ related: [CMP-010, CMP-014, CMP-015, CMP-018, CMP-027, CON-002, CON-004, DOC-004
 
 A count badge shows how many items a place holds, such as the open alerts behind a tab or a navigation link. A word as a label is a tag ([CMP-018]), and a state is a status indicator ([CMP-027]).
 
-Lifecycle status: Preview candidate ([CON-002]), since [GOV-004] [DEC-072]. The React component is exported from `@balxor/react/labs` ([REL-001]) and used in the Detection rules pilot ([DEC-072]). The inventory in [CMP-001] tracks the status.
+Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-073]. The React component is exported with the `preview_` prefix ([REL-001]), tested in the Detection rules pilot ([DEC-072]). The inventory in [CMP-001] tracks the status.
 
 ## Anatomy
 
@@ -81,6 +81,7 @@ Keyboard:
 [CMP-027]: CMP-027-status-indicator.md
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [DEC-072]: ../01-governance/GOV-004-decision-log.md#dec-072-ten-components-for-rules-people-places-and-guidance
+[DEC-073]: ../01-governance/GOV-004-decision-log.md#dec-073-the-components-for-rules-people-places-and-guidance-move-to-preview
 [FND-003]: ../03-foundations/FND-003-themes.md
 [GOV-004]: ../01-governance/GOV-004-decision-log.md
 [PAT-009]: ../09-patterns/PAT-009-notifications.md

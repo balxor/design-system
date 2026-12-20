@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { preview_Button as Button, preview_Search as Search } from '../index';
-import { GuidedTip } from '../labs';
+import { preview_GuidedTip as GuidedTip } from '../index';
 
 // CMP-065 Guided tip (Labs)
 const meta = {
-  title: 'Labs/Guided tip',
+  title: 'Preview/Guided tip',
   component: GuidedTip,
   args: {
     open: true,
