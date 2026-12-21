@@ -1,12 +1,12 @@
 ---
 id: FND-003
 title: Themes
-version: 1.6.0
+version: 1.7.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-20
-depends_on: [FND-001@1.5.1, FND-002@1.8.0]
-related: [ENG-002, GOV-002, GOV-004, PAT-001, QA-001, QA-002]
+last_reviewed: 2026-12-21
+depends_on: [FND-001@1.5.2, FND-002@2.0.0]
+related: [CMP-014, ENG-002, GOV-002, GOV-004, PAT-001, QA-001, QA-002]
 ---
 
 # Themes
@@ -17,35 +17,51 @@ A theme is a complete set of values for the semantic and component color tokens,
 
 | Theme | Key | Type | `background` | `layer-01` | `layer-02` | `layer-03` |
 |---|---|---|---|---|---|---|
-| White | `white` | Light | white | gray-10 | white | gray-10 |
-| Gray 10 | `g10` | Light | gray-10 | white | gray-10 | white |
-| Gray 90 | `g90` | Dark | gray-90 | gray-80 | gray-70 | gray-60 |
-| Gray 100 | `g100` | Dark | gray-100 | gray-90 | gray-80 | gray-70 |
+| White | `white` | Light | white | neutral-10 | white | neutral-10 |
+| Gray 10 | `g10` | Light | neutral-10 | white | neutral-10 | white |
+| Gray 90 | `g90` | Dark | neutral-90 | neutral-80 | neutral-70 | neutral-60 |
+| Gray 100 | `g100` | Dark | neutral-100 | neutral-90 | neutral-80 | neutral-70 |
 
-White is the default theme.
+White is the default theme. The theme names refer to the grade of the page background on the neutral ramp ([FND-002]).
 
-Three Gray 90 values were changed so that every contrast pairing in [FND-002] passes ([GOV-004], [DEC-014]):
+## Brand colors per theme
 
-| Token | First value | DTrust value | Pairing it fixes |
-|---|---|---|---|
-| `link-primary` | blue-40 | blue-30 | Links on `layer-02`: 3.32:1 to 4.59:1 |
-| `link-primary-hover` | blue-30 | blue-20 | Keeps the hover state one grade lighter than the link |
-| `border-strong-03` | gray-30 | gray-20 | Borders on `layer-03`: 2.94:1 to 3.81:1 |
+| Role | Tokens | Light themes | Gray 90 | Gray 100 |
+|---|---|---|---|---|
+| Interactive, focus | `interactive`, `border-interactive`, `focus` | purple-70 | purple-30 | purple-40 |
+| Primary button | `button-primary`, `-hover`, `-active` | purple-70, purple-80, purple-90 | purple-60, purple-60-hover, purple-80 | purple-60, purple-60-hover, purple-80 |
+| Secondary button | `button-secondary` | neutral-80 | neutral-60 | neutral-60 |
+| Link | `link-primary`, `link-primary-hover` | purple-60, purple-70 | purple-20, purple-10 | purple-30, purple-20 |
+| Visited link | `link-visited` | magenta-70 | magenta-20 | magenta-30 |
+| Selected item | `highlight` | purple-20 | purple-90 | purple-90 |
+| Brand background | `background-brand` | purple-70 | purple-60 | purple-60 |
+| Brand accent | `background-brand-accent`, `text-on-brand-accent` | gold-50, neutral-100 | gold-50, neutral-100 | gold-50, neutral-100 |
+
+The Gray 90 layers are lighter than those of Gray 100, so some Gray 90 text and interactive values are one or two grades lighter than in Gray 100. With these values every contrast pairing in [FND-002] passes ([GOV-004], [DEC-079]):
+
+| Token | Gray 90 value | Pairing it meets |
+|---|---|---|
+| `text-primary` | white | Text on `layer-03` (neutral-60): 4.59:1 |
+| `text-secondary`, `text-helper` | neutral-20 | Text on `layer-02` (neutral-70): 5.24:1 |
+| `text-error` | red-20 | Text on `layer-02`: 5.07:1 |
+| `link-primary` | purple-20 | Links on `layer-02`: 4.95:1 |
+| `focus` | purple-30 | Focus on `layer-02`: 3.67:1 |
+| `support-info` | blue-40 | Status icons on `layer-01` (neutral-80): 4.02:1 |
 
 ## Value ranges
 
 | Type | Enabled interface colors | Text and icons |
 |---|---|---|
-| Light | white to gray-20 | gray-100 to gray-60 |
-| Dark | gray-100 to gray-70 | white to gray-50 |
+| Light | white to neutral-20 | neutral-100 to neutral-70 |
+| Dark | neutral-100 to neutral-60 | white to neutral-30 |
 
 ## Zoning and inline theming
 
-- Neutral gray shifts separate zones of a page, such as a side panel from the main content.
-- Light themes avoid mid-tone grays for surfaces.
+- Shifts on the neutral ramp separate zones of a page, such as a side panel from the main content.
+- Light themes avoid mid-tone neutrals for surfaces.
 - Dark themes do not use a surface darker than the page background, except for high-contrast elements.
 - High-contrast elements such as tooltips use the `-inverse` tokens.
-- A region can use a different theme from the page. For example, a dark header on a White theme page. In code, the attribute `data-dt-theme="g100"` on an element sets the theme for its subtree; White applies when no attribute is set.
+- A region can use a different theme from the page. For example, the product header uses Gray 100 on a White theme page ([CMP-014]). In code, the attribute `data-dt-theme="g100"` on an element sets the theme for its subtree; White applies when no attribute is set.
 
 ## Theme selection in products
 
@@ -77,7 +93,8 @@ Visual regression tests run in the themes listed in [QA-002]. Contrast pairings 
 
 <!-- link targets: written by scripts/doctrace.py links -->
 
-[DEC-014]: ../01-governance/GOV-004-decision-log.md#dec-014-gray-90-contrast-fixes
+[CMP-014]: ../10-components/CMP-014-ui-shell.md
+[DEC-079]: ../01-governance/GOV-004-decision-log.md#dec-079-dtrust-brand-palette
 [ENG-002]: ../05-engineering/ENG-002-package-architecture.md
 [FND-001]: FND-001-token-architecture.md
 [FND-002]: FND-002-color-tokens.md

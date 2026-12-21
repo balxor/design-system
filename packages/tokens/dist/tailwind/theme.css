@@ -25,6 +25,7 @@
   --color-background: var(--dt-background);
   --color-background-active: var(--dt-background-active);
   --color-background-brand: var(--dt-background-brand);
+  --color-background-brand-accent: var(--dt-background-brand-accent);
   --color-background-hover: var(--dt-background-hover);
   --color-background-inverse: var(--dt-background-inverse);
   --color-background-inverse-hover: var(--dt-background-inverse-hover);
@@ -122,6 +123,7 @@
   --color-text-helper: var(--dt-text-helper);
   --color-text-inverse: var(--dt-text-inverse);
   --color-text-on-color: var(--dt-text-on-color);
+  --color-text-on-brand-accent: var(--dt-text-on-brand-accent);
   --color-text-on-color-disabled: var(--dt-text-on-color-disabled);
   --color-text-placeholder: var(--dt-text-placeholder);
   --color-text-primary: var(--dt-text-primary);

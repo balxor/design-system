@@ -29,6 +29,7 @@ export declare const aiSkeletonElementBackground: 'var(--dt-ai-skeleton-element-
 export declare const background: 'var(--dt-background)';
 export declare const backgroundActive: 'var(--dt-background-active)';
 export declare const backgroundBrand: 'var(--dt-background-brand)';
+export declare const backgroundBrandAccent: 'var(--dt-background-brand-accent)';
 export declare const backgroundHover: 'var(--dt-background-hover)';
 export declare const backgroundInverse: 'var(--dt-background-inverse)';
 export declare const backgroundInverseHover: 'var(--dt-background-inverse-hover)';
@@ -126,6 +127,7 @@ export declare const textError: 'var(--dt-text-error)';
 export declare const textHelper: 'var(--dt-text-helper)';
 export declare const textInverse: 'var(--dt-text-inverse)';
 export declare const textOnColor: 'var(--dt-text-on-color)';
+export declare const textOnBrandAccent: 'var(--dt-text-on-brand-accent)';
 export declare const textOnColorDisabled: 'var(--dt-text-on-color-disabled)';
 export declare const textPlaceholder: 'var(--dt-text-placeholder)';
 export declare const textPrimary: 'var(--dt-text-primary)';
@@ -354,6 +356,7 @@ export interface ThemeColors {
   background: string;
   backgroundActive: string;
   backgroundBrand: string;
+  backgroundBrandAccent: string;
   backgroundHover: string;
   backgroundInverse: string;
   backgroundInverseHover: string;
@@ -451,6 +454,7 @@ export interface ThemeColors {
   textHelper: string;
   textInverse: string;
   textOnColor: string;
+  textOnBrandAccent: string;
   textOnColorDisabled: string;
   textPlaceholder: string;
   textPrimary: string;

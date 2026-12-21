@@ -1,10 +1,10 @@
 ---
 id: FND-001
 title: Token architecture
-version: 1.5.1
+version: 1.5.2
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-21
 depends_on: [DS-002@1.2.1, GOV-002@1.1.1]
 related: [CMP-001, DOC-003, ENG-001, ENG-002, FND-002, FND-003, FND-004, FND-005, FND-006, GOV-004, QA-001, REL-001, REL-004]
 ---
@@ -21,11 +21,11 @@ DTrust uses three tiers: the palette, role-based tokens and component tokens.
 
 | Tier | Purpose | Example name | Who may use it | Changes per theme |
 |---|---|---|---|---|
-| 1. Primitive | The raw scale: palette grades, the spacing scale, the type scale, durations and easing curves | `blue-60`, `gray-10` | Only token definitions. Never components or products. | No |
+| 1. Primitive | The raw scale: palette grades, the spacing scale, the type scale, durations and easing curves | `purple-70`, `neutral-10` | Only token definitions. Never components or products. | No |
 | 2. Semantic | A role in the interface, mapped to a primitive per theme | `text-primary`, `layer-01`, `spacing-05` | Components, patterns, products | Color tokens yes; other categories no |
 | 3. Component | A value used by exactly one component, mapped to a semantic or primitive token | `button-primary-hover`, `tag-background-blue` | Only the owning component | Yes, through the tokens it maps to |
 
-The role of a semantic token never changes between themes. Only its value changes. For example, `text-secondary` is Gray 70 in the White theme and Gray 30 in the Gray 100 theme, and remains the secondary text color in both.
+The role of a semantic token never changes between themes. Only its value changes. For example, `text-secondary` is Neutral 70 in the White theme and Neutral 30 in the Gray 100 theme, and remains the secondary text color in both.
 
 Component tokens are not global. A component that uses another component's token is a defect.
 
@@ -70,7 +70,7 @@ Each file names the foundation document or component specification it implements
 
 | Output | Format | Example |
 |---|---|---|
-| Token source | W3C Design Tokens Community Group (DTCG) JSON. Primitives are grouped by hue; semantic tokens use their full name as the key. | `{"text-primary": {"$type": "color", "$value": "{gray.100}"}}` |
+| Token source | W3C Design Tokens Community Group (DTCG) JSON. Primitives are grouped by hue; semantic tokens use their full name as the key. | `{"text-primary": {"$type": "color", "$value": "{neutral.100}"}}` |
 | CSS | Custom properties with the `dt` prefix. A type token becomes five properties, one per font setting. | `var(--dt-text-primary)`, `var(--dt-body-01-font-size)` |
 | Sass | Variables. Color variables point to the CSS custom properties. | `$text-primary`, `$spacing-05` |
 | JavaScript and TypeScript | Named exports with type declarations, plus a `themes` object with the resolved colors of each theme | `textPrimary`, `themes.g100.textPrimary` |

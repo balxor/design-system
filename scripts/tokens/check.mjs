@@ -148,11 +148,15 @@ const expect = (doc, what, docValue, tokenValue) => {
 };
 const seen = new Set();
 
-// FND-002 brand ramp
+// FND-002 brand and neutral ramps
+const ramps = { neutral: 0, purple: 0, gold: 0 };
 for (const [name, value] of rows('FND-002')) {
-  const m = name.match(/^blue-(\d+)$/);
-  if (m) expect('FND-002', name, value.toLowerCase(), tok(`blue.${m[1]}`)?.$value);
+  const m = name.match(/^(neutral|purple|gold)-(\d+)$/);
+  if (!m) continue;
+  ramps[m[1]] += 1;
+  expect('FND-002', name, value.toLowerCase(), resolved.white[`${m[1]}.${m[2]}`]?.$value);
 }
+for (const [hue, n] of Object.entries(ramps)) if (n !== 10) fail(`FND-002: the ${hue} ramp table has ${n} grades, not 10`);
 // FND-003 theme table
 const ref = (cell) => (cell === 'white' ? '{white}' : `{${cell.replace(/-(\d+)$/, '.$1')}}`);
 for (const r of rows('FND-003')) {

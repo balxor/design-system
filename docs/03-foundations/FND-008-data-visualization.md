@@ -1,11 +1,11 @@
 ---
 id: FND-008
 title: Data visualization
-version: 1.6.2
+version: 1.7.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-20
-depends_on: [FND-001@1.5.1, FND-002@1.8.0, FND-003@1.6.0, FND-005@1.6.2, QA-001@1.6.1, QA-003@2.1.1]
+last_reviewed: 2026-12-21
+depends_on: [FND-001@1.5.2, FND-002@2.0.0, FND-003@1.7.0, FND-005@1.6.2, QA-001@1.7.0, QA-003@2.2.0]
 related: [CMP-017, CMP-019, CMP-022, CMP-036, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-062, CMP-063, CMP-070, ENG-002, FND-006, FND-007, GOV-003, GOV-004, PAT-001, PAT-004]
 ---
 
@@ -75,8 +75,8 @@ Each chart uses one way of applying color, chosen by the question it answers. Th
 | Use | Tokens | Rule |
 |---|---|---|
 | Single color | `data-viz-categorical-01` | The default. Position, length and shape carry the information. |
-| Highlight | One categorical token for the data that needs attention, `border-strong-01` gray for the rest | At most three highlight colors in one chart. |
-| Categorical | `data-viz-categorical-01` to `data-viz-categorical-14`, in this order | For categories with no order. The order puts different colors next to each other. Use the fewest categories the data allows and group small ones as Other. A series keeps the same color in every chart of a dashboard. |
+| Highlight | One categorical token for the data that needs attention, `border-strong-01` for the rest | At most three highlight colors in one chart. |
+| Categorical | `data-viz-categorical-01` to `data-viz-categorical-14`, in this order | For categories with no order. The order puts different colors next to each other. The first series are purple, teal and gold, so a chart with few series carries the brand colors. Use the fewest categories the data allows and group small ones as Other. A series keeps the same color in every chart of a dashboard. |
 | Sequential | `data-viz-sequential-01` to `data-viz-sequential-10` | For amounts. `01` is the smallest value in every theme: light blue in light themes, dark blue in dark themes, so larger values always have more contrast with the background. |
 | Diverging | `data-viz-diverging-01` to `data-viz-diverging-16` | For values above and below a central value, such as change against last period. Purple below, teal above, the same in every theme. |
 | Alert | `data-viz-alert-01` to `data-viz-alert-04` | For status only: error or danger, serious warning, warning, normal. |
@@ -88,7 +88,24 @@ Status color rules:
 - Red and green are never the only difference between two states. A label, an icon ([FND-007]) or a pattern comes with them ([QA-001]).
 - Strong color is not used in both the foreground and the background of a chart.
 
-Every categorical color reaches 3:1 against `background` and `layer-01` in every theme, with four exceptions in Gray 90 on `layer-01`, listed in `tokens/color/pairings.json` and in the [QA-001] exception register. `data-viz-alert-03`, the yellow, is below 3:1 on light backgrounds, so a yellow mark always has a text label or a dark outline in `border-strong-01`.
+Every categorical color reaches 3:1 against `background` and `layer-01` in every theme. Light and dark themes use different grades of the same hues: | Token | Light themes | Dark themes |
+|---|---|---|
+| `data-viz-categorical-01` | purple-70 | purple-40 |
+| `data-viz-categorical-02` | teal-60 | teal-40 |
+| `data-viz-categorical-03` | gold-70 | gold-50 |
+| `data-viz-categorical-04` | magenta-60 | magenta-40 |
+| `data-viz-categorical-05` | cyan-50 | cyan-40 |
+| `data-viz-categorical-06` | orange-70 | orange-40 |
+| `data-viz-categorical-07` | green-60 | green-30 |
+| `data-viz-categorical-08` | neutral-80 | neutral-40 |
+| `data-viz-categorical-09` | blue-80 | blue-30 |
+| `data-viz-categorical-10` | red-90 | red-10 |
+| `data-viz-categorical-11` | teal-50 | teal-30 |
+| `data-viz-categorical-12` | purple-50 | purple-30 |
+| `data-viz-categorical-13` | gold-80 | gold-30 |
+| `data-viz-categorical-14` | cyan-90 | cyan-20 |
+
+`data-viz-alert-03`, the yellow, is below 3:1 on light backgrounds, so a yellow mark always has a text label or a dark outline in `border-strong-01`.
 
 ## Dashboards
 

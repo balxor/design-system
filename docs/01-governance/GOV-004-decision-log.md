@@ -1,10 +1,10 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.75.0
+version: 1.76.0
 status: approved
 owner: Design System Lead
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-21
 depends_on: [GOV-002@1.1.1]
 related: [CMP-001, CMP-002, CMP-003, CMP-004, CMP-005, CMP-006, CMP-007, CMP-008, CMP-009, CMP-010, CMP-011, CMP-012, CMP-013, CMP-014, CMP-015, CMP-016, CMP-017, CMP-018, CMP-019, CMP-020, CMP-021, CMP-022, CMP-023, CMP-024, CMP-025, CMP-026, CMP-027, CMP-028, CMP-029, CMP-030, CMP-031, CMP-032, CMP-033, CMP-034, CMP-035, CMP-036, CMP-037, CMP-038, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-045, CMP-046, CMP-047, CMP-048, CMP-049, CMP-050, CMP-051, CMP-052, CMP-053, CMP-054, CMP-055, CMP-056, CMP-057, CMP-058, CMP-059, CMP-060, CMP-061, CMP-062, CMP-063, CMP-064, CMP-065, CMP-066, CMP-067, CMP-068, CMP-069, CMP-070, CMP-071, CON-001, CON-002, CON-003, CON-004, DOC-001, DOC-002, DOC-003, DOC-004, DS-001, DS-002, ENG-001, ENG-002, ENG-003, FND-001, FND-002, FND-003, FND-004, FND-005, FND-006, FND-007, FND-008, GLO-001, GOV-001, GOV-003, PAT-001, PAT-002, PAT-003, PAT-004, PAT-005, PAT-006, PAT-007, PAT-008, PAT-009, PAT-010, PAT-011, QA-001, QA-002, QA-003, QA-004, REL-001, REL-002, REL-004]
 ---
@@ -54,7 +54,7 @@ This log holds every decision record required by [GOV-002]. Records are never de
 
 ### DEC-003 Brand color
 - Date: 2026-12-15
-- Status: accepted
+- Status: superseded by [DEC-079]
 - Owner: Betha
 - Consulted: none
 - Context: [FND-002] needs DTrust brand values for the primitive palette before the first Stable release.
@@ -966,6 +966,24 @@ This log holds every decision record required by [GOV-002]. Records are never de
 - Principle applied ([DS-002]): P5 Consistency.
 - Documents changed: [REL-002].
 
+### DEC-079 DTrust brand palette
+- Date: 2026-12-21
+- Status: accepted
+- Owner: Betha
+- Consulted: Design System Lead
+- Context: DTrust has two brand colors, purple #663091 and gold #cfb63b. Two colors alone cannot cover backgrounds, text, interactive states, status and charts, and the interactive color of [DEC-003] was blue. Betha reviewed a mockup of the full palette before the change.
+- Options: use purple and gold for every role; build the system around neutrals, with purple for interactive elements and gold as an accent; keep blue as the interactive color and use the brand colors only in the logo.
+- Decision: the palette has a neutral ramp with a slight purple tint, a purple ramp with #663091 at grade 70, and a gold ramp with #cfb63b at grade 50 ([FND-002]). The previous purple ramp is replaced by the brand ramp.
+  - Neutrals carry about 80% of a screen: backgrounds, layers, borders, text, secondary buttons and the product header.
+  - Purple, about 12%, marks every interactive element: primary and tertiary buttons, links, focus, selected items and the brand background. AI tokens follow purple ([PAT-003]). Visited links become magenta, so they stay distinct from links.
+  - Gold, about 3%, is the accent: `background-brand-accent` with `text-on-brand-accent`. It reaches 2.0:1 on white, so on light surfaces it is a fill with dark text, never text or an icon. It is never a status color.
+  - Status colors, about 5%, keep their values: red, orange, yellow and blue for the four severity levels, green for success and blue for information. Blue stays for information, sequential charts and the blue tag.
+  - The categorical chart colors start with purple, teal and gold ([FND-008]).
+  - The values for each theme are in [FND-003]. Gray 90 uses lighter text, link, focus and information values because its layers are lighter. Every contrast pairing passes in all four themes, so the four Gray 90 chart exceptions of [DEC-033] are closed ([QA-001]).
+  - A Foundations, Color page in Storybook shows the ramps, the semantic tokens, the status colors, the chart colors and these rules.
+- Principle applied ([DS-002]): P2 Inclusive, P5 Consistency.
+- Documents changed: [FND-002] 2.0.0, [FND-003] 1.7.0, [FND-008] 1.7.0, [FND-001] 1.5.2, [QA-001] 1.7.0, [QA-003] 2.2.0.
+
 ## Open decisions
 
 None. A new open item is added here with the document that needs it.
@@ -1047,6 +1065,7 @@ None. A new open item is added here with the document that needs it.
 [CON-002]: ../02-contribution/CON-002-asset-lifecycle.md
 [CON-003]: ../02-contribution/CON-003-definition-of-done.md
 [CON-004]: ../02-contribution/CON-004-labs.md
+[DEC-003]: #dec-003-brand-color
 [DEC-005]: #dec-005-code-frameworks-and-supporting-libraries
 [DEC-011]: #dec-011-expressive-moments-control-sizes-command-palette-saved-views-and-agent-controls
 [DEC-012]: #dec-012-corner-radius-fixed-width-limit-and-telemetry-retention
@@ -1067,6 +1086,7 @@ None. A new open item is added here with the document that needs it.
 [DEC-028]: #dec-028-design-review-of-the-15-preview-components-passed
 [DEC-029]: #dec-029-visual-regression-tests-with-playwright-in-a-container
 [DEC-031]: #dec-031-icons-foundation-and-no-pictograms
+[DEC-033]: #dec-033-data-visualization-foundation-and-chart-tokens
 [DEC-035]: #dec-035-dialogs-notifications-disabled-and-read-only-states-and-overflow-content
 [DEC-036]: #dec-036-checkbox-radio-button-and-toggle-get-code-as-preview-candidates
 [DEC-037]: #dec-037-four-severity-levels-security-sample-data-and-a-security-overview-pilot
@@ -1091,6 +1111,7 @@ None. A new open item is added here with the document that needs it.
 [DEC-073]: #dec-073-the-components-for-rules-people-places-and-guidance-move-to-preview
 [DEC-075]: #dec-075-split-button-edit-in-place-treemap-and-event-calendar
 [DEC-076]: #dec-076-split-button-edit-in-place-treemap-and-event-calendar-move-to-preview
+[DEC-079]: #dec-079-dtrust-brand-palette
 [DOC-001]: ../07-documentation/DOC-001-documentation-standard.md
 [DOC-002]: ../07-documentation/DOC-002-traceability-matrix.md
 [DOC-003]: ../07-documentation/DOC-003-change-impact-procedure.md

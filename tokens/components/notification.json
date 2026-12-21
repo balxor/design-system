@@ -48,7 +48,7 @@
     },
     "notification-action-tertiary-inverse-text": {
       "$type": "color",
-      "$value": "{gray.100}"
+      "$value": "{neutral.100}"
     },
     "notification-action-tertiary-inverse-text-on-color-disabled": {
       "$type": "color",
@@ -114,7 +114,7 @@
     },
     "notification-action-tertiary-inverse-text": {
       "$type": "color",
-      "$value": "{gray.100}"
+      "$value": "{neutral.100}"
     },
     "notification-action-tertiary-inverse-text-on-color-disabled": {
       "$type": "color",
@@ -140,43 +140,43 @@
   "g90": {
     "notification-action-hover": {
       "$type": "color",
-      "$value": "{gray.80-hover}"
+      "$value": "{neutral.80-hover}"
     },
     "notification-action-tertiary-inverse": {
       "$type": "color",
-      "$value": "{blue.60}"
+      "$value": "{purple.60}"
     },
     "notification-action-tertiary-inverse-active-error": {
       "$type": "color",
-      "$value": "{blue.80}"
+      "$value": "{purple.80}"
     },
     "notification-action-tertiary-inverse-active-info": {
       "$type": "color",
-      "$value": "{blue.80}"
+      "$value": "{purple.80}"
     },
     "notification-action-tertiary-inverse-active-success": {
       "$type": "color",
-      "$value": "{blue.80}"
+      "$value": "{purple.80}"
     },
     "notification-action-tertiary-inverse-active-warning": {
       "$type": "color",
-      "$value": "{blue.80}"
+      "$value": "{purple.80}"
     },
     "notification-action-tertiary-inverse-hover-error": {
       "$type": "color",
-      "$value": "{blue.60-hover}"
+      "$value": "{purple.60-hover}"
     },
     "notification-action-tertiary-inverse-hover-info": {
       "$type": "color",
-      "$value": "{blue.60-hover}"
+      "$value": "{purple.60-hover}"
     },
     "notification-action-tertiary-inverse-hover-success": {
       "$type": "color",
-      "$value": "{blue.60-hover}"
+      "$value": "{purple.60-hover}"
     },
     "notification-action-tertiary-inverse-hover-warning": {
       "$type": "color",
-      "$value": "{blue.60-hover}"
+      "$value": "{purple.60-hover}"
     },
     "notification-action-tertiary-inverse-text": {
       "$type": "color",
@@ -184,65 +184,65 @@
     },
     "notification-action-tertiary-inverse-text-on-color-disabled": {
       "$type": "color",
-      "$value": "{gray.50}"
+      "$value": "{neutral.50}"
     },
     "notification-background-error": {
       "$type": "color",
-      "$value": "{gray.80}"
+      "$value": "{neutral.80}"
     },
     "notification-background-info": {
       "$type": "color",
-      "$value": "{gray.80}"
+      "$value": "{neutral.80}"
     },
     "notification-background-success": {
       "$type": "color",
-      "$value": "{gray.80}"
+      "$value": "{neutral.80}"
     },
     "notification-background-warning": {
       "$type": "color",
-      "$value": "{gray.80}"
+      "$value": "{neutral.80}"
     }
   },
   "g100": {
     "notification-action-hover": {
       "$type": "color",
-      "$value": "{gray.90-hover}"
+      "$value": "{neutral.90-hover}"
     },
     "notification-action-tertiary-inverse": {
       "$type": "color",
-      "$value": "{blue.60}"
+      "$value": "{purple.60}"
     },
     "notification-action-tertiary-inverse-active-error": {
       "$type": "color",
-      "$value": "{blue.80}"
+      "$value": "{purple.80}"
     },
     "notification-action-tertiary-inverse-active-info": {
       "$type": "color",
-      "$value": "{blue.80}"
+      "$value": "{purple.80}"
     },
     "notification-action-tertiary-inverse-active-success": {
       "$type": "color",
-      "$value": "{blue.80}"
+      "$value": "{purple.80}"
     },
     "notification-action-tertiary-inverse-active-warning": {
       "$type": "color",
-      "$value": "{blue.80}"
+      "$value": "{purple.80}"
     },
     "notification-action-tertiary-inverse-hover-error": {
       "$type": "color",
-      "$value": "{blue.60-hover}"
+      "$value": "{purple.60-hover}"
     },
     "notification-action-tertiary-inverse-hover-info": {
       "$type": "color",
-      "$value": "{blue.60-hover}"
+      "$value": "{purple.60-hover}"
     },
     "notification-action-tertiary-inverse-hover-success": {
       "$type": "color",
-      "$value": "{blue.60-hover}"
+      "$value": "{purple.60-hover}"
     },
     "notification-action-tertiary-inverse-hover-warning": {
       "$type": "color",
-      "$value": "{blue.60-hover}"
+      "$value": "{purple.60-hover}"
     },
     "notification-action-tertiary-inverse-text": {
       "$type": "color",
@@ -250,23 +250,23 @@
     },
     "notification-action-tertiary-inverse-text-on-color-disabled": {
       "$type": "color",
-      "$value": "{gray.50}"
+      "$value": "{neutral.50}"
     },
     "notification-background-error": {
       "$type": "color",
-      "$value": "{gray.90}"
+      "$value": "{neutral.90}"
     },
     "notification-background-info": {
       "$type": "color",
-      "$value": "{gray.90}"
+      "$value": "{neutral.90}"
     },
     "notification-background-success": {
       "$type": "color",
-      "$value": "{gray.90}"
+      "$value": "{neutral.90}"
     },
     "notification-background-warning": {
       "$type": "color",
-      "$value": "{gray.90}"
+      "$value": "{neutral.90}"
     }
   }
 }
