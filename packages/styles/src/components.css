@@ -460,7 +460,7 @@ button.dt--side-nav__link:hover { background: var(--dt-layer-hover-01); }
 .dt--modal__body, .dt--side-panel__body { flex: 1; overflow-y: auto; padding: var(--dt-spacing-03) var(--dt-spacing-05) var(--dt-spacing-07); color: var(--dt-text-primary); font: var(--dt-body-01-font-weight) var(--dt-body-01-font-size) / var(--dt-body-01-line-height) var(--dt-body-01-font-family); letter-spacing: var(--dt-body-01-letter-spacing); }
 .dt--modal__body > :first-child { margin-block-start: 0; }
 .dt--modal__footer { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
-.dt--modal__footer > .dt--btn { min-block-size: var(--dt-control-size-lg); padding-block-end: var(--dt-spacing-07); align-items: flex-start; padding-block-start: var(--dt-spacing-04); }
+.dt--modal__footer > .dt--btn { box-sizing: border-box; min-block-size: calc(var(--dt-spacing-07) * 2); }
 .dt--side-panel-overlay { position: fixed; inset: 0; z-index: 20; display: flex; justify-content: flex-end; }
 .dt--side-panel { display: flex; flex-direction: column; inline-size: 100%; block-size: 100%; border-radius: var(--dt-radius-none); background: var(--dt-layer-01); color: var(--dt-text-primary); }
 .dt--side-panel:focus { outline: none; }

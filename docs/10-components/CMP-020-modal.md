@@ -1,10 +1,10 @@
 ---
 id: CMP-020
 title: Modal
-version: 1.8.0
+version: 1.9.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-21
 depends_on: [CMP-001@2.42.0, CON-003@1.10.4, FND-002@2.1.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.7.0, FND-006@1.4.4]
 related: [CON-002, FND-003, GOV-004, PAT-008, QA-002, REL-001]
 ---
@@ -23,7 +23,7 @@ Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-044]. The React comp
 2. Container
 3. Header: title, optional label, close button
 4. Body
-5. Footer with one to three buttons
+5. Footer with one to three buttons that share its width. Each button is 64px tall, with its label at the start and centered vertically.
 
 ## Variants
 
