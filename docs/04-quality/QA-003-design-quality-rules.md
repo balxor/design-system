@@ -1,11 +1,11 @@
 ---
 id: QA-003
 title: Design quality rules
-version: 2.2.0
+version: 2.3.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-21
-depends_on: [FND-004@1.14.0, DS-002@1.2.1, GOV-002@1.1.1, QA-001@1.7.0, FND-001@1.5.2]
+depends_on: [FND-004@1.14.0, DS-002@1.2.1, GOV-002@1.1.1, QA-001@1.8.0, FND-001@1.5.3]
 related: [DOC-004, FND-002, FND-003, FND-005, FND-006, GOV-004, PAT-001, PAT-004, QA-004]
 ---
 
@@ -63,7 +63,7 @@ Each technique below is allowed only when the design specification states, in on
 | ID | Rule |
 |---|---|
 | <a id="dq-22"></a>DQ-22 | Every major choice of color, layout, type, spacing, card or icon has a one-line reason in the design specification. This rule governs the purpose gate and the design brief. |
-| <a id="dq-23"></a>DQ-23 | Color use: neutral colors carry the screen, and the brand purple marks interactive elements only. Gold is the brand accent, used sparingly and never for status ([FND-002]). Support colors are used only to signal status, and tag colors only to categorize. Other hues need a reason under [DQ-22]. |
+| <a id="dq-23"></a>DQ-23 | Color use: the brand blue is the single interactive accent on a screen, and gray carries the surfaces, text and selected items. Gold marks the brand only in the places [FND-002] names, and never status. Support colors are used only to signal status, and tag colors only to categorize. Other hues need a reason under [DQ-22]. |
 | <a id="dq-24"></a>DQ-24 | Corner radius comes from the radius tokens. The token set has a small number of values, and each component uses one. |
 | <a id="dq-25"></a>DQ-25 | Screen composition follows the content. Repeated identical card grids, identical section rhythm across a page and boxes nested inside boxes are revised unless the content requires them. |
 | <a id="dq-26"></a>DQ-26 | Each screen has one primary action. Settings that most users do not change are placed behind a disclosure, such as an accordion or an "Advanced settings" section, whose label says what it contains. Content that only some users need opens on request. |

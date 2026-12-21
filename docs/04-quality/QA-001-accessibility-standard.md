@@ -1,7 +1,7 @@
 ---
 id: QA-001
 title: Accessibility standard
-version: 1.7.0
+version: 1.8.0
 status: approved
 owner: Accessibility Specialist
 last_reviewed: 2026-12-21
@@ -29,7 +29,7 @@ Contrast comes from the standard themes ([FND-003]), which meet the ratios in th
 
 | Asset | Criterion | Reason | Workaround for users | Tracking |
 |---|---|---|---|---|
-| None | | | | |
+| Chart colors `data-viz-categorical-01`, `03`, `09` and `13`, Gray 90 theme, on `layer-01` ([FND-008]) | 1.4.11 Non-text contrast | The Gray 90 categorical palette reaches 2.3:1 on `layer-01`, against 3:1 required. | Each series has a direct label or a legend entry, values are in the tooltip, and the chart offers a data table view. | [GOV-004] [DEC-033] |
 
 ## Requirements for assets
 
@@ -79,9 +79,11 @@ The design system guarantees that each asset is accessible on its own. Product t
 
 [CON-003]: ../02-contribution/CON-003-definition-of-done.md
 [DEC-010]: ../01-governance/GOV-004-decision-log.md#dec-010-wait-onboarding-ai-review-and-ai-evaluation
+[DEC-033]: ../01-governance/GOV-004-decision-log.md#dec-033-data-visualization-foundation-and-chart-tokens
 [FND-002]: ../03-foundations/FND-002-color-tokens.md
 [FND-003]: ../03-foundations/FND-003-themes.md
 [FND-006]: ../03-foundations/FND-006-motion.md
+[FND-008]: ../03-foundations/FND-008-data-visualization.md
 [GOV-003]: ../01-governance/GOV-003-support-and-intake.md
 [GOV-004]: ../01-governance/GOV-004-decision-log.md
 [PAT-004]: ../09-patterns/PAT-004-wait-and-onboarding-patterns.md

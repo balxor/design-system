@@ -1,11 +1,11 @@
 ---
 id: CMP-014
 title: UI shell
-version: 2.12.0
+version: 2.13.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-21
-depends_on: [CMP-001@2.42.0, CON-003@1.10.4, FND-002@2.2.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.7.0]
+depends_on: [CMP-001@2.42.0, CON-003@1.10.4, FND-002@3.0.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.8.0]
 related: [CMP-015, CMP-023, CMP-037, CMP-067, CON-002, ENG-002, FND-003, GOV-004, PAT-005, QA-002, REL-001]
 ---
 
@@ -62,7 +62,7 @@ Color tokens resolve in every theme ([FND-003]). The token check compares this t
 | Brand mark: square and bar | `background-brand`, `background-brand-accent` |
 | Type | `heading-compact-01`, `body-compact-01`, `label-01` |
 
-The brand mark is a purple square with a narrow gold bar, placed before the product name. It is decorative and hidden from screen readers; the product name names the link. A product that shows a client logo turns the mark off with `brandMark={false}` ([FND-003]).
+The brand mark is a square in the brand color (`background-brand`) with a narrow gold bar, placed before the product name. It is decorative and hidden from screen readers; the product name names the link. A product that shows a client logo turns the mark off with `brandMark={false}` ([FND-003]).
 
 The header is a theme zone ([FND-003]): it carries `data-dt-theme="g100"` whatever the page theme, so it stays dark in every theme and uses the ordinary tokens of that zone. Inverse tokens are not used, because they turn light in the Gray 90 and Gray 100 themes.
 

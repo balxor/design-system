@@ -148,10 +148,10 @@ const expect = (doc, what, docValue, tokenValue) => {
 };
 const seen = new Set();
 
-// FND-002 brand and neutral ramps
-const ramps = { neutral: 0, purple: 0, gold: 0 };
+// FND-002 brand and accent ramps
+const ramps = { blue: 0, gold: 0 };
 for (const [name, value] of rows('FND-002')) {
-  const m = name.match(/^(neutral|purple|gold)-(\d+)$/);
+  const m = name.match(/^(blue|gold)-(\d+)$/);
   if (!m) continue;
   ramps[m[1]] += 1;
   expect('FND-002', name, value.toLowerCase(), resolved.white[`${m[1]}.${m[2]}`]?.$value);

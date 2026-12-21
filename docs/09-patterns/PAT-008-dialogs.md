@@ -5,7 +5,7 @@ version: 1.1.2
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [PAT-002@1.4.1, DOC-004@1.4.1, QA-001@1.7.0]
+depends_on: [PAT-002@1.4.1, DOC-004@1.4.1, QA-001@1.8.0]
 related: [CMP-002, CMP-015, CMP-020, CMP-021, CMP-022, CMP-030, GOV-004, PAT-006, PAT-007, PAT-009]
 ---
 

@@ -1,11 +1,11 @@
 ---
 id: CMP-060
 title: Avatar and person
-version: 1.1.0
+version: 1.2.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-21
-depends_on: [CMP-001@2.42.0, CON-003@1.10.4, QA-001@1.7.0]
+depends_on: [CMP-001@2.42.0, CON-003@1.10.4, QA-001@1.8.0]
 related: [CMP-014, CMP-026, CON-002, CON-004, DOC-004, FND-002, FND-003, FND-004, FND-005, FND-007, GOV-004, PAT-003, QA-002, REL-001]
 ---
 
@@ -32,7 +32,7 @@ Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-073]. The React comp
 | Avatar | The circle alone, where the name is close by or the space is small. |
 | Group | Up to three avatars, then a button such as "+2" that opens the list of everyone. |
 | Unassigned | A dashed circle with a person icon and the text "Unassigned". |
-| Purple or gold initials | The initials on a purple fill mark the signed in user. The initials on a gold fill mark a featured person, such as the owner of a pinned record. Neutral is the default. The color never shows status ([FND-002]). |
+| Purple or gold initials | The initials on a purple fill mark the signed in user. Purple here is an identity color, not an interactive one. The initials on a gold fill mark a featured person, such as the owner of a pinned record. Neutral is the default. The color never shows status ([FND-002]). |
 
 ## States
 
@@ -51,8 +51,8 @@ Color tokens resolve in every theme ([FND-003]). The token check compares this t
 
 | Part | Tokens |
 |---|---|
-| Circle | `layer-accent-01`; `background-brand` for purple, `background-brand-accent` for gold |
-| Initials and name | `text-primary`; `text-on-color` on purple, `text-on-brand-accent` on gold |
+| Circle | `layer-accent-01`; `avatar-background-purple` for purple, `background-brand-accent` for gold |
+| Initials and name | `text-primary`; `avatar-color-purple` on purple, `text-on-brand-accent` on gold |
 | Detail and "Unassigned" | `text-secondary` |
 | Unassigned circle and icon | `border-strong-01`, `icon-secondary` |
 | Group button | `border-strong-01`, `layer-hover-01` |

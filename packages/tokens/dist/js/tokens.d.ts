@@ -177,6 +177,8 @@ export declare const dataVizSequential07: 'var(--dt-data-viz-sequential-07)';
 export declare const dataVizSequential08: 'var(--dt-data-viz-sequential-08)';
 export declare const dataVizSequential09: 'var(--dt-data-viz-sequential-09)';
 export declare const dataVizSequential10: 'var(--dt-data-viz-sequential-10)';
+export declare const avatarBackgroundPurple: 'var(--dt-avatar-background-purple)';
+export declare const avatarColorPurple: 'var(--dt-avatar-color-purple)';
 export declare const buttonDangerActive: 'var(--dt-button-danger-active)';
 export declare const buttonDangerHover: 'var(--dt-button-danger-hover)';
 export declare const buttonDangerPrimary: 'var(--dt-button-danger-primary)';
@@ -510,6 +512,8 @@ export interface ThemeColors {
   dataVizSequential08: string;
   dataVizSequential09: string;
   dataVizSequential10: string;
+  avatarBackgroundPurple: string;
+  avatarColorPurple: string;
   buttonDangerActive: string;
   buttonDangerHover: string;
   buttonDangerPrimary: string;

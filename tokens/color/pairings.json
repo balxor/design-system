@@ -2,7 +2,7 @@
   "$description": "Contrast pairings for semantic color tokens (FND-002, QA-001). Every pairing is tested in every theme. 4.5 applies to text, 3 to icons, borders and focus indicators. An exception is allowed only when it is listed below and in the QA-001 exception register.",
   "$extensions": {
     "dtrust": {
-      "document": "FND-002@2.2.0"
+      "document": "FND-002@3.0.0"
     }
   },
   "pairings": [
@@ -362,6 +362,11 @@
       "min": 4.5
     },
     {
+      "foreground": "avatar-color-purple",
+      "background": "avatar-background-purple",
+      "min": 4.5
+    },
+    {
       "foreground": "data-table-pin-stroke",
       "background": "layer-01",
       "min": 3
@@ -557,5 +562,30 @@
       "min": 3
     }
   ],
-  "exceptions": []
+  "exceptions": [
+    {
+      "theme": "g90",
+      "foreground": "data-viz-categorical-01",
+      "background": "layer-01",
+      "reason": "Gray 90 categorical color on layer-01, 2.3:1. Charts label each series in a legend or directly and show values in the tooltip and the data table view (FND-008, QA-001 exception register)."
+    },
+    {
+      "theme": "g90",
+      "foreground": "data-viz-categorical-03",
+      "background": "layer-01",
+      "reason": "Gray 90 categorical color on layer-01, 2.3:1. Charts label each series in a legend or directly and show values in the tooltip and the data table view (FND-008, QA-001 exception register)."
+    },
+    {
+      "theme": "g90",
+      "foreground": "data-viz-categorical-09",
+      "background": "layer-01",
+      "reason": "Gray 90 categorical color on layer-01, 2.3:1. Charts label each series in a legend or directly and show values in the tooltip and the data table view (FND-008, QA-001 exception register)."
+    },
+    {
+      "theme": "g90",
+      "foreground": "data-viz-categorical-13",
+      "background": "layer-01",
+      "reason": "Gray 90 categorical color on layer-01, 2.3:1. Charts label each series in a legend or directly and show values in the tooltip and the data table view (FND-008, QA-001 exception register)."
+    }
+  ]
 }

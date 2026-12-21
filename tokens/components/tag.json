@@ -108,7 +108,7 @@
     },
     "tag-color-gold": {
       "$type": "color",
-      "$value": "{neutral.100}"
+      "$value": "{gray.100}"
     },
     "tag-color-gray": {
       "$type": "color",
@@ -286,7 +286,7 @@
     },
     "tag-color-gold": {
       "$type": "color",
-      "$value": "{neutral.100}"
+      "$value": "{gray.100}"
     },
     "tag-color-gray": {
       "$type": "color",
@@ -464,7 +464,7 @@
     },
     "tag-color-gold": {
       "$type": "color",
-      "$value": "{neutral.100}"
+      "$value": "{gray.100}"
     },
     "tag-color-gray": {
       "$type": "color",
@@ -642,7 +642,7 @@
     },
     "tag-color-gold": {
       "$type": "color",
-      "$value": "{neutral.100}"
+      "$value": "{gray.100}"
     },
     "tag-color-gray": {
       "$type": "color",

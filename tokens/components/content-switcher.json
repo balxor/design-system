@@ -8,11 +8,11 @@
   "white": {
     "content-switcher-background": {
       "$type": "color",
-      "$value": "{neutral.20}"
+      "$value": "{gray.20}"
     },
     "content-switcher-background-hover": {
       "$type": "color",
-      "$value": "{neutral.20-hover}"
+      "$value": "{gray.20-hover}"
     },
     "content-switcher-selected": {
       "$type": "color",
@@ -22,11 +22,11 @@
   "g10": {
     "content-switcher-background": {
       "$type": "color",
-      "$value": "{neutral.20}"
+      "$value": "{gray.20}"
     },
     "content-switcher-background-hover": {
       "$type": "color",
-      "$value": "{neutral.20-hover}"
+      "$value": "{gray.20-hover}"
     },
     "content-switcher-selected": {
       "$type": "color",
@@ -40,11 +40,11 @@
     },
     "content-switcher-background-hover": {
       "$type": "color",
-      "$value": "rgba(151, 143, 158, 0.12)"
+      "$value": "rgba(141, 141, 141, 0.12)"
     },
     "content-switcher-selected": {
       "$type": "color",
-      "$value": "rgba(151, 143, 158, 0.24)"
+      "$value": "rgba(141, 141, 141, 0.24)"
     }
   },
   "g100": {
@@ -54,11 +54,11 @@
     },
     "content-switcher-background-hover": {
       "$type": "color",
-      "$value": "rgba(151, 143, 158, 0.12)"
+      "$value": "rgba(141, 141, 141, 0.12)"
     },
     "content-switcher-selected": {
       "$type": "color",
-      "$value": "rgba(151, 143, 158, 0.24)"
+      "$value": "rgba(141, 141, 141, 0.24)"
     }
   }
 }

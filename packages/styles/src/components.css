@@ -1444,7 +1444,7 @@ button.dt--progress-indicator__button:focus-visible { outline: var(--dt-border-w
 .dt--avatar--sm { inline-size: var(--dt-spacing-06); block-size: var(--dt-spacing-06); }
 .dt--avatar--md { inline-size: var(--dt-spacing-07); block-size: var(--dt-spacing-07); }
 .dt--avatar--lg { inline-size: var(--dt-spacing-09); block-size: var(--dt-spacing-09); font-size: var(--dt-heading-03-font-size); }
-.dt--avatar--purple { background: var(--dt-background-brand); color: var(--dt-text-on-color); }
+.dt--avatar--purple { background: var(--dt-avatar-background-purple); color: var(--dt-avatar-color-purple); }
 .dt--avatar--gold { background: var(--dt-background-brand-accent); color: var(--dt-text-on-brand-accent); }
 .dt--avatar--unassigned { background: transparent; border: var(--dt-border-width-01) dashed var(--dt-border-strong-01); color: var(--dt-icon-secondary); }
 .dt--person { display: inline-flex; align-items: center; gap: var(--dt-spacing-03); min-inline-size: 0; font: var(--dt-body-compact-01-font-weight) var(--dt-body-compact-01-font-size) / var(--dt-body-compact-01-line-height) var(--dt-body-compact-01-font-family); letter-spacing: var(--dt-body-compact-01-letter-spacing); }

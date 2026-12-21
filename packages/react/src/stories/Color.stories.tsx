@@ -7,9 +7,9 @@ import palette from '../../../../tokens/color/palette.json';
 
 type Ramp = Record<string, { $value: string }>;
 const GRADES = ['10', '20', '30', '40', '50', '60', '70', '80', '90', '100'];
-const ramp = (hue: 'neutral' | 'purple' | 'gold') => GRADES.map((g) => ({ grade: g, hex: (palette[hue] as Ramp)[g].$value }));
+const ramp = (hue: 'gray' | 'blue' | 'gold') => GRADES.map((g) => ({ grade: g, hex: (palette[hue] as Ramp)[g].$value }));
 
-const DARK_TEXT = (palette.neutral as Ramp)['100'].$value;
+const DARK_TEXT = (palette.gray as Ramp)['100'].$value;
 
 const v = (token: string) => `var(--dt-${token})`;
 const page: CSSProperties = { display: 'grid', gap: 'var(--dt-spacing-09)', maxWidth: 1120, color: v('text-primary'), fontFamily: 'var(--dt-font-family-sans)' };
@@ -28,7 +28,7 @@ function Section({ title, intro, children }: { title: string; intro: string; chi
   );
 }
 
-function Scale({ name, hue, source }: { name: string; hue: 'neutral' | 'purple' | 'gold'; source?: string }) {
+function Scale({ name, hue, source }: { name: string; hue: 'gray' | 'blue' | 'gold'; source?: string }) {
   return (
     <div style={{ marginBottom: 'var(--dt-spacing-06)' }}>
       <div style={{ ...label, marginBottom: 'var(--dt-spacing-03)' }}>{name}</div>
@@ -65,8 +65,8 @@ function Token({ token, text, note }: { token: string; text?: string; note: stri
 const grid: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 'var(--dt-spacing-05)' };
 
 const SHARE = [
-  { name: 'Neutral', share: 80, token: 'layer-01', use: 'Backgrounds, layers, borders and text' },
-  { name: 'Purple', share: 12, token: 'interactive', use: 'Every interactive element' },
+  { name: 'Gray', share: 80, token: 'layer-01', use: 'Backgrounds, layers, selected items, borders and text' },
+  { name: 'Blue', share: 12, token: 'interactive', use: 'Interactive elements' },
   { name: 'Status', share: 5, token: 'support-error', use: 'Severity and status, always with a label or icon' },
   { name: 'Gold', share: 3, token: 'background-brand-accent', use: 'Brand accent only' },
 ];
@@ -79,8 +79,8 @@ const SEVERITY = [
 ];
 
 const RULES = [
-  'Neutral colors cover about 80% of a screen, purple about 12%, status colors about 5% and gold about 3%.',
-  'Purple marks what the user can act on: primary buttons, links, focus and selection. It is not used for decoration.',
+  'Gray covers about 80% of a screen, blue about 12%, status colors about 5% and gold about 3%.',
+  'Blue marks what the user can act on: primary buttons, links and focus. It is not used for decoration. Selected rows and items are gray.',
   'Gold 50 has a contrast of 2.0:1 on white. On light surfaces it is a fill with dark text (text-on-brand-accent), never text or an icon. On dark surfaces it can be text.',
   'Gold is never a status color. Medium severity is yellow (support-caution-minor), and gold is not placed next to a severity indicator.',
   'A status color always comes with a label or an icon.',
@@ -90,11 +90,11 @@ const RULES = [
 function ColorPage() {
   return (
     <div style={page}>
-      <Section title="Brand colors" intro="DTrust has two brand colors. Purple 70 is the interactive color. Gold 50 is the accent. Neither is used directly in a product: products use the semantic tokens below.">
+      <Section title="Brand colors" intro="Blue 60 is the DTrust brand and interactive color. Gold 50 is the accent. Neither is used directly in a product: products use the semantic tokens below.">
         <div style={grid}>
-          <div style={{ background: (palette.purple as Ramp)['70'].$value, color: '#ffffff', padding: 'var(--dt-spacing-06)', minHeight: 140, display: 'grid', alignContent: 'space-between' }}>
-            <span style={{ fontSize: 'var(--dt-heading-02-font-size)' }}>Purple 70</span>
-            <span style={mono}>{(palette.purple as Ramp)['70'].$value} · interactive</span>
+          <div style={{ background: (palette.blue as Ramp)['60'].$value, color: '#ffffff', padding: 'var(--dt-spacing-06)', minHeight: 140, display: 'grid', alignContent: 'space-between' }}>
+            <span style={{ fontSize: 'var(--dt-heading-02-font-size)' }}>Blue 60</span>
+            <span style={mono}>{(palette.blue as Ramp)['60'].$value} · brand and interactive</span>
           </div>
           <div style={{ background: (palette.gold as Ramp)['50'].$value, color: DARK_TEXT, padding: 'var(--dt-spacing-06)', minHeight: 140, display: 'grid', alignContent: 'space-between' }}>
             <span style={{ fontSize: 'var(--dt-heading-02-font-size)' }}>Gold 50</span>
@@ -103,8 +103,8 @@ function ColorPage() {
         </div>
       </Section>
 
-      <Section title="Proportion on a screen" intro="Neutral colors carry the layout. Purple marks the interactive elements, status colors mark what needs attention and gold is a small accent.">
-        <div style={{ display: 'flex', height: 48 }} role="img" aria-label="Neutral 80%, purple 12%, status 5%, gold 3%">
+      <Section title="Proportion on a screen" intro="Gray carries the layout. Blue marks the interactive elements, status colors mark what needs attention and gold is a small accent.">
+        <div style={{ display: 'flex', height: 48 }} role="img" aria-label="Gray 80%, blue 12%, status 5%, gold 3%">
           {SHARE.map((s) => (
             <div key={s.name} style={{ flex: s.share, background: v(s.token), borderRight: `1px solid ${v('background')}` }} />
           ))}
@@ -121,9 +121,9 @@ function ColorPage() {
         </div>
       </Section>
 
-      <Section title="Scales" intro="Each scale has ten grades from 10, the lightest, to 100, the darkest. The neutral scale is a gray with a slight purple tint.">
-        <Scale name="Neutral" hue="neutral" />
-        <Scale name="Purple" hue="purple" source="70" />
+      <Section title="Scales" intro="Each scale has ten grades from 10, the lightest, to 100, the darkest.">
+        <Scale name="Gray" hue="gray" />
+        <Scale name="Blue" hue="blue" source="60" />
         <Scale name="Gold" hue="gold" source="50" />
       </Section>
 
@@ -139,7 +139,7 @@ function ColorPage() {
           <Token token="button-secondary" text="text-on-color" note="Secondary button" />
           <Token token="link-primary" note="Links" />
           <Token token="focus" note="Focus indicator" />
-          <Token token="highlight" note="Selected item" />
+          <Token token="layer-selected-01" note="Selected row or item" />
           <Token token="background-brand-accent" text="text-on-brand-accent" note="Brand accent, with text-on-brand-accent" />
         </div>
       </Section>
@@ -154,7 +154,7 @@ function ColorPage() {
         </div>
       </Section>
 
-      <Section title="Categorical chart colors" intro="Series take the colors in this order. The first three are purple, teal and gold, so a chart with few series carries the brand.">
+      <Section title="Categorical chart colors" intro="Series take the colors in this order, which puts different colors next to each other (FND-008).">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(72px, 1fr))', gap: 'var(--dt-spacing-03)' }}>
           {Array.from({ length: 14 }, (_, i) => String(i + 1).padStart(2, '0')).map((n) => (
             <div key={n}>

@@ -5,7 +5,7 @@ version: 1.10.0
 status: approved
 owner: Engineering Lead (core)
 last_reviewed: 2026-12-20
-depends_on: [FND-001@1.5.2, FND-003@1.7.0, ENG-002@1.22.0, CON-002@1.5.1]
+depends_on: [FND-001@1.5.3, FND-003@1.8.0, ENG-002@1.22.0, CON-002@1.5.1]
 related: [CMP-001, CON-003, DOC-003, FND-002, GOV-004, QA-002, REL-002]
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.79.0
+version: 1.80.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-21
@@ -968,7 +968,7 @@ This log holds every decision record required by [GOV-002]. Records are never de
 
 ### DEC-079 DTrust brand palette
 - Date: 2026-12-21
-- Status: accepted
+- Status: superseded by [DEC-083]
 - Owner: Betha
 - Consulted: Design System Lead
 - Context: DTrust has two brand colors, purple #663091 and gold #cfb63b. Two colors alone cannot cover backgrounds, text, interactive states, status and charts, and the interactive color of [DEC-003] was blue. Betha reviewed a mockup of the full palette before the change.
@@ -1016,6 +1016,17 @@ This log holds every decision record required by [GOV-002]. Records are never de
 - Decision: the Design System Lead, Betha Morrison, releases version 0.8.0 of the five packages at once, without a prerelease. Token values change and every contrast pairing passes; new tokens, the `Star` icon and new properties are added. [REL-001] lists these as minor changes. The labels of modal footer buttons are now centered vertically. No export, token or property is removed or renamed. Every product changes its look: the interactive color moves from blue to purple and the grays to the neutral ramp, so the release notes state this first.
 - Principle applied ([DS-002]): P5 Consistency.
 - Documents changed: [REL-002].
+
+### DEC-083 Gray surfaces and blue interaction restored, gold kept as the accent
+- Date: 2026-12-21
+- Status: accepted
+- Owner: Betha
+- Consulted: Design System Lead
+- Context: in version 0.8.0 ([DEC-079]) the surfaces moved to a neutral ramp with a purple tint, and buttons, links, focus and selected items moved to purple. On real screens, selected table rows read as purple, and purple buttons and links drew too much attention. Betha asked for the colors from before [DEC-079], with gray surfaces that follow the theme.
+- Options: keep the purple-tinted surfaces and only make selection gray; restore the colors of version 0.7.1 and keep gold as the accent.
+- Decision: the palette and the theme values return to those of [DEC-003], as in version 0.7.1 ([FND-002], [FND-003]). The neutral ramp is removed and the purple ramp gets its previous values. Gray carries the backgrounds, layers, fields, borders, text and selected rows and items. Blue is again the brand and interactive color: buttons, links, focus, highlight, the brand background and AI tokens. Visited links are purple again. The categorical chart order of [DEC-033] returns, with the four Gray 90 chart exceptions ([FND-008], [QA-001]). What stays from [DEC-079], [DEC-080] and [DEC-081]: the gold ramp, `background-brand-accent` and `text-on-brand-accent`, the gold bar of the brand mark, the gold tag, the gold star of a pinned row and the gold avatar. The brand mark square follows `background-brand` ([CMP-014]). The purple avatar keeps a purple fill through its own component tokens, as an identity color only ([CMP-060]). Every contrast pairing that passed in version 0.7.1 passes again, and the gold pairings pass on the gray layers.
+- Principle applied ([DS-002]): P4 User first, P5 Consistency.
+- Documents changed: [FND-001] 1.5.3, [FND-002] 3.0.0, [FND-003] 1.8.0, [FND-008] 1.8.0, [QA-001] 1.8.0, [QA-003] 2.3.0, [CMP-014] 2.13.0, [CMP-060] 1.2.0.
 
 ## Open decisions
 
@@ -1147,6 +1158,7 @@ None. A new open item is added here with the document that needs it.
 [DEC-079]: #dec-079-dtrust-brand-palette
 [DEC-080]: #dec-080-gold-accent-in-the-header-and-the-tag
 [DEC-081]: #dec-081-pinned-rows-in-the-data-table-and-avatar-colors
+[DEC-083]: #dec-083-gray-surfaces-and-blue-interaction-restored-gold-kept-as-the-accent
 [DOC-001]: ../07-documentation/DOC-001-documentation-standard.md
 [DOC-002]: ../07-documentation/DOC-002-traceability-matrix.md
 [DOC-003]: ../07-documentation/DOC-003-change-impact-procedure.md
