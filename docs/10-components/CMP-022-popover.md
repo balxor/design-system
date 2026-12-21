@@ -1,7 +1,7 @@
 ---
 id: CMP-022
 title: Popover, tooltip and toggletip
-version: 1.7.7
+version: 1.7.8
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
@@ -19,7 +19,7 @@ Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-044]. The React comp
 
 ## Anatomy
 
-1. Trigger
+1. Trigger: a button with a label, or for a popover in a toolbar an icon button whose label is its name and tooltip
 2. Container with caret
 3. Content
 4. Action (popover and toggletip only)

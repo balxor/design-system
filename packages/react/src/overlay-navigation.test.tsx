@@ -121,6 +121,22 @@ describe('CMP-022 Popover, tooltip and toggletip', () => {
     await userEvent.click(screen.getByText('Outside'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  it('shows only the icon of its trigger, and opens to the side where it fits', async () => {
+    const box = vi.spyOn(HTMLDivElement.prototype, 'getBoundingClientRect').mockReturnValue({ left: -60, right: 260, width: 320 } as DOMRect);
+    render(
+      <Popover label="Columns" align="end" hideLabel>
+        <label>
+          Host <input type="checkbox" />
+        </label>
+      </Popover>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Columns' });
+    expect(trigger).toHaveClass('dt--btn--icon-only');
+    await userEvent.click(trigger);
+    expect(screen.getByRole('dialog', { name: 'Columns' })).toHaveClass('dt--floating--start');
+    box.mockRestore();
+  });
 });
 
 describe('CMP-023 Menu', () => {

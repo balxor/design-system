@@ -1,7 +1,7 @@
 ---
 id: CMP-017
 title: Data table
-version: 1.13.1
+version: 1.13.2
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
@@ -34,7 +34,7 @@ Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-018]. The React comp
 | Selectable | Rows with checkboxes and batch actions. |
 | Expandable | Rows that open to show detail. |
 | Filterable | A search field in the toolbar filters the rows; the status region says how many match. |
-| With column settings | The user shows or hides columns. Columns the record cannot be read without stay shown. |
+| With column settings | The user shows or hides columns. Columns the record cannot be read without stay shown. An icon button at the end of the toolbar opens the settings. Its name and tooltip are "Columns". On a narrow page the settings open to the side where they fit. |
 | Paginated | Pagination ([CMP-013]) below the rows, for more rows than fit one screen. |
 | Sticky header | The rows scroll inside a fixed height and the header stays visible, for tables inside a dashboard widget. |
 | Resizable columns | The user drags the edge of a column header, or moves it with the arrow keys. The last column takes the space that is left. |

@@ -1,7 +1,7 @@
 ---
 id: FND-007
 title: Icons
-version: 2.16.1
+version: 2.16.2
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-20
@@ -39,7 +39,7 @@ The package exports these icons:
 | `RefreshCw` | Refreshes the data of a page now ([CMP-038]) or of a widget ([CMP-044]) |
 | `GripVertical` | Move handle of a widget on a dashboard ([CMP-043]) |
 | `Server`, `Database`, `Layers`, `Globe` | Service, database, queue and external service in a service map ([CMP-048]) |
-| `Columns3` | Column settings of a data table ([CMP-017]) |
+| `Columns3Cog` | Opens the column settings of a data table ([CMP-017]) |
 | `Cloud`, `BrickWall`, `Router`, `Network`, `Monitor`, `Wifi` | Internet, firewall, router, switch, workstation and access point in a network topology ([CMP-049]) |
 | `Maximize2` | Expands a widget into a large dialog ([CMP-044]) |
 | `Info` | Information status ([FND-002]) |

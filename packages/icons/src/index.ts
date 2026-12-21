@@ -23,6 +23,7 @@ import {
   Clock as LucideClock,
   Cloud as LucideCloud,
   Columns3 as LucideColumns3,
+  Columns3Cog as LucideColumns3Cog,
   Copy as LucideCopy,
   Database as LucideDatabase,
   Diamond as LucideDiamond,
@@ -118,6 +119,7 @@ export const Network = dtrustIcon(LucideNetwork, 'Network');
 export const Router = dtrustIcon(LucideRouter, 'Router');
 export const Wifi = dtrustIcon(LucideWifi, 'Wifi');
 export const Columns3 = dtrustIcon(LucideColumns3, 'Columns3');
+export const Columns3Cog = dtrustIcon(LucideColumns3Cog, 'Columns3Cog');
 export const Info = dtrustIcon(LucideInfo, 'Info');
 export const Menu = dtrustIcon(LucideMenu, 'Menu');
 export const Minus = dtrustIcon(LucideMinus, 'Minus');

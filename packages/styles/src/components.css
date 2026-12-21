@@ -485,6 +485,9 @@ button.dt--side-nav__link:hover { background: var(--dt-layer-hover-01); }
 .dt--floating__action { margin-block-start: var(--dt-spacing-04); }
 .dt--popover { inline-size: max-content; }
 .dt--popover:focus-visible { outline: var(--dt-border-width-02) solid var(--dt-focus); }
+.dt--popover-anchor > .dt--btn--icon-only[aria-expanded='true'] { background: var(--dt-layer-selected-01); }
+.dt--popover-anchor > .dt--btn[aria-expanded='true'] .dt--tooltip { opacity: 0; }
+.dt--popover:has(.dt--table-columns) { max-inline-size: var(--dt-width-overlay-md); }
 
 /* CMP-023 Menu */
 .dt--overflow-menu { display: inline-grid; place-items: center; inline-size: var(--dt-control-height); block-size: var(--dt-control-height); padding: 0; border: 0; border-radius: var(--dt-radius-none); background: transparent; color: var(--dt-icon-primary); cursor: pointer; }
@@ -1289,7 +1292,7 @@ button.dt--progress-indicator__button:focus-visible { outline: var(--dt-border-w
 .dt--table .dt--table__cell--pinned-last { border-inline-end: var(--dt-border-width-01) solid var(--dt-border-strong-01); }
 /* The border of the last pinned column already marks its edge, so the handle shows its line only when used. */
 .dt--table__cell--pinned-last .dt--table__resize:not(:hover, :focus-visible)::after { border: 0; }
-.dt--table-columns { display: grid; gap: var(--dt-spacing-01); margin: 0; padding: 0; list-style: none; }
+.dt--table-columns { display: grid; gap: var(--dt-spacing-01); margin: 0; padding: 0; list-style: none; max-block-size: var(--dt-width-overlay-sm); overflow-y: auto; scrollbar-width: thin; }
 .dt--table-columns__item { display: flex; align-items: center; justify-content: space-between; gap: var(--dt-spacing-05); }
 .dt--table-columns__actions { display: flex; flex: none; }
 .dt--table-columns__actions [aria-pressed='true'] { background: var(--dt-background-selected); }

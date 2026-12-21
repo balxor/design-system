@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight, Columns3 } from '@balxor/icons';
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight, Columns3Cog } from '@balxor/icons';
 import { Button } from './Button';
 import { Search } from './Fields';
 import { SkeletonText } from './Loading';
@@ -355,7 +355,7 @@ export function DataTableAdvanced<Row extends { id: string }>({
             )}
             {toolbar}
             {settings && (
-              <Popover label="Columns" icon={Columns3} align="end" size={size}>
+              <Popover label="Columns" icon={Columns3Cog} align="end" size={size} hideLabel>
                 {reorderColumns || pinColumns ? (
                   <ColumnSettings layout={layout} headers={headers} canHide={columnSettings} canMove={reorderColumns} canPin={pinColumns} onChange={arrange} />
                 ) : (
