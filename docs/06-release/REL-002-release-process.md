@@ -1,10 +1,10 @@
 ---
 id: REL-002
 title: Release process
-version: 1.4.3
+version: 1.4.4
 status: approved
 owner: Engineering Lead (core)
-last_reviewed: 2026-12-20
+last_reviewed: 2026-12-21
 depends_on: [REL-001@1.3.4, QA-002@1.17.1, GOV-001@1.3.1]
 related: [CON-001, DOC-003, ENG-002, GOV-003, GOV-004, REL-003, REL-004]
 ---
@@ -31,7 +31,7 @@ Each release has a release lead and a release sidekick from the core engineering
 4. Wednesday: the release lead runs the version workflow with release type `minor`. The tag triggers the release workflow, which reruns the tests in [QA-002] and promotes the packages to the `latest` tag.
 5. The product manager (core) publishes the release notes and the announcement.
 
-The version workflow is not built yet ([ENG-002]). Until it is, the release lead sets the version in every package by hand and pushes the version tag. Versions 0.2.0 to 0.7.1 were released in this way, without a prerelease.
+The version workflow is not built yet ([ENG-002]). Until it is, the release lead sets the version in every package by hand and pushes the version tag. Versions 0.2.0 to 0.8.0 were released in this way, without a prerelease.
 
 ## Publishing
 

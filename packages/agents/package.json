@@ -1,6 +1,6 @@
 {
   "name": "@balxor/agents",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Writes the DTrust guidance into a product repository so that coding agents find and follow it (ENG-003).",
   "repository": {
     "type": "git",

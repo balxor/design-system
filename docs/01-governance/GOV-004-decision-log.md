@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.78.0
+version: 1.79.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-21
@@ -1006,6 +1006,17 @@ This log holds every decision record required by [GOV-002]. Records are never de
 - Principle applied ([DS-002]): P2 Inclusive, P5 Consistency.
 - Documents changed: [FND-002] 2.2.0, [FND-007] 2.17.0, [CMP-017] 1.14.0, [CMP-060] 1.1.0.
 
+### DEC-082 Version 0.8.0
+- Date: 2026-12-21
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: version 0.7.1 in the registry does not contain the DTrust brand palette ([DEC-079]), the gold accent in the header and the tag ([DEC-080]), pinned rows and avatar colors ([DEC-081]), or the modal footer fix ([CMP-020]).
+- Options: wait for the two week cadence of [REL-002] with a prerelease; release version 0.8.0 at once.
+- Decision: the Design System Lead, Betha Morrison, releases version 0.8.0 of the five packages at once, without a prerelease. Token values change and every contrast pairing passes; new tokens, the `Star` icon and new properties are added. [REL-001] lists these as minor changes. The labels of modal footer buttons are now centered vertically. No export, token or property is removed or renamed. Every product changes its look: the interactive color moves from blue to purple and the grays to the neutral ramp, so the release notes state this first.
+- Principle applied ([DS-002]): P5 Consistency.
+- Documents changed: [REL-002].
+
 ## Open decisions
 
 None. A new open item is added here with the document that needs it.
@@ -1135,6 +1146,7 @@ None. A new open item is added here with the document that needs it.
 [DEC-076]: #dec-076-split-button-edit-in-place-treemap-and-event-calendar-move-to-preview
 [DEC-079]: #dec-079-dtrust-brand-palette
 [DEC-080]: #dec-080-gold-accent-in-the-header-and-the-tag
+[DEC-081]: #dec-081-pinned-rows-in-the-data-table-and-avatar-colors
 [DOC-001]: ../07-documentation/DOC-001-documentation-standard.md
 [DOC-002]: ../07-documentation/DOC-002-traceability-matrix.md
 [DOC-003]: ../07-documentation/DOC-003-change-impact-procedure.md

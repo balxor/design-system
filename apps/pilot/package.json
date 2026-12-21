@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@balxor/react": "0.7.1",
-    "@balxor/styles": "0.7.1"
+    "@balxor/react": "0.8.0",
+    "@balxor/styles": "0.8.0"
   }
 }
