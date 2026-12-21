@@ -1,5 +1,5 @@
 {
-  "$description": "Primitive palette: ten grades per hue from 10 (lightest) to 100 (darkest), a hover value for each grade, plus white and black. Values are set in GOV-004, DEC-083. Only token definitions use these tokens.",
+  "$description": "Primitive palette: ten grades per hue from 10 (lightest) to 100 (darkest), a hover value for each grade, plus white, black and the DTrust brand purple (#663091), which only the brand mark and the purple avatar use. Values are set in GOV-004, DEC-083. Only token definitions use these tokens.",
   "$extensions": {
     "dtrust": {
       "document": "FND-002@3.0.0"
@@ -1069,6 +1069,12 @@
     "100-hover": {
       "$type": "color",
       "$value": "#423910"
+    }
+  },
+  "brand": {
+    "purple": {
+      "$type": "color",
+      "$value": "#663091"
     }
   },
   "white": {

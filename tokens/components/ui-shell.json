@@ -1,0 +1,32 @@
+{
+  "$description": "Component tokens for the UI shell component (CMP-014), one group per theme. Only this component uses them (FND-001).",
+  "$extensions": {
+    "dtrust": {
+      "document": "CMP-014@2.13.0"
+    }
+  },
+  "white": {
+    "ui-shell-brand-mark": {
+      "$type": "color",
+      "$value": "{brand.purple}"
+    }
+  },
+  "g10": {
+    "ui-shell-brand-mark": {
+      "$type": "color",
+      "$value": "{brand.purple}"
+    }
+  },
+  "g90": {
+    "ui-shell-brand-mark": {
+      "$type": "color",
+      "$value": "{brand.purple}"
+    }
+  },
+  "g100": {
+    "ui-shell-brand-mark": {
+      "$type": "color",
+      "$value": "{brand.purple}"
+    }
+  }
+}

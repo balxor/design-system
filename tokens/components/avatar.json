@@ -8,7 +8,7 @@
   "white": {
     "avatar-background-purple": {
       "$type": "color",
-      "$value": "{purple.70}"
+      "$value": "{brand.purple}"
     },
     "avatar-color-purple": {
       "$type": "color",
@@ -18,7 +18,7 @@
   "g10": {
     "avatar-background-purple": {
       "$type": "color",
-      "$value": "{purple.70}"
+      "$value": "{brand.purple}"
     },
     "avatar-color-purple": {
       "$type": "color",
@@ -28,7 +28,7 @@
   "g90": {
     "avatar-background-purple": {
       "$type": "color",
-      "$value": "{purple.60}"
+      "$value": "{brand.purple}"
     },
     "avatar-color-purple": {
       "$type": "color",
@@ -38,7 +38,7 @@
   "g100": {
     "avatar-background-purple": {
       "$type": "color",
-      "$value": "{purple.60}"
+      "$value": "{brand.purple}"
     },
     "avatar-color-purple": {
       "$type": "color",

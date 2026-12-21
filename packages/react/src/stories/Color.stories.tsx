@@ -90,11 +90,15 @@ const RULES = [
 function ColorPage() {
   return (
     <div style={page}>
-      <Section title="Brand colors" intro="Blue 60 is the DTrust brand and interactive color. Gold 50 is the accent. Neither is used directly in a product: products use the semantic tokens below.">
+      <Section title="Brand colors" intro="Blue 60 is the DTrust brand and interactive color. The DTrust identity, purple #663091 with gold, appears only in the brand mark and the purple avatar. Gold 50 is the accent. Products use the semantic tokens below, not these values.">
         <div style={grid}>
           <div style={{ background: (palette.blue as Ramp)['60'].$value, color: '#ffffff', padding: 'var(--dt-spacing-06)', minHeight: 140, display: 'grid', alignContent: 'space-between' }}>
             <span style={{ fontSize: 'var(--dt-heading-02-font-size)' }}>Blue 60</span>
             <span style={mono}>{(palette.blue as Ramp)['60'].$value} · brand and interactive</span>
+          </div>
+          <div style={{ background: palette.brand.purple.$value, color: '#ffffff', padding: 'var(--dt-spacing-06)', minHeight: 140, display: 'grid', alignContent: 'space-between' }}>
+            <span style={{ fontSize: 'var(--dt-heading-02-font-size)' }}>Brand purple</span>
+            <span style={mono}>{palette.brand.purple.$value} · brand mark and purple avatar only</span>
           </div>
           <div style={{ background: (palette.gold as Ramp)['50'].$value, color: DARK_TEXT, padding: 'var(--dt-spacing-06)', minHeight: 140, display: 'grid', alignContent: 'space-between' }}>
             <span style={{ fontSize: 'var(--dt-heading-02-font-size)' }}>Gold 50</span>

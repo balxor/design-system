@@ -259,6 +259,7 @@ export declare const tagHoverPurple: 'var(--dt-tag-hover-purple)';
 export declare const tagHoverRed: 'var(--dt-tag-hover-red)';
 export declare const tagHoverTeal: 'var(--dt-tag-hover-teal)';
 export declare const tagHoverWarmGray: 'var(--dt-tag-hover-warm-gray)';
+export declare const uiShellBrandMark: 'var(--dt-ui-shell-brand-mark)';
 
 export declare const spacing01: "0.125rem";
 export declare const spacing02: "0.25rem";
@@ -594,5 +595,6 @@ export interface ThemeColors {
   tagHoverRed: string;
   tagHoverTeal: string;
   tagHoverWarmGray: string;
+  uiShellBrandMark: string;
 }
 export declare const themes: Record<ThemeName, ThemeColors>;

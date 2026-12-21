@@ -251,6 +251,7 @@ export const tagHoverPurple = 'var(--dt-tag-hover-purple)';
 export const tagHoverRed = 'var(--dt-tag-hover-red)';
 export const tagHoverTeal = 'var(--dt-tag-hover-teal)';
 export const tagHoverWarmGray = 'var(--dt-tag-hover-warm-gray)';
+export const uiShellBrandMark = 'var(--dt-ui-shell-brand-mark)';
 
 export const spacing01 = "0.125rem";
 export const spacing02 = "0.25rem";
@@ -505,7 +506,7 @@ export const themes = {
     "dataVizSequential08": "#002d9c",
     "dataVizSequential09": "#001d6c",
     "dataVizSequential10": "#001141",
-    "avatarBackgroundPurple": "#6929c4",
+    "avatarBackgroundPurple": "#663091",
     "avatarColorPurple": "#ffffff",
     "buttonDangerActive": "#750e13",
     "buttonDangerHover": "#b81922",
@@ -586,7 +587,8 @@ export const themes = {
     "tagHoverPurple": "#dcc7ff",
     "tagHoverRed": "#ffc2c5",
     "tagHoverTeal": "#57e5e5",
-    "tagHoverWarmGray": "#d8d0cf"
+    "tagHoverWarmGray": "#d8d0cf",
+    "uiShellBrandMark": "#663091"
   },
   "g10": {
     "aiAuraEnd": "rgba(255, 255, 255, 0)",
@@ -757,7 +759,7 @@ export const themes = {
     "dataVizSequential08": "#002d9c",
     "dataVizSequential09": "#001d6c",
     "dataVizSequential10": "#001141",
-    "avatarBackgroundPurple": "#6929c4",
+    "avatarBackgroundPurple": "#663091",
     "avatarColorPurple": "#ffffff",
     "buttonDangerActive": "#750e13",
     "buttonDangerHover": "#b81922",
@@ -838,7 +840,8 @@ export const themes = {
     "tagHoverPurple": "#dcc7ff",
     "tagHoverRed": "#ffc2c5",
     "tagHoverTeal": "#57e5e5",
-    "tagHoverWarmGray": "#d8d0cf"
+    "tagHoverWarmGray": "#d8d0cf",
+    "uiShellBrandMark": "#663091"
   },
   "g90": {
     "aiAuraEnd": "rgba(0, 0, 0, 0)",
@@ -1009,7 +1012,7 @@ export const themes = {
     "dataVizSequential08": "#a6c8ff",
     "dataVizSequential09": "#d0e2ff",
     "dataVizSequential10": "#edf5ff",
-    "avatarBackgroundPurple": "#8a3ffc",
+    "avatarBackgroundPurple": "#663091",
     "avatarColorPurple": "#ffffff",
     "buttonDangerActive": "#750e13",
     "buttonDangerHover": "#b81922",
@@ -1090,7 +1093,8 @@ export const themes = {
     "tagHoverPurple": "#7c3dd6",
     "tagHoverRed": "#c21e25",
     "tagHoverTeal": "#007070",
-    "tagHoverWarmGray": "#696363"
+    "tagHoverWarmGray": "#696363",
+    "uiShellBrandMark": "#663091"
   },
   "g100": {
     "aiAuraEnd": "rgba(0, 0, 0, 0)",
@@ -1261,7 +1265,7 @@ export const themes = {
     "dataVizSequential08": "#a6c8ff",
     "dataVizSequential09": "#d0e2ff",
     "dataVizSequential10": "#edf5ff",
-    "avatarBackgroundPurple": "#8a3ffc",
+    "avatarBackgroundPurple": "#663091",
     "avatarColorPurple": "#ffffff",
     "buttonDangerActive": "#750e13",
     "buttonDangerHover": "#b81922",
@@ -1342,6 +1346,7 @@ export const themes = {
     "tagHoverPurple": "#7c3dd6",
     "tagHoverRed": "#c21e25",
     "tagHoverTeal": "#007070",
-    "tagHoverWarmGray": "#696363"
+    "tagHoverWarmGray": "#696363",
+    "uiShellBrandMark": "#663091"
   }
 };

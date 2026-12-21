@@ -83,7 +83,7 @@
 .dt--header { position: sticky; inset-block-start: 0; z-index: 8; display: flex; align-items: center; block-size: var(--dt-control-size-lg); padding-inline: var(--dt-spacing-05); background: var(--dt-background); color: var(--dt-text-primary); border-block-end: var(--dt-border-width-01) solid var(--dt-border-subtle-01); }
 .dt--header__name { display: inline-flex; align-items: center; color: var(--dt-text-primary); text-decoration: none; font: var(--dt-heading-compact-01-font-weight) var(--dt-heading-compact-01-font-size) / var(--dt-heading-compact-01-line-height) var(--dt-heading-compact-01-font-family); letter-spacing: var(--dt-heading-compact-01-letter-spacing); }
 .dt--header__mark { flex: none; display: inline-flex; gap: var(--dt-spacing-01); margin-inline-end: var(--dt-spacing-03); }
-.dt--header__mark-square { inline-size: var(--dt-spacing-05); block-size: var(--dt-spacing-05); background: var(--dt-background-brand); }
+.dt--header__mark-square { inline-size: var(--dt-spacing-05); block-size: var(--dt-spacing-05); background: var(--dt-ui-shell-brand-mark); }
 .dt--header__mark-bar { inline-size: var(--dt-spacing-02); block-size: var(--dt-spacing-05); background: var(--dt-background-brand-accent); }
 .dt--header__name:focus-visible { outline: var(--dt-border-width-02) solid var(--dt-focus); }
 .dt--header__actions { margin-inline-start: auto; display: flex; align-items: center; gap: var(--dt-spacing-03); }

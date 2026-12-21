@@ -32,7 +32,7 @@ Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-073]. The React comp
 | Avatar | The circle alone, where the name is close by or the space is small. |
 | Group | Up to three avatars, then a button such as "+2" that opens the list of everyone. |
 | Unassigned | A dashed circle with a person icon and the text "Unassigned". |
-| Purple or gold initials | The initials on a purple fill mark the signed in user. Purple here is an identity color, not an interactive one. The initials on a gold fill mark a featured person, such as the owner of a pinned record. Neutral is the default. The color never shows status ([FND-002]). |
+| Purple or gold initials | The initials on a purple fill mark the signed in user. The purple is the DTrust brand purple of the brand mark, an identity color and not an interactive one. The initials on a gold fill mark a featured person, such as the owner of a pinned record. Neutral is the default. The color never shows status ([FND-002]). |
 
 ## States
 

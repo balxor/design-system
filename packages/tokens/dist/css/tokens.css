@@ -378,7 +378,7 @@
   --dt-data-viz-sequential-08: #002d9c;
   --dt-data-viz-sequential-09: #001d6c;
   --dt-data-viz-sequential-10: #001141;
-  --dt-avatar-background-purple: #6929c4;
+  --dt-avatar-background-purple: #663091;
   --dt-avatar-color-purple: #ffffff;
   --dt-button-danger-active: #750e13;
   --dt-button-danger-hover: #b81922;
@@ -460,6 +460,7 @@
   --dt-tag-hover-red: #ffc2c5;
   --dt-tag-hover-teal: #57e5e5;
   --dt-tag-hover-warm-gray: #d8d0cf;
+  --dt-ui-shell-brand-mark: #663091;
 }
 
 [data-dt-theme="g10"] {
@@ -631,7 +632,7 @@
   --dt-data-viz-sequential-08: #002d9c;
   --dt-data-viz-sequential-09: #001d6c;
   --dt-data-viz-sequential-10: #001141;
-  --dt-avatar-background-purple: #6929c4;
+  --dt-avatar-background-purple: #663091;
   --dt-avatar-color-purple: #ffffff;
   --dt-button-danger-active: #750e13;
   --dt-button-danger-hover: #b81922;
@@ -713,6 +714,7 @@
   --dt-tag-hover-red: #ffc2c5;
   --dt-tag-hover-teal: #57e5e5;
   --dt-tag-hover-warm-gray: #d8d0cf;
+  --dt-ui-shell-brand-mark: #663091;
 }
 
 [data-dt-theme="g90"] {
@@ -884,7 +886,7 @@
   --dt-data-viz-sequential-08: #a6c8ff;
   --dt-data-viz-sequential-09: #d0e2ff;
   --dt-data-viz-sequential-10: #edf5ff;
-  --dt-avatar-background-purple: #8a3ffc;
+  --dt-avatar-background-purple: #663091;
   --dt-avatar-color-purple: #ffffff;
   --dt-button-danger-active: #750e13;
   --dt-button-danger-hover: #b81922;
@@ -966,6 +968,7 @@
   --dt-tag-hover-red: #c21e25;
   --dt-tag-hover-teal: #007070;
   --dt-tag-hover-warm-gray: #696363;
+  --dt-ui-shell-brand-mark: #663091;
 }
 
 [data-dt-theme="g100"] {
@@ -1137,7 +1140,7 @@
   --dt-data-viz-sequential-08: #a6c8ff;
   --dt-data-viz-sequential-09: #d0e2ff;
   --dt-data-viz-sequential-10: #edf5ff;
-  --dt-avatar-background-purple: #8a3ffc;
+  --dt-avatar-background-purple: #663091;
   --dt-avatar-color-purple: #ffffff;
   --dt-button-danger-active: #750e13;
   --dt-button-danger-hover: #b81922;
@@ -1219,6 +1222,7 @@
   --dt-tag-hover-red: #c21e25;
   --dt-tag-hover-teal: #007070;
   --dt-tag-hover-warm-gray: #696363;
+  --dt-ui-shell-brand-mark: #663091;
 }
 
 @media (min-width: 42rem) {

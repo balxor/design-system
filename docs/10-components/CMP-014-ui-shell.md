@@ -59,10 +59,10 @@ Color tokens resolve in every theme ([FND-003]). The token check compares this t
 | Borders | `border-subtle-01` |
 | Focus | `focus` |
 | User initials | `background-brand`, `text-on-color` |
-| Brand mark: square and bar | `background-brand`, `background-brand-accent` |
+| Brand mark: square and bar | `ui-shell-brand-mark`, `background-brand-accent` |
 | Type | `heading-compact-01`, `body-compact-01`, `label-01` |
 
-The brand mark is a square in the brand color (`background-brand`) with a narrow gold bar, placed before the product name. It is decorative and hidden from screen readers; the product name names the link. A product that shows a client logo turns the mark off with `brandMark={false}` ([FND-003]).
+The brand mark is a square in the DTrust brand purple, #663091, with a narrow gold bar, placed before the product name. It is decorative and hidden from screen readers; the product name names the link. A product that shows a client logo turns the mark off with `brandMark={false}` ([FND-003]).
 
 The header is a theme zone ([FND-003]): it carries `data-dt-theme="g100"` whatever the page theme, so it stays dark in every theme and uses the ordinary tokens of that zone. Inverse tokens are not used, because they turn light in the Gray 90 and Gray 100 themes.
 

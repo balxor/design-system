@@ -13,13 +13,13 @@ related: [CMP-014, CMP-015, CMP-017, CMP-018, CMP-027, CMP-060, FND-003, FND-007
 
 ## Palette
 
-The primitive palette has one ramp per hue, each with ten grades from 10 (lightest) to 100 (darkest) and a hover value for each grade, plus white and black. Primitive names use the hue and the grade: `blue.60`, `blue.60-hover`, `cool-gray.10`. DTrust hues: gray, cool gray, warm gray, blue, cyan, teal, green, yellow, orange, red, magenta, purple, gold.
+The primitive palette has one ramp per hue, each with ten grades from 10 (lightest) to 100 (darkest) and a hover value for each grade, plus white, black and the brand purple `brand.purple` (#663091). Primitive names use the hue and the grade: `blue.60`, `blue.60-hover`, `cool-gray.10`. DTrust hues: gray, cool gray, warm gray, blue, cyan, teal, green, yellow, orange, red, magenta, purple, gold.
 
 The palette values are set in [GOV-004], [DEC-083], which keeps the palette of [DEC-003] and adds the gold ramp.
 
 ## Brand colors
 
-Blue is the DTrust brand color and gold is its accent. The brand ramp is the blue ramp:
+Blue is the DTrust brand and interactive color, and gold is its accent. The DTrust identity is purple #663091 with gold, shown only in the brand mark of the header ([CMP-014]) and the purple avatar ([CMP-060]); purple is never used for buttons, links, focus or selection. The brand ramp is the blue ramp:
 
 | Primitive token | Value |
 |---|---|
