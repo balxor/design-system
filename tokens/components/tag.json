@@ -2,7 +2,7 @@
   "$description": "Component tokens for the tag component (CMP-018), one group per theme. Only this component uses them (FND-001).",
   "$extensions": {
     "dtrust": {
-      "document": "CMP-018@2.9.5"
+      "document": "CMP-018@2.10.0"
     }
   },
   "white": {
@@ -17,6 +17,10 @@
     "tag-background-cyan": {
       "$type": "color",
       "$value": "{cyan.20}"
+    },
+    "tag-background-gold": {
+      "$type": "color",
+      "$value": "{gold.50}"
     },
     "tag-background-gray": {
       "$type": "color",
@@ -58,6 +62,10 @@
       "$type": "color",
       "$value": "{cyan.40}"
     },
+    "tag-border-gold": {
+      "$type": "color",
+      "$value": "{gold.70}"
+    },
     "tag-border-gray": {
       "$type": "color",
       "$value": "{gray.40}"
@@ -98,6 +106,10 @@
       "$type": "color",
       "$value": "{cyan.70}"
     },
+    "tag-color-gold": {
+      "$type": "color",
+      "$value": "{neutral.100}"
+    },
     "tag-color-gray": {
       "$type": "color",
       "$value": "{gray.100}"
@@ -137,6 +149,10 @@
     "tag-hover-cyan": {
       "$type": "color",
       "$value": "{cyan.20-hover}"
+    },
+    "tag-hover-gold": {
+      "$type": "color",
+      "$value": "{gold.50-hover}"
     },
     "tag-hover-gray": {
       "$type": "color",
@@ -180,6 +196,10 @@
       "$type": "color",
       "$value": "{cyan.20}"
     },
+    "tag-background-gold": {
+      "$type": "color",
+      "$value": "{gold.50}"
+    },
     "tag-background-gray": {
       "$type": "color",
       "$value": "{gray.20}"
@@ -219,6 +239,10 @@
     "tag-border-cyan": {
       "$type": "color",
       "$value": "{cyan.40}"
+    },
+    "tag-border-gold": {
+      "$type": "color",
+      "$value": "{gold.70}"
     },
     "tag-border-gray": {
       "$type": "color",
@@ -260,6 +284,10 @@
       "$type": "color",
       "$value": "{cyan.70}"
     },
+    "tag-color-gold": {
+      "$type": "color",
+      "$value": "{neutral.100}"
+    },
     "tag-color-gray": {
       "$type": "color",
       "$value": "{gray.100}"
@@ -299,6 +327,10 @@
     "tag-hover-cyan": {
       "$type": "color",
       "$value": "{cyan.20-hover}"
+    },
+    "tag-hover-gold": {
+      "$type": "color",
+      "$value": "{gold.50-hover}"
     },
     "tag-hover-gray": {
       "$type": "color",
@@ -342,6 +374,10 @@
       "$type": "color",
       "$value": "{cyan.70}"
     },
+    "tag-background-gold": {
+      "$type": "color",
+      "$value": "{gold.50}"
+    },
     "tag-background-gray": {
       "$type": "color",
       "$value": "{gray.70}"
@@ -381,6 +417,10 @@
     "tag-border-cyan": {
       "$type": "color",
       "$value": "{cyan.50}"
+    },
+    "tag-border-gold": {
+      "$type": "color",
+      "$value": "{gold.50}"
     },
     "tag-border-gray": {
       "$type": "color",
@@ -422,6 +462,10 @@
       "$type": "color",
       "$value": "{cyan.20}"
     },
+    "tag-color-gold": {
+      "$type": "color",
+      "$value": "{neutral.100}"
+    },
     "tag-color-gray": {
       "$type": "color",
       "$value": "{gray.10}"
@@ -461,6 +505,10 @@
     "tag-hover-cyan": {
       "$type": "color",
       "$value": "{cyan.70-hover}"
+    },
+    "tag-hover-gold": {
+      "$type": "color",
+      "$value": "{gold.50-hover}"
     },
     "tag-hover-gray": {
       "$type": "color",
@@ -504,6 +552,10 @@
       "$type": "color",
       "$value": "{cyan.70}"
     },
+    "tag-background-gold": {
+      "$type": "color",
+      "$value": "{gold.50}"
+    },
     "tag-background-gray": {
       "$type": "color",
       "$value": "{gray.70}"
@@ -543,6 +595,10 @@
     "tag-border-cyan": {
       "$type": "color",
       "$value": "{cyan.50}"
+    },
+    "tag-border-gold": {
+      "$type": "color",
+      "$value": "{gold.50}"
     },
     "tag-border-gray": {
       "$type": "color",
@@ -584,6 +640,10 @@
       "$type": "color",
       "$value": "{cyan.20}"
     },
+    "tag-color-gold": {
+      "$type": "color",
+      "$value": "{neutral.100}"
+    },
     "tag-color-gray": {
       "$type": "color",
       "$value": "{gray.10}"
@@ -623,6 +683,10 @@
     "tag-hover-cyan": {
       "$type": "color",
       "$value": "{cyan.70-hover}"
+    },
+    "tag-hover-gold": {
+      "$type": "color",
+      "$value": "{gold.50-hover}"
     },
     "tag-hover-gray": {
       "$type": "color",

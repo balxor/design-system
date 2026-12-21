@@ -152,6 +152,14 @@ describe('CMP-014 UI shell', () => {
     expect(screen.getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page');
     await expectNoAxeViolations(container);
   });
+
+  it('shows the brand mark before the product name, hidden from screen readers, and can turn it off', () => {
+    const { container, rerender } = render(<Header productName="DTrust Security" />);
+    expect(screen.getByRole('link', { name: 'DTrust Security' })).toBeInTheDocument();
+    expect(container.querySelector('.dt--header__mark')).toHaveAttribute('aria-hidden', 'true');
+    rerender(<Header productName="DTrust Security" brandMark={false} />);
+    expect(container.querySelector('.dt--header__mark')).toBeNull();
+  });
 });
 
 describe('CMP-015 Notification', () => {

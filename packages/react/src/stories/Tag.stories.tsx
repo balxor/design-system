@@ -3,7 +3,7 @@ import { fn } from 'storybook/test';
 import { preview_Tag as Tag } from '../index';
 
 // CMP-018 Tag: categories and filter values only
-const COLORS = ['gray', 'cool-gray', 'warm-gray', 'red', 'magenta', 'purple', 'blue', 'cyan', 'teal', 'green'] as const;
+const COLORS = ['gray', 'cool-gray', 'warm-gray', 'red', 'magenta', 'purple', 'blue', 'cyan', 'teal', 'green', 'gold'] as const;
 
 const meta = {
   title: 'Preview/Tag',
@@ -22,6 +22,16 @@ export const Default: Story = {
       ))}
       <Tag color="gray" onDismiss={fn()}>Malware</Tag>
       <Tag color="blue" size="lg">Large</Tag>
+    </div>
+  ),
+};
+
+// A gold tag marks a new or featured item. It is never a status (FND-002).
+export const Highlight: Story = {
+  render: () => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--dt-spacing-03)' }}>
+      <span>Threat hunting workspace</span>
+      <Tag color="gold">New</Tag>
     </div>
   ),
 };

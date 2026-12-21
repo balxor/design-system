@@ -4,7 +4,7 @@ import { cx, useDtId } from './util';
 
 // CMP-018 Tag: categories and filter values only. Status uses StatusIndicator (QA-003 DQ-23).
 
-export type TagColor = 'gray' | 'cool-gray' | 'warm-gray' | 'red' | 'magenta' | 'purple' | 'blue' | 'cyan' | 'teal' | 'green';
+export type TagColor = 'gray' | 'cool-gray' | 'warm-gray' | 'red' | 'magenta' | 'purple' | 'blue' | 'cyan' | 'teal' | 'green' | 'gold';
 
 export interface TagProps {
   color?: TagColor;

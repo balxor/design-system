@@ -5,7 +5,7 @@ version: 1.7.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-21
-depends_on: [FND-001@1.5.2, FND-002@2.0.0, FND-003@1.7.0, FND-005@1.6.2, QA-001@1.7.0, QA-003@2.2.0]
+depends_on: [FND-001@1.5.2, FND-002@2.1.0, FND-003@1.7.0, FND-005@1.6.2, QA-001@1.7.0, QA-003@2.2.0]
 related: [CMP-017, CMP-019, CMP-022, CMP-036, CMP-039, CMP-040, CMP-041, CMP-042, CMP-043, CMP-044, CMP-062, CMP-063, CMP-070, ENG-002, FND-006, FND-007, GOV-003, GOV-004, PAT-001, PAT-004]
 ---
 

@@ -12,15 +12,23 @@ export interface HeaderProps {
   href?: string;
   /** The header is a theme zone (FND-003). Gray 100 by default, whatever the page theme. */
   theme?: 'white' | 'g10' | 'g90' | 'g100';
+  /** Shows the DTrust brand mark before the product name. Turn it off when a client logo replaces it (FND-003). */
+  brandMark?: boolean;
 }
 
-export function Header({ productName, children, href = '#', theme = 'g100' }: HeaderProps) {
+export function Header({ productName, children, href = '#', theme = 'g100', brandMark = true }: HeaderProps) {
   return (
     <header className="dt--header" data-dt-theme={theme}>
       <a className="dt--skip-link" href="#main-content">
         Skip to main content
       </a>
       <a className="dt--header__name" href={href}>
+        {brandMark && (
+          <span className="dt--header__mark" aria-hidden="true">
+            <span className="dt--header__mark-square" />
+            <span className="dt--header__mark-bar" />
+          </span>
+        )}
         {productName}
       </a>
       <div className="dt--header__actions">{children}</div>

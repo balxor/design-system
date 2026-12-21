@@ -206,6 +206,7 @@ export const notificationBackgroundWarning = 'var(--dt-notification-background-w
 export const tagBackgroundBlue = 'var(--dt-tag-background-blue)';
 export const tagBackgroundCoolGray = 'var(--dt-tag-background-cool-gray)';
 export const tagBackgroundCyan = 'var(--dt-tag-background-cyan)';
+export const tagBackgroundGold = 'var(--dt-tag-background-gold)';
 export const tagBackgroundGray = 'var(--dt-tag-background-gray)';
 export const tagBackgroundGreen = 'var(--dt-tag-background-green)';
 export const tagBackgroundMagenta = 'var(--dt-tag-background-magenta)';
@@ -216,6 +217,7 @@ export const tagBackgroundWarmGray = 'var(--dt-tag-background-warm-gray)';
 export const tagBorderBlue = 'var(--dt-tag-border-blue)';
 export const tagBorderCoolGray = 'var(--dt-tag-border-cool-gray)';
 export const tagBorderCyan = 'var(--dt-tag-border-cyan)';
+export const tagBorderGold = 'var(--dt-tag-border-gold)';
 export const tagBorderGray = 'var(--dt-tag-border-gray)';
 export const tagBorderGreen = 'var(--dt-tag-border-green)';
 export const tagBorderMagenta = 'var(--dt-tag-border-magenta)';
@@ -226,6 +228,7 @@ export const tagBorderWarmGray = 'var(--dt-tag-border-warm-gray)';
 export const tagColorBlue = 'var(--dt-tag-color-blue)';
 export const tagColorCoolGray = 'var(--dt-tag-color-cool-gray)';
 export const tagColorCyan = 'var(--dt-tag-color-cyan)';
+export const tagColorGold = 'var(--dt-tag-color-gold)';
 export const tagColorGray = 'var(--dt-tag-color-gray)';
 export const tagColorGreen = 'var(--dt-tag-color-green)';
 export const tagColorMagenta = 'var(--dt-tag-color-magenta)';
@@ -236,6 +239,7 @@ export const tagColorWarmGray = 'var(--dt-tag-color-warm-gray)';
 export const tagHoverBlue = 'var(--dt-tag-hover-blue)';
 export const tagHoverCoolGray = 'var(--dt-tag-hover-cool-gray)';
 export const tagHoverCyan = 'var(--dt-tag-hover-cyan)';
+export const tagHoverGold = 'var(--dt-tag-hover-gold)';
 export const tagHoverGray = 'var(--dt-tag-hover-gray)';
 export const tagHoverGreen = 'var(--dt-tag-hover-green)';
 export const tagHoverMagenta = 'var(--dt-tag-hover-magenta)';
@@ -534,6 +538,7 @@ export const themes = {
     "tagBackgroundBlue": "#d0e2ff",
     "tagBackgroundCoolGray": "#dde1e6",
     "tagBackgroundCyan": "#bae6ff",
+    "tagBackgroundGold": "#cfb63b",
     "tagBackgroundGray": "#e0e0e0",
     "tagBackgroundGreen": "#a7f0ba",
     "tagBackgroundMagenta": "#ffd6e8",
@@ -544,6 +549,7 @@ export const themes = {
     "tagBorderBlue": "#78a9ff",
     "tagBorderCoolGray": "#a2a9b0",
     "tagBorderCyan": "#33b1ff",
+    "tagBorderGold": "#9c8826",
     "tagBorderGray": "#a8a8a8",
     "tagBorderGreen": "#42be65",
     "tagBorderMagenta": "#ff7eb6",
@@ -554,6 +560,7 @@ export const themes = {
     "tagColorBlue": "#0043ce",
     "tagColorCoolGray": "#121619",
     "tagColorCyan": "#00539a",
+    "tagColorGold": "#1f1b22",
     "tagColorGray": "#161616",
     "tagColorGreen": "#0e6027",
     "tagColorMagenta": "#9f1853",
@@ -564,6 +571,7 @@ export const themes = {
     "tagHoverBlue": "#b8d3ff",
     "tagHoverCoolGray": "#cdd3da",
     "tagHoverCyan": "#99daff",
+    "tagHoverGold": "#cab136",
     "tagHoverGray": "#d1d1d1",
     "tagHoverGreen": "#74e792",
     "tagHoverMagenta": "#ffbdda",
@@ -778,6 +786,7 @@ export const themes = {
     "tagBackgroundBlue": "#d0e2ff",
     "tagBackgroundCoolGray": "#dde1e6",
     "tagBackgroundCyan": "#bae6ff",
+    "tagBackgroundGold": "#cfb63b",
     "tagBackgroundGray": "#e0e0e0",
     "tagBackgroundGreen": "#a7f0ba",
     "tagBackgroundMagenta": "#ffd6e8",
@@ -788,6 +797,7 @@ export const themes = {
     "tagBorderBlue": "#78a9ff",
     "tagBorderCoolGray": "#a2a9b0",
     "tagBorderCyan": "#33b1ff",
+    "tagBorderGold": "#9c8826",
     "tagBorderGray": "#a8a8a8",
     "tagBorderGreen": "#42be65",
     "tagBorderMagenta": "#ff7eb6",
@@ -798,6 +808,7 @@ export const themes = {
     "tagColorBlue": "#0043ce",
     "tagColorCoolGray": "#121619",
     "tagColorCyan": "#00539a",
+    "tagColorGold": "#1f1b22",
     "tagColorGray": "#161616",
     "tagColorGreen": "#0e6027",
     "tagColorMagenta": "#9f1853",
@@ -808,6 +819,7 @@ export const themes = {
     "tagHoverBlue": "#b8d3ff",
     "tagHoverCoolGray": "#cdd3da",
     "tagHoverCyan": "#99daff",
+    "tagHoverGold": "#cab136",
     "tagHoverGray": "#d1d1d1",
     "tagHoverGreen": "#74e792",
     "tagHoverMagenta": "#ffbdda",
@@ -1022,6 +1034,7 @@ export const themes = {
     "tagBackgroundBlue": "#0043ce",
     "tagBackgroundCoolGray": "#4d5358",
     "tagBackgroundCyan": "#00539a",
+    "tagBackgroundGold": "#cfb63b",
     "tagBackgroundGray": "#525252",
     "tagBackgroundGreen": "#0e6027",
     "tagBackgroundMagenta": "#9f1853",
@@ -1032,6 +1045,7 @@ export const themes = {
     "tagBorderBlue": "#4589ff",
     "tagBorderCoolGray": "#878d96",
     "tagBorderCyan": "#1192e8",
+    "tagBorderGold": "#cfb63b",
     "tagBorderGray": "#8d8d8d",
     "tagBorderGreen": "#24a148",
     "tagBorderMagenta": "#ee5396",
@@ -1042,6 +1056,7 @@ export const themes = {
     "tagColorBlue": "#d0e2ff",
     "tagColorCoolGray": "#f2f4f8",
     "tagColorCyan": "#bae6ff",
+    "tagColorGold": "#1f1b22",
     "tagColorGray": "#f4f4f4",
     "tagColorGreen": "#a7f0ba",
     "tagColorMagenta": "#ffd6e8",
@@ -1052,6 +1067,7 @@ export const themes = {
     "tagHoverBlue": "#0053ff",
     "tagHoverCoolGray": "#5d646a",
     "tagHoverCyan": "#0066bd",
+    "tagHoverGold": "#cab136",
     "tagHoverGray": "#636363",
     "tagHoverGreen": "#11742f",
     "tagHoverMagenta": "#bf1d63",
@@ -1266,6 +1282,7 @@ export const themes = {
     "tagBackgroundBlue": "#0043ce",
     "tagBackgroundCoolGray": "#4d5358",
     "tagBackgroundCyan": "#00539a",
+    "tagBackgroundGold": "#cfb63b",
     "tagBackgroundGray": "#525252",
     "tagBackgroundGreen": "#0e6027",
     "tagBackgroundMagenta": "#9f1853",
@@ -1276,6 +1293,7 @@ export const themes = {
     "tagBorderBlue": "#4589ff",
     "tagBorderCoolGray": "#878d96",
     "tagBorderCyan": "#1192e8",
+    "tagBorderGold": "#cfb63b",
     "tagBorderGray": "#8d8d8d",
     "tagBorderGreen": "#24a148",
     "tagBorderMagenta": "#ee5396",
@@ -1286,6 +1304,7 @@ export const themes = {
     "tagColorBlue": "#d0e2ff",
     "tagColorCoolGray": "#f2f4f8",
     "tagColorCyan": "#bae6ff",
+    "tagColorGold": "#1f1b22",
     "tagColorGray": "#f4f4f4",
     "tagColorGreen": "#a7f0ba",
     "tagColorMagenta": "#ffd6e8",
@@ -1296,6 +1315,7 @@ export const themes = {
     "tagHoverBlue": "#0053ff",
     "tagHoverCoolGray": "#5d646a",
     "tagHoverCyan": "#0066bd",
+    "tagHoverGold": "#cab136",
     "tagHoverGray": "#636363",
     "tagHoverGreen": "#11742f",
     "tagHoverMagenta": "#bf1d63",

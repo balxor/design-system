@@ -415,6 +415,7 @@
   --dt-tag-background-blue: #d0e2ff;
   --dt-tag-background-cool-gray: #dde1e6;
   --dt-tag-background-cyan: #bae6ff;
+  --dt-tag-background-gold: #cfb63b;
   --dt-tag-background-gray: #e0e0e0;
   --dt-tag-background-green: #a7f0ba;
   --dt-tag-background-magenta: #ffd6e8;
@@ -425,6 +426,7 @@
   --dt-tag-border-blue: #78a9ff;
   --dt-tag-border-cool-gray: #a2a9b0;
   --dt-tag-border-cyan: #33b1ff;
+  --dt-tag-border-gold: #9c8826;
   --dt-tag-border-gray: #a8a8a8;
   --dt-tag-border-green: #42be65;
   --dt-tag-border-magenta: #ff7eb6;
@@ -435,6 +437,7 @@
   --dt-tag-color-blue: #0043ce;
   --dt-tag-color-cool-gray: #121619;
   --dt-tag-color-cyan: #00539a;
+  --dt-tag-color-gold: #1f1b22;
   --dt-tag-color-gray: #161616;
   --dt-tag-color-green: #0e6027;
   --dt-tag-color-magenta: #9f1853;
@@ -445,6 +448,7 @@
   --dt-tag-hover-blue: #b8d3ff;
   --dt-tag-hover-cool-gray: #cdd3da;
   --dt-tag-hover-cyan: #99daff;
+  --dt-tag-hover-gold: #cab136;
   --dt-tag-hover-gray: #d1d1d1;
   --dt-tag-hover-green: #74e792;
   --dt-tag-hover-magenta: #ffbdda;
@@ -660,6 +664,7 @@
   --dt-tag-background-blue: #d0e2ff;
   --dt-tag-background-cool-gray: #dde1e6;
   --dt-tag-background-cyan: #bae6ff;
+  --dt-tag-background-gold: #cfb63b;
   --dt-tag-background-gray: #e0e0e0;
   --dt-tag-background-green: #a7f0ba;
   --dt-tag-background-magenta: #ffd6e8;
@@ -670,6 +675,7 @@
   --dt-tag-border-blue: #78a9ff;
   --dt-tag-border-cool-gray: #a2a9b0;
   --dt-tag-border-cyan: #33b1ff;
+  --dt-tag-border-gold: #9c8826;
   --dt-tag-border-gray: #a8a8a8;
   --dt-tag-border-green: #42be65;
   --dt-tag-border-magenta: #ff7eb6;
@@ -680,6 +686,7 @@
   --dt-tag-color-blue: #0043ce;
   --dt-tag-color-cool-gray: #121619;
   --dt-tag-color-cyan: #00539a;
+  --dt-tag-color-gold: #1f1b22;
   --dt-tag-color-gray: #161616;
   --dt-tag-color-green: #0e6027;
   --dt-tag-color-magenta: #9f1853;
@@ -690,6 +697,7 @@
   --dt-tag-hover-blue: #b8d3ff;
   --dt-tag-hover-cool-gray: #cdd3da;
   --dt-tag-hover-cyan: #99daff;
+  --dt-tag-hover-gold: #cab136;
   --dt-tag-hover-gray: #d1d1d1;
   --dt-tag-hover-green: #74e792;
   --dt-tag-hover-magenta: #ffbdda;
@@ -905,6 +913,7 @@
   --dt-tag-background-blue: #0043ce;
   --dt-tag-background-cool-gray: #4d5358;
   --dt-tag-background-cyan: #00539a;
+  --dt-tag-background-gold: #cfb63b;
   --dt-tag-background-gray: #525252;
   --dt-tag-background-green: #0e6027;
   --dt-tag-background-magenta: #9f1853;
@@ -915,6 +924,7 @@
   --dt-tag-border-blue: #4589ff;
   --dt-tag-border-cool-gray: #878d96;
   --dt-tag-border-cyan: #1192e8;
+  --dt-tag-border-gold: #cfb63b;
   --dt-tag-border-gray: #8d8d8d;
   --dt-tag-border-green: #24a148;
   --dt-tag-border-magenta: #ee5396;
@@ -925,6 +935,7 @@
   --dt-tag-color-blue: #d0e2ff;
   --dt-tag-color-cool-gray: #f2f4f8;
   --dt-tag-color-cyan: #bae6ff;
+  --dt-tag-color-gold: #1f1b22;
   --dt-tag-color-gray: #f4f4f4;
   --dt-tag-color-green: #a7f0ba;
   --dt-tag-color-magenta: #ffd6e8;
@@ -935,6 +946,7 @@
   --dt-tag-hover-blue: #0053ff;
   --dt-tag-hover-cool-gray: #5d646a;
   --dt-tag-hover-cyan: #0066bd;
+  --dt-tag-hover-gold: #cab136;
   --dt-tag-hover-gray: #636363;
   --dt-tag-hover-green: #11742f;
   --dt-tag-hover-magenta: #bf1d63;
@@ -1150,6 +1162,7 @@
   --dt-tag-background-blue: #0043ce;
   --dt-tag-background-cool-gray: #4d5358;
   --dt-tag-background-cyan: #00539a;
+  --dt-tag-background-gold: #cfb63b;
   --dt-tag-background-gray: #525252;
   --dt-tag-background-green: #0e6027;
   --dt-tag-background-magenta: #9f1853;
@@ -1160,6 +1173,7 @@
   --dt-tag-border-blue: #4589ff;
   --dt-tag-border-cool-gray: #878d96;
   --dt-tag-border-cyan: #1192e8;
+  --dt-tag-border-gold: #cfb63b;
   --dt-tag-border-gray: #8d8d8d;
   --dt-tag-border-green: #24a148;
   --dt-tag-border-magenta: #ee5396;
@@ -1170,6 +1184,7 @@
   --dt-tag-color-blue: #d0e2ff;
   --dt-tag-color-cool-gray: #f2f4f8;
   --dt-tag-color-cyan: #bae6ff;
+  --dt-tag-color-gold: #1f1b22;
   --dt-tag-color-gray: #f4f4f4;
   --dt-tag-color-green: #a7f0ba;
   --dt-tag-color-magenta: #ffd6e8;
@@ -1180,6 +1195,7 @@
   --dt-tag-hover-blue: #0053ff;
   --dt-tag-hover-cool-gray: #5d646a;
   --dt-tag-hover-cyan: #0066bd;
+  --dt-tag-hover-gold: #cab136;
   --dt-tag-hover-gray: #636363;
   --dt-tag-hover-green: #11742f;
   --dt-tag-hover-magenta: #bf1d63;

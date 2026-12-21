@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.76.0
+version: 1.77.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-21
@@ -983,6 +983,17 @@ This log holds every decision record required by [GOV-002]. Records are never de
   - A Foundations, Color page in Storybook shows the ramps, the semantic tokens, the status colors, the chart colors and these rules.
 - Principle applied ([DS-002]): P2 Inclusive, P5 Consistency.
 - Documents changed: [FND-002] 2.0.0, [FND-003] 1.7.0, [FND-008] 1.7.0, [FND-001] 1.5.2, [QA-001] 1.7.0, [QA-003] 2.2.0.
+
+### DEC-080 Gold accent in the header and the tag
+- Date: 2026-12-21
+- Status: accepted
+- Owner: Betha
+- Consulted: Design System Lead
+- Context: [DEC-079] made gold the DTrust accent and added `background-brand-accent`, but no component used it.
+- Options: leave gold to product teams; use it in a few named places in core components.
+- Decision: gold appears in two places. The header shows the DTrust brand mark before the product name: a purple square and a narrow gold bar ([CMP-014]). The mark is on by default and turns off when a client logo replaces it. The tag gets a gold color for the highlight variant, with dark text, to mark a new or featured item ([CMP-018]). Gold stays out of status, severity, buttons and links ([FND-002]). The data table has no pinned or featured row marker and the avatar has no color options, so gold is not added there.
+- Principle applied ([DS-002]): P5 Consistency.
+- Documents changed: [FND-002] 2.1.0, [CMP-014] 2.12.0, [CMP-018] 2.10.0.
 
 ## Open decisions
 

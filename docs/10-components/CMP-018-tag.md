@@ -1,11 +1,11 @@
 ---
 id: CMP-018
 title: Tag
-version: 2.9.5
+version: 2.10.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-20
-depends_on: [CMP-001@2.42.0, CON-003@1.10.4, FND-002@2.0.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.7.0]
+last_reviewed: 2026-12-21
+depends_on: [CMP-001@2.42.0, CON-003@1.10.4, FND-002@2.1.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.7.0]
 related: [CMP-022, CMP-027, CON-002, ENG-002, FND-001, FND-003, GOV-004, PAT-002, QA-002, QA-003, REL-001]
 ---
 
@@ -32,6 +32,7 @@ Lifecycle status: Preview ([CON-002]), since [GOV-004] [DEC-018]. The React comp
 | Dismissible | A filter value the user can remove. |
 | Selectable | A filter the user can turn on or off. |
 | Operational | Opens a popover with more detail. |
+| Highlight | A gold tag with dark text that marks a new or featured item, such as "New" next to a navigation item or a title. At most one on a screen area. It never shows status or severity ([FND-002]). |
 
 ## States
 
@@ -56,7 +57,7 @@ Color tokens resolve in every theme ([FND-003]). The token check compares this t
 
 | Part | Tokens |
 |---|---|
-| Background, text, border and hover for each color | `tag-background-<color>`, `tag-color-<color>`, `tag-border-<color>`, `tag-hover-<color>`, where the color is gray, cool-gray, warm-gray, red, magenta, purple, blue, cyan, teal or green |
+| Background, text, border and hover for each color | `tag-background-<color>`, `tag-color-<color>`, `tag-border-<color>`, `tag-hover-<color>`, where the color is gray, cool-gray, warm-gray, red, magenta, purple, blue, cyan, teal, green or gold |
 | Selectable tag, selected, hover | `background-inverse`, `text-inverse`, `background-inverse-hover` |
 | Disabled | `layer-01`, `text-disabled`, `border-disabled` |
 | Focus | `focus` |
@@ -99,6 +100,7 @@ Keyboard:
 [DEC-064]: ../01-governance/GOV-004-decision-log.md#dec-064-the-specified-variants-move-to-preview-and-version-030
 [DQ-23]: ../04-quality/QA-003-design-quality-rules.md#dq-23
 [FND-001]: ../03-foundations/FND-001-token-architecture.md
+[FND-002]: ../03-foundations/FND-002-color-tokens.md
 [FND-003]: ../03-foundations/FND-003-themes.md
 [FND-004]: ../03-foundations/FND-004-spacing-and-layout.md
 [GOV-004]: ../01-governance/GOV-004-decision-log.md

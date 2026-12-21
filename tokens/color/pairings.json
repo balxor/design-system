@@ -2,7 +2,7 @@
   "$description": "Contrast pairings for semantic color tokens (FND-002, QA-001). Every pairing is tested in every theme. 4.5 applies to text, 3 to icons, borders and focus indicators. An exception is allowed only when it is listed below and in the QA-001 exception register.",
   "$extensions": {
     "dtrust": {
-      "document": "FND-002@2.0.0"
+      "document": "FND-002@2.1.0"
     }
   },
   "pairings": [
@@ -354,6 +354,11 @@
     {
       "foreground": "tag-color-green",
       "background": "tag-background-green",
+      "min": 4.5
+    },
+    {
+      "foreground": "tag-color-gold",
+      "background": "tag-background-gold",
       "min": 4.5
     },
     {

@@ -214,6 +214,7 @@ export declare const notificationBackgroundWarning: 'var(--dt-notification-backg
 export declare const tagBackgroundBlue: 'var(--dt-tag-background-blue)';
 export declare const tagBackgroundCoolGray: 'var(--dt-tag-background-cool-gray)';
 export declare const tagBackgroundCyan: 'var(--dt-tag-background-cyan)';
+export declare const tagBackgroundGold: 'var(--dt-tag-background-gold)';
 export declare const tagBackgroundGray: 'var(--dt-tag-background-gray)';
 export declare const tagBackgroundGreen: 'var(--dt-tag-background-green)';
 export declare const tagBackgroundMagenta: 'var(--dt-tag-background-magenta)';
@@ -224,6 +225,7 @@ export declare const tagBackgroundWarmGray: 'var(--dt-tag-background-warm-gray)'
 export declare const tagBorderBlue: 'var(--dt-tag-border-blue)';
 export declare const tagBorderCoolGray: 'var(--dt-tag-border-cool-gray)';
 export declare const tagBorderCyan: 'var(--dt-tag-border-cyan)';
+export declare const tagBorderGold: 'var(--dt-tag-border-gold)';
 export declare const tagBorderGray: 'var(--dt-tag-border-gray)';
 export declare const tagBorderGreen: 'var(--dt-tag-border-green)';
 export declare const tagBorderMagenta: 'var(--dt-tag-border-magenta)';
@@ -234,6 +236,7 @@ export declare const tagBorderWarmGray: 'var(--dt-tag-border-warm-gray)';
 export declare const tagColorBlue: 'var(--dt-tag-color-blue)';
 export declare const tagColorCoolGray: 'var(--dt-tag-color-cool-gray)';
 export declare const tagColorCyan: 'var(--dt-tag-color-cyan)';
+export declare const tagColorGold: 'var(--dt-tag-color-gold)';
 export declare const tagColorGray: 'var(--dt-tag-color-gray)';
 export declare const tagColorGreen: 'var(--dt-tag-color-green)';
 export declare const tagColorMagenta: 'var(--dt-tag-color-magenta)';
@@ -244,6 +247,7 @@ export declare const tagColorWarmGray: 'var(--dt-tag-color-warm-gray)';
 export declare const tagHoverBlue: 'var(--dt-tag-hover-blue)';
 export declare const tagHoverCoolGray: 'var(--dt-tag-hover-cool-gray)';
 export declare const tagHoverCyan: 'var(--dt-tag-hover-cyan)';
+export declare const tagHoverGold: 'var(--dt-tag-hover-gold)';
 export declare const tagHoverGray: 'var(--dt-tag-hover-gray)';
 export declare const tagHoverGreen: 'var(--dt-tag-hover-green)';
 export declare const tagHoverMagenta: 'var(--dt-tag-hover-magenta)';
@@ -541,6 +545,7 @@ export interface ThemeColors {
   tagBackgroundBlue: string;
   tagBackgroundCoolGray: string;
   tagBackgroundCyan: string;
+  tagBackgroundGold: string;
   tagBackgroundGray: string;
   tagBackgroundGreen: string;
   tagBackgroundMagenta: string;
@@ -551,6 +556,7 @@ export interface ThemeColors {
   tagBorderBlue: string;
   tagBorderCoolGray: string;
   tagBorderCyan: string;
+  tagBorderGold: string;
   tagBorderGray: string;
   tagBorderGreen: string;
   tagBorderMagenta: string;
@@ -561,6 +567,7 @@ export interface ThemeColors {
   tagColorBlue: string;
   tagColorCoolGray: string;
   tagColorCyan: string;
+  tagColorGold: string;
   tagColorGray: string;
   tagColorGreen: string;
   tagColorMagenta: string;
@@ -571,6 +578,7 @@ export interface ThemeColors {
   tagHoverBlue: string;
   tagHoverCoolGray: string;
   tagHoverCyan: string;
+  tagHoverGold: string;
   tagHoverGray: string;
   tagHoverGreen: string;
   tagHoverMagenta: string;
