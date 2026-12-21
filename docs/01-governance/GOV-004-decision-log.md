@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.77.0
+version: 1.78.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-21
@@ -995,6 +995,17 @@ This log holds every decision record required by [GOV-002]. Records are never de
 - Principle applied ([DS-002]): P5 Consistency.
 - Documents changed: [FND-002] 2.1.0, [CMP-014] 2.12.0, [CMP-018] 2.10.0.
 
+### DEC-081 Pinned rows in the data table and avatar colors
+- Date: 2026-12-21
+- Status: accepted
+- Owner: Betha
+- Consulted: Design System Lead
+- Context: [DEC-080] left two uses of gold for later, because the data table had no way to mark a row and the avatar had no color options.
+- Options: let products build a row marker and avatar colors themselves; add both to the components in Preview.
+- Decision: the advanced data table can show a star button at the start of each row that pins the row ([CMP-017]). A pinned row has a gold star. Its outline is Gold 80 in light themes and Gold 40 in dark themes, so it reaches 3:1 on every row background. The product or the table keeps the pinned rows, and pinned rows can come first in the sort order. The star works with selection, sorting, virtual, grouped and nested rows. The `Star` icon is added ([FND-007]). The avatar gets a color option for its initials: neutral by default, purple for the signed in user, gold for a featured person ([CMP-060]). Every text color on these fills reaches 4.5:1 in every theme ([FND-002]).
+- Principle applied ([DS-002]): P2 Inclusive, P5 Consistency.
+- Documents changed: [FND-002] 2.2.0, [FND-007] 2.17.0, [CMP-017] 1.14.0, [CMP-060] 1.1.0.
+
 ## Open decisions
 
 None. A new open item is added here with the document that needs it.
@@ -1123,6 +1134,7 @@ None. A new open item is added here with the document that needs it.
 [DEC-075]: #dec-075-split-button-edit-in-place-treemap-and-event-calendar
 [DEC-076]: #dec-076-split-button-edit-in-place-treemap-and-event-calendar-move-to-preview
 [DEC-079]: #dec-079-dtrust-brand-palette
+[DEC-080]: #dec-080-gold-accent-in-the-header-and-the-tag
 [DOC-001]: ../07-documentation/DOC-001-documentation-standard.md
 [DOC-002]: ../07-documentation/DOC-002-traceability-matrix.md
 [DOC-003]: ../07-documentation/DOC-003-change-impact-procedure.md

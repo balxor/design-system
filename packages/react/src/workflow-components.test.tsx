@@ -159,6 +159,16 @@ describe('CMP-060 Avatar and person', () => {
     expect(screen.getByRole('img', { name: 'Rina Hartono (sample)' })).toHaveTextContent('RH');
   });
 
+  it('fills the initials in neutral, purple or gold', async () => {
+    const { container } = render(<><Avatar name="Rina Hartono (sample)" /><Avatar name="Budi Santoso (sample)" color="purple" /><Avatar name="Maya Putri (sample)" color="gold" /><Avatar color="gold" /></>);
+    const [neutral, purple, gold, unassigned] = screen.getAllByRole('img');
+    expect(neutral.className).not.toMatch(/purple|gold/);
+    expect(purple).toHaveClass('dt--avatar--purple');
+    expect(gold).toHaveClass('dt--avatar--gold');
+    expect(unassigned).not.toHaveClass('dt--avatar--gold');
+    await expectNoAxeViolations(container);
+  });
+
   it('reads the name of a person once, and says when nobody is assigned', async () => {
     const { container } = render(<><Person name="Rina Hartono (sample)" detail="Analyst" /><Person /></>);
     expect(screen.queryByRole('img')).toBeNull();

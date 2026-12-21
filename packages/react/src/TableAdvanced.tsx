@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight, Columns3Cog } from '@balxor/icons';
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight, Columns3Cog, Star } from '@balxor/icons';
 import { Button } from './Button';
 import { Search } from './Fields';
 import { SkeletonText } from './Loading';
@@ -71,6 +71,18 @@ export interface DataTableAdvancedProps<Row extends { id: string }> extends Omit
   getSubRows?: (row: Row) => Row[] | undefined;
   /** Called when the user saves a cell that has `edit`. */
   onCellEdit?: (row: Row, key: keyof Row & string, value: string) => void;
+  /** Adds a star button to each row that pins the row, such as an alert the user follows. */
+  pinRows?: boolean;
+  /** The pinned rows, when the product keeps them, such as in a saved view (PAT-002). */
+  pinnedRowIds?: string[];
+  /** The pinned rows to start with, when the table keeps them. */
+  defaultPinnedRowIds?: string[];
+  /** Called with the ids of the pinned rows when the user pins or unpins a row. */
+  onPinChange?: (ids: string[]) => void;
+  /** Shows pinned rows first, at each level and in each group, in the sort order. */
+  pinnedRowsFirst?: boolean;
+  /** Name of the pin button of a row, for other languages. Defaults to "Pin " and the name of the row. */
+  pinLabel?: (rowName: string) => string;
 }
 
 type Node<Row> = { row: Row; children: Node<Row>[] };
@@ -112,6 +124,12 @@ export function DataTableAdvanced<Row extends { id: string }>({
   groupBy,
   getSubRows,
   onCellEdit,
+  pinRows = false,
+  pinnedRowIds,
+  defaultPinnedRowIds,
+  onPinChange,
+  pinnedRowsFirst = false,
+  pinLabel = (rowName) => `Pin ${rowName}`,
 }: DataTableAdvancedProps<Row>) {
   const id = useDtId('table');
   const [sort, setSort] = useState<{ key: string; direction: Direction }>(initialSort ?? { key: '', direction: 'none' });
@@ -122,6 +140,9 @@ export function DataTableAdvanced<Row extends { id: string }>({
     if (selectedIds === undefined) setInnerSelected(ids);
     onSelectionChange?.(ids);
   };
+  const [innerPinned, setInnerPinned] = useState<string[]>(defaultPinnedRowIds ?? []);
+  const pinnedRows = pinnedRowIds ?? innerPinned;
+  const pinnedSet = useMemo(() => new Set(pinnedRows), [pinnedRows]);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState('');
   const [stored, setStored] = useState<DataTableColumnLayout[]>(() => initialLayout ?? headers.map(layoutOf));
@@ -153,17 +174,19 @@ export function DataTableAdvanced<Row extends { id: string }>({
   const selectable = !!batchActions?.length;
   const textOf = (r: Row) => (searchText ? searchText(r) : headers.map((h) => String(r[h.key] ?? '')).join(' '));
   const searching = query.trim() !== '';
+  // Pinned rows move ahead of the others and keep the sort order among themselves.
+  const firstPinned = (list: Row[]) => (pinnedRowsFirst ? [...list.filter((r) => pinnedSet.has(r.id)), ...list.filter((r) => !pinnedSet.has(r.id))] : list);
   // Rows that match the search, or have a match below them, sorted within each level.
   const sorted = useMemo(() => {
     const q = query.trim().toLowerCase();
     const build = (list: Row[], all: boolean): Node<Row>[] =>
-      sortRows(list, headers, sort).flatMap((row) => {
+      firstPinned(sortRows(list, headers, sort)).flatMap((row) => {
         const match = all || textOf(row).toLowerCase().includes(q);
         const children = build(getSubRows?.(row) ?? [], match);
         return match || children.length ? [{ row, children }] : [];
       });
     return build(rows, q === '');
-  }, [rows, query, headers, sort]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rows, query, headers, sort, pinnedRowsFirst && pinnedSet]); // eslint-disable-line react-hooks/exhaustive-deps
   const paged = !!pageSizes && !groupBy;
   const pages = Math.max(1, Math.ceil(sorted.length / pageSize));
   const current = Math.min(page, pages);
@@ -234,6 +257,14 @@ export function DataTableAdvanced<Row extends { id: string }>({
     select(next, `${next.length} ${itemName} selected`);
   };
 
+  const togglePin = (row: Row, name: string) => {
+    const pinned = pinnedSet.has(row.id);
+    const next = pinned ? pinnedRows.filter((p) => p !== row.id) : [...pinnedRows, row.id];
+    if (pinnedRowIds === undefined) setInnerPinned(next);
+    onPinChange?.(next);
+    setAnnouncement(`${name} ${pinned ? 'unpinned' : 'pinned'}`);
+  };
+
   const toggleSort = (h: DataTableHeader<Row>) => {
     const next: Direction = sort.key !== h.key || sort.direction === 'none' ? 'ascending' : sort.direction === 'ascending' ? 'descending' : 'none';
     setSort({ key: h.key, direction: next });
@@ -288,14 +319,16 @@ export function DataTableAdvanced<Row extends { id: string }>({
   };
 
   const empty = !loading && items.length === 0;
-  const colCount = columns.length + (selectable ? 1 : 0) + (renderExpanded ? 1 : 0);
+  const colCount = columns.length + (selectable ? 1 : 0) + (renderExpanded ? 1 : 0) + (pinRows ? 1 : 0);
   const batchOpen = selectable && selected.length > 0;
-  const controls = (renderExpanded ? 1 : 0) + (selectable ? 1 : 0);
+  // Control columns, in their order at the start of each row.
+  const controlKeys = [renderExpanded && 'expand', selectable && 'select', pinRows && 'pin'].filter(Boolean) as ('expand' | 'select' | 'pin')[];
+  const controls = controlKeys.length;
   const tableWidth = controls * CONTROL_WIDTH + shownLayout.reduce((sum, l) => sum + widthOf(l), 0);
   /** Class and position of a pinned cell. A number is the index of a visible column. */
-  const pin = (index: number | 'expand' | 'select'): { className?: string; style?: { insetInlineStart: number } } => {
+  const pin = (index: number | 'expand' | 'select' | 'pin'): { className?: string; style?: { insetInlineStart: number } } => {
     if (!hasPinned || (typeof index === 'number' && !shownLayout[index].pinned)) return {};
-    if (typeof index !== 'number') return { className: 'dt--table__cell--pinned', style: { insetInlineStart: index === 'expand' ? 0 : (controls - 1) * CONTROL_WIDTH } };
+    if (typeof index !== 'number') return { className: 'dt--table__cell--pinned', style: { insetInlineStart: controlKeys.indexOf(index) * CONTROL_WIDTH } };
     return {
       className: cx('dt--table__cell--pinned', !shownLayout[index + 1]?.pinned && 'dt--table__cell--pinned-last'),
       style: { insetInlineStart: controls * CONTROL_WIDTH + shownLayout.slice(0, index).reduce((sum, l) => sum + widthOf(l), 0) },
@@ -422,6 +455,11 @@ export function DataTableAdvanced<Row extends { id: string }>({
                   />
                 </th>
               )}
+              {pinRows && (
+                <th scope="col" style={pin('pin').style} className={cx('dt--table__control', pin('pin').className)}>
+                  <span className="dt--visually-hidden">Pinned</span>
+                </th>
+              )}
               {columns.map((h, ci) => {
                 const direction: Direction = sort.key === h.key ? sort.direction : 'none';
                 const Icon = direction === 'ascending' ? ArrowUp : direction === 'descending' ? ArrowDown : ArrowUpDown;
@@ -531,6 +569,19 @@ export function DataTableAdvanced<Row extends { id: string }>({
                       {selectable && (
                         <td style={pin('select').style} className={cx('dt--table__control', pin('select').className)}>
                           <Checkbox label={<span className="dt--visually-hidden">{`Select ${first}`}</span>} checked={isSelected} onChange={() => toggleRow(row)} />
+                        </td>
+                      )}
+                      {pinRows && (
+                        <td style={pin('pin').style} className={cx('dt--table__control', 'dt--table__control--pin', pin('pin').className)}>
+                          <button
+                            type="button"
+                            className={cx('dt--table__pin', pinnedSet.has(row.id) && 'dt--table__pin--pinned')}
+                            aria-label={pinLabel(first)}
+                            aria-pressed={pinnedSet.has(row.id)}
+                            onClick={() => togglePin(row, first)}
+                          >
+                            <Star size={16} aria-hidden />
+                          </button>
                         </td>
                       )}
                       {columns.map((h, ci) => (

@@ -132,6 +132,43 @@ describe('CMP-017 grouped and nested rows', () => {
   });
 });
 
+describe('CMP-017 pinned rows', () => {
+  const firstColumn = () => screen.getAllByRole('row').slice(1).map((r) => within(r).getAllByRole('cell')[1].textContent);
+
+  it('pins a row with a named toggle button and announces it', async () => {
+    const user = userEvent.setup();
+    const onPinChange = vi.fn();
+    const { container } = render(table({ pinRows: true, onPinChange }));
+    const pin = screen.getByRole('button', { name: 'Pin web-02' });
+    expect(pin).toHaveAttribute('aria-pressed', 'false');
+    await user.click(pin);
+    expect(pin).toHaveAttribute('aria-pressed', 'true');
+    expect(onPinChange).toHaveBeenLastCalledWith(['2']);
+    expect(screen.getByRole('status')).toHaveTextContent('web-02 pinned');
+    pin.focus();
+    await user.keyboard('{Enter}');
+    expect(pin).toHaveAttribute('aria-pressed', 'false');
+    expect(onPinChange).toHaveBeenLastCalledWith([]);
+    await expectNoAxeViolations(container);
+  });
+
+  it('shows pinned rows first in the sort order, with a controlled list and another language', async () => {
+    const user = userEvent.setup();
+    render(table({ pinRows: true, pinnedRowIds: ['3', '2'], pinnedRowsFirst: true, pinLabel: (name) => `Sematkan ${name}`, initialSort: { key: 'name', direction: 'ascending' } }));
+    expect(firstColumn()).toEqual(['db-01', 'web-02', 'web-01']);
+    expect(screen.getByRole('button', { name: 'Sematkan db-01' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: /Host/ }));
+    expect(firstColumn()).toEqual(['web-02', 'db-01', 'web-01']);
+  });
+
+  it('works with selection and grouped rows', async () => {
+    render(table({ pinRows: true, defaultPinnedRowIds: ['3'], pinnedRowsFirst: true, groupBy: 'site', batchActions: [{ label: 'Restart', onClick: () => {} }] }));
+    const jakarta = screen.getAllByRole('row').filter((r) => within(r).queryByRole('button', { name: /^Pin / }));
+    expect(within(jakarta[0]).getByRole('button', { name: 'Pin db-01' })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(jakarta[0]).getByRole('checkbox', { name: 'Select db-01' })).toBeInTheDocument();
+  });
+});
+
 describe('CMP-017 editing in cells', () => {
   function Editable({ onSave }: { onSave: (value: string) => void }) {
     const [rows, setRows] = useState(ROWS);

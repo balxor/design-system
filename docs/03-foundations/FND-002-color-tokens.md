@@ -1,12 +1,12 @@
 ---
 id: FND-002
 title: Color tokens
-version: 2.1.0
+version: 2.2.0
 status: approved
 owner: Design Lead (core)
 last_reviewed: 2026-12-21
 depends_on: [FND-001@1.5.2, QA-001@1.7.0]
-related: [CMP-014, CMP-015, CMP-018, CMP-027, FND-003, FND-007, FND-008, GOV-004, PAT-003, QA-002]
+related: [CMP-014, CMP-015, CMP-017, CMP-018, CMP-027, CMP-060, FND-003, FND-007, FND-008, GOV-004, PAT-003, QA-002]
 ---
 
 # Color tokens
@@ -69,12 +69,12 @@ In the White theme, `background-brand`, `interactive`, `border-interactive`, `fo
 | Neutral | About 80% | Backgrounds, layers, borders, text and secondary buttons |
 | Purple | About 12% | Every interactive element: primary buttons, links, focus, selected items |
 | Status | About 5% | Severity and status messages ([CMP-027], [CMP-015]) |
-| Gold | About 3% | Brand accent only: the bar of the brand mark in the header ([CMP-014]) and the highlight tag for a new or featured item ([CMP-018]) |
+| Gold | About 3% | Brand accent only: the bar of the brand mark in the header ([CMP-014]), the highlight tag for a new or featured item ([CMP-018]), the star of a pinned table row ([CMP-017]) and the initials of a featured person ([CMP-060]) |
 
 Rules for the brand colors:
 
 - Purple is used for what the user can act on, and not for decoration.
-- Gold 50 reaches 2.0:1 on white. On light surfaces it is used only as a fill with `text-on-brand-accent`, never as text, an icon or the only sign of a state. On dark surfaces it may be text or an icon: it reaches 8.4:1 on `neutral-100`.
+- Gold 50 reaches 2.0:1 on white. On light surfaces it is used only as a fill with `text-on-brand-accent`, or as the fill of an icon with a Gold 80 outline, and never as text or an outline icon. On dark surfaces it may be text or an icon: it reaches 8.4:1 on `neutral-100`.
 - Gold is never a status color, a button or a link. Medium severity is yellow (`support-caution-minor`), and gold is not placed next to a severity indicator.
 - A status color always comes with a label or an icon ([QA-001]).
 
@@ -141,8 +141,10 @@ A pairing that fails with the current values is allowed only when it is listed a
 
 [CMP-014]: ../10-components/CMP-014-ui-shell.md
 [CMP-015]: ../10-components/CMP-015-notification.md
+[CMP-017]: ../10-components/CMP-017-data-table.md
 [CMP-018]: ../10-components/CMP-018-tag.md
 [CMP-027]: ../10-components/CMP-027-status-indicator.md
+[CMP-060]: ../10-components/CMP-060-avatar-and-person.md
 [DEC-079]: ../01-governance/GOV-004-decision-log.md#dec-079-dtrust-brand-palette
 [FND-001]: FND-001-token-architecture.md
 [FND-003]: FND-003-themes.md

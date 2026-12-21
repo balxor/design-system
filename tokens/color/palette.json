@@ -2,7 +2,7 @@
   "$description": "Primitive palette: ten grades per hue from 10 (lightest) to 100 (darkest), a hover value for each grade, plus white and black. Values are set in GOV-004, DEC-079. Only token definitions use these tokens.",
   "$extensions": {
     "dtrust": {
-      "document": "FND-002@2.1.0"
+      "document": "FND-002@2.2.0"
     }
   },
   "neutral": {

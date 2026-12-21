@@ -6,6 +6,7 @@ import { cx, initials, useDtId } from './util';
 // CMP-060 Avatar and person
 
 export type AvatarSize = 'sm' | 'md' | 'lg';
+export type AvatarColor = 'neutral' | 'purple' | 'gold';
 
 export interface AvatarProps {
   /** Such as "Rina Hartono (sample)". Without a name, the avatar shows that nobody is assigned. */
@@ -15,17 +16,19 @@ export interface AvatarProps {
   size?: AvatarSize;
   /** Hides the avatar from assistive technology, for a place where the name is next to it. */
   decorative?: boolean;
+  /** Fill behind the initials. Neutral is the default; purple and gold mark the signed in user or a featured person (FND-002). */
+  color?: AvatarColor;
 }
 
 const UNASSIGNED = 'Unassigned';
 
-export function Avatar({ name, src, size = 'md', decorative = false }: AvatarProps) {
+export function Avatar({ name, src, size = 'md', decorative = false, color = 'neutral' }: AvatarProps) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [src]);
   const letters = name ? initials(name) : '';
   return (
     <span
-      className={cx('dt--avatar', `dt--avatar--${size}`, !name && 'dt--avatar--unassigned')}
+      className={cx('dt--avatar', `dt--avatar--${size}`, name && color !== 'neutral' && `dt--avatar--${color}`, !name && 'dt--avatar--unassigned')}
       {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': name ?? UNASSIGNED })}
     >
       {name && src && !failed ? <img src={src} alt="" onError={() => setFailed(true)} /> : letters || <User size={size === 'lg' ? 24 : 16} aria-hidden />}
@@ -41,10 +44,10 @@ export interface PersonProps extends Omit<AvatarProps, 'decorative'> {
 }
 
 /** An avatar with the name next to it. */
-export function Person({ name, src, size = 'sm', detail, href }: PersonProps) {
+export function Person({ name, src, size = 'sm', detail, href, color }: PersonProps) {
   return (
     <span className="dt--person">
-      <Avatar name={name} src={src} size={size} decorative />
+      <Avatar name={name} src={src} size={size} color={color} decorative />
       <span className="dt--person__text">
         {href && name ? (
           <a className="dt--link" href={href}>

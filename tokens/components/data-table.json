@@ -1,0 +1,48 @@
+{
+  "$description": "Component tokens for the data table component (CMP-017), one group per theme. Only this component uses them (FND-001).",
+  "$extensions": {
+    "dtrust": {
+      "document": "CMP-017@1.14.0"
+    }
+  },
+  "white": {
+    "data-table-pin-fill": {
+      "$type": "color",
+      "$value": "{gold.50}"
+    },
+    "data-table-pin-stroke": {
+      "$type": "color",
+      "$value": "{gold.80}"
+    }
+  },
+  "g10": {
+    "data-table-pin-fill": {
+      "$type": "color",
+      "$value": "{gold.50}"
+    },
+    "data-table-pin-stroke": {
+      "$type": "color",
+      "$value": "{gold.80}"
+    }
+  },
+  "g90": {
+    "data-table-pin-fill": {
+      "$type": "color",
+      "$value": "{gold.50}"
+    },
+    "data-table-pin-stroke": {
+      "$type": "color",
+      "$value": "{gold.40}"
+    }
+  },
+  "g100": {
+    "data-table-pin-fill": {
+      "$type": "color",
+      "$value": "{gold.50}"
+    },
+    "data-table-pin-stroke": {
+      "$type": "color",
+      "$value": "{gold.40}"
+    }
+  }
+}

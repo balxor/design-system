@@ -15,7 +15,7 @@ const meta = {
   title: 'Preview/Avatar and person',
   component: Person,
   args: { name: 'Rina Hartono (sample)', detail: 'Analyst, shift A', size: 'md' },
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, detail: { control: 'text' } },
+  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, color: { control: 'inline-radio', options: ['neutral', 'purple', 'gold'] }, detail: { control: 'text' } },
 } satisfies Meta<typeof Person>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -44,6 +44,16 @@ export const Group: Story = {
     <div style={{ ...row, minBlockSize: 320, alignItems: 'flex-start' }}>
       <AvatarGroup label="Assigned to incident 1042" people={PEOPLE} />
       <AvatarGroup label="Assigned to incident 1043" people={PEOPLE.slice(0, 2)} />
+    </div>
+  ),
+};
+// Purple marks the signed in user and gold a featured person. Neutral is the default.
+export const Colors: Story = {
+  render: () => (
+    <div style={row}>
+      <Person name="Rina Hartono (sample)" detail="Neutral" size="md" />
+      <Person name="Budi Santoso (sample)" detail="Purple, signed in user" size="md" color="purple" />
+      <Person name="Maya Putri (sample)" detail="Gold, featured" size="md" color="gold" />
     </div>
   ),
 };

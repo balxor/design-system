@@ -1,11 +1,11 @@
 ---
 id: FND-007
 title: Icons
-version: 2.16.2
+version: 2.17.0
 status: approved
 owner: Design Lead (core)
-last_reviewed: 2026-12-20
-depends_on: [FND-001@1.5.2, FND-002@2.1.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.7.0, ENG-002@1.22.0]
+last_reviewed: 2026-12-21
+depends_on: [FND-001@1.5.2, FND-002@2.2.0, FND-004@1.14.0, FND-005@1.6.2, QA-001@1.7.0, ENG-002@1.22.0]
 related: [CMP-002, CMP-004, CMP-006, CMP-009, CMP-011, CMP-012, CMP-014, CMP-015, CMP-017, CMP-019, CMP-022, CMP-023, CMP-025, CMP-027, CMP-028, CMP-031, CMP-032, CMP-033, CMP-035, CMP-037, CMP-038, CMP-043, CMP-044, CMP-048, CMP-049, CMP-054, CMP-055, CMP-058, CMP-059, CMP-060, CMP-066, CMP-069, CMP-071, CON-001, GOV-004, PAT-004, QA-003]
 ---
 
@@ -40,6 +40,7 @@ The package exports these icons:
 | `GripVertical` | Move handle of a widget on a dashboard ([CMP-043]) |
 | `Server`, `Database`, `Layers`, `Globe` | Service, database, queue and external service in a service map ([CMP-048]) |
 | `Columns3Cog` | Opens the column settings of a data table ([CMP-017]) |
+| `Star` | Pins a row of a data table; filled in gold when the row is pinned ([CMP-017]) |
 | `Cloud`, `BrickWall`, `Router`, `Network`, `Monitor`, `Wifi` | Internet, firewall, router, switch, workstation and access point in a network topology ([CMP-049]) |
 | `Maximize2` | Expands a widget into a large dialog ([CMP-044]) |
 | `Info` | Information status ([FND-002]) |

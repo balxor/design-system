@@ -63,6 +63,7 @@ import {
   Server as LucideServer,
   ShieldAlert as LucideShieldAlert,
   Siren as LucideSiren,
+  Star as LucideStar,
   Trash2 as LucideTrash2,
   TriangleAlert as LucideTriangleAlert,
   Upload as LucideUpload,
@@ -120,6 +121,7 @@ export const Router = dtrustIcon(LucideRouter, 'Router');
 export const Wifi = dtrustIcon(LucideWifi, 'Wifi');
 export const Columns3 = dtrustIcon(LucideColumns3, 'Columns3');
 export const Columns3Cog = dtrustIcon(LucideColumns3Cog, 'Columns3Cog');
+export const Star = dtrustIcon(LucideStar, 'Star');
 export const Info = dtrustIcon(LucideInfo, 'Info');
 export const Menu = dtrustIcon(LucideMenu, 'Menu');
 export const Minus = dtrustIcon(LucideMinus, 'Minus');

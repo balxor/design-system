@@ -111,6 +111,9 @@ export const ThousandsOfRows: Story = {
   args: { title: 'All alerts', description: '10,000 alerts from the last 30 days, sample data.', rows: MANY, pageSizes: undefined, renderExpanded: undefined, batchActions: undefined, scrollHeight: '24rem', size: 'sm', virtual: true },
 };
 
+// The star pins an alert the analyst follows. Pinned alerts come first and keep the sort order among themselves.
+export const PinnedRows: Story = { args: { pinRows: true, defaultPinnedRowIds: ['a3', 'a5'], pinnedRowsFirst: true } };
+
 export const GroupedRows: Story = { args: { rows: ALERTS.slice(0, 10), pageSizes: undefined, renderExpanded: undefined, groupBy: 'severity' } };
 
 type Device = { id: string; name: string; type: string; address: string; use: number; parts?: Device[] };

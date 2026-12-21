@@ -187,6 +187,8 @@ export const buttonTertiaryHover = 'var(--dt-button-tertiary-hover)';
 export const contentSwitcherBackground = 'var(--dt-content-switcher-background)';
 export const contentSwitcherBackgroundHover = 'var(--dt-content-switcher-background-hover)';
 export const contentSwitcherSelected = 'var(--dt-content-switcher-selected)';
+export const dataTablePinFill = 'var(--dt-data-table-pin-fill)';
+export const dataTablePinStroke = 'var(--dt-data-table-pin-stroke)';
 export const notificationActionHover = 'var(--dt-notification-action-hover)';
 export const notificationActionTertiaryInverse = 'var(--dt-notification-action-tertiary-inverse)';
 export const notificationActionTertiaryInverseActiveError = 'var(--dt-notification-action-tertiary-inverse-active-error)';
@@ -519,6 +521,8 @@ export const themes = {
     "contentSwitcherBackground": "#e6e3e8",
     "contentSwitcherBackgroundHover": "#dad6de",
     "contentSwitcherSelected": "#ffffff",
+    "dataTablePinFill": "#cfb63b",
+    "dataTablePinStroke": "#77681d",
     "notificationActionHover": "#ffffff",
     "notificationActionTertiaryInverse": "#ffffff",
     "notificationActionTertiaryInverseActiveError": "#ffb3b8",
@@ -767,6 +771,8 @@ export const themes = {
     "contentSwitcherBackground": "#e6e3e8",
     "contentSwitcherBackgroundHover": "#dad6de",
     "contentSwitcherSelected": "#ffffff",
+    "dataTablePinFill": "#cfb63b",
+    "dataTablePinStroke": "#77681d",
     "notificationActionHover": "#ffffff",
     "notificationActionTertiaryInverse": "#ffffff",
     "notificationActionTertiaryInverseActiveError": "#ffb3b8",
@@ -1015,6 +1021,8 @@ export const themes = {
     "contentSwitcherBackground": "rgba(0, 0, 0, 0)",
     "contentSwitcherBackgroundHover": "rgba(151, 143, 158, 0.12)",
     "contentSwitcherSelected": "rgba(151, 143, 158, 0.24)",
+    "dataTablePinFill": "#cfb63b",
+    "dataTablePinStroke": "#e1d184",
     "notificationActionHover": "#564e5d",
     "notificationActionTertiaryInverse": "#813db8",
     "notificationActionTertiaryInverseActiveError": "#4e256f",
@@ -1263,6 +1271,8 @@ export const themes = {
     "contentSwitcherBackground": "rgba(0, 0, 0, 0)",
     "contentSwitcherBackgroundHover": "rgba(151, 143, 158, 0.12)",
     "contentSwitcherSelected": "rgba(151, 143, 158, 0.24)",
+    "dataTablePinFill": "#cfb63b",
+    "dataTablePinStroke": "#e1d184",
     "notificationActionHover": "#403844",
     "notificationActionTertiaryInverse": "#813db8",
     "notificationActionTertiaryInverseActiveError": "#4e256f",

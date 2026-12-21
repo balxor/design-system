@@ -195,6 +195,8 @@ export declare const buttonTertiaryHover: 'var(--dt-button-tertiary-hover)';
 export declare const contentSwitcherBackground: 'var(--dt-content-switcher-background)';
 export declare const contentSwitcherBackgroundHover: 'var(--dt-content-switcher-background-hover)';
 export declare const contentSwitcherSelected: 'var(--dt-content-switcher-selected)';
+export declare const dataTablePinFill: 'var(--dt-data-table-pin-fill)';
+export declare const dataTablePinStroke: 'var(--dt-data-table-pin-stroke)';
 export declare const notificationActionHover: 'var(--dt-notification-action-hover)';
 export declare const notificationActionTertiaryInverse: 'var(--dt-notification-action-tertiary-inverse)';
 export declare const notificationActionTertiaryInverseActiveError: 'var(--dt-notification-action-tertiary-inverse-active-error)';
@@ -526,6 +528,8 @@ export interface ThemeColors {
   contentSwitcherBackground: string;
   contentSwitcherBackgroundHover: string;
   contentSwitcherSelected: string;
+  dataTablePinFill: string;
+  dataTablePinStroke: string;
   notificationActionHover: string;
   notificationActionTertiaryInverse: string;
   notificationActionTertiaryInverseActiveError: string;

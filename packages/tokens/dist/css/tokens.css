@@ -396,6 +396,8 @@
   --dt-content-switcher-background: #e6e3e8;
   --dt-content-switcher-background-hover: #dad6de;
   --dt-content-switcher-selected: #ffffff;
+  --dt-data-table-pin-fill: #cfb63b;
+  --dt-data-table-pin-stroke: #77681d;
   --dt-notification-action-hover: #ffffff;
   --dt-notification-action-tertiary-inverse: #ffffff;
   --dt-notification-action-tertiary-inverse-active-error: #ffb3b8;
@@ -645,6 +647,8 @@
   --dt-content-switcher-background: #e6e3e8;
   --dt-content-switcher-background-hover: #dad6de;
   --dt-content-switcher-selected: #ffffff;
+  --dt-data-table-pin-fill: #cfb63b;
+  --dt-data-table-pin-stroke: #77681d;
   --dt-notification-action-hover: #ffffff;
   --dt-notification-action-tertiary-inverse: #ffffff;
   --dt-notification-action-tertiary-inverse-active-error: #ffb3b8;
@@ -894,6 +898,8 @@
   --dt-content-switcher-background: rgba(0, 0, 0, 0);
   --dt-content-switcher-background-hover: rgba(151, 143, 158, 0.12);
   --dt-content-switcher-selected: rgba(151, 143, 158, 0.24);
+  --dt-data-table-pin-fill: #cfb63b;
+  --dt-data-table-pin-stroke: #e1d184;
   --dt-notification-action-hover: #564e5d;
   --dt-notification-action-tertiary-inverse: #813db8;
   --dt-notification-action-tertiary-inverse-active-error: #4e256f;
@@ -1143,6 +1149,8 @@
   --dt-content-switcher-background: rgba(0, 0, 0, 0);
   --dt-content-switcher-background-hover: rgba(151, 143, 158, 0.12);
   --dt-content-switcher-selected: rgba(151, 143, 158, 0.24);
+  --dt-data-table-pin-fill: #cfb63b;
+  --dt-data-table-pin-stroke: #e1d184;
   --dt-notification-action-hover: #403844;
   --dt-notification-action-tertiary-inverse: #813db8;
   --dt-notification-action-tertiary-inverse-active-error: #4e256f;
