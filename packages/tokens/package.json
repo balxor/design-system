@@ -1,6 +1,6 @@
 {
   "name": "@balxor/tokens",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "DTrust design tokens generated from the DTCG source in tokens/.",
   "repository": {
     "type": "git",

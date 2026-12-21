@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.74.0
+version: 1.75.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-20
@@ -952,6 +952,17 @@ This log holds every decision record required by [GOV-002]. Records are never de
 - Context: version 0.6.0 in the registry does not contain the four components that moved to Preview with [DEC-076].
 - Options: follow the two week cadence of [REL-002] with a prerelease; release version 0.7.0 at once.
 - Decision: the Design System Lead, Betha Morrison, releases version 0.7.0 of the five packages at once, without a prerelease. It adds the four components of [DEC-076]. A menu ([CMP-023]) now opens to the other side when it would leave the window on a narrow page. No export is removed or renamed.
+- Principle applied ([DS-002]): P5 Consistency.
+- Documents changed: [REL-002].
+
+### DEC-078 Version 0.7.1
+- Date: 2026-12-21
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: the column settings of a data table ([CMP-017]) now open from an icon button with the `Columns3Cog` icon ([FND-007]), and a popover ([CMP-022]) stays inside the window on a narrow page. Version 0.7.0 in the registry does not contain these changes.
+- Options: wait for the next minor version; release version 0.7.1 at once.
+- Decision: the Design System Lead, Betha Morrison, releases version 0.7.1 of the five packages at once, without a prerelease. It adds the `hideLabel` option of the popover and the `Columns3Cog` icon. [REL-001] lists a new property as a minor change. Betha chose a patch number for this small change to components in Preview. It is an exception, not a precedent. No export is removed or renamed.
 - Principle applied ([DS-002]): P5 Consistency.
 - Documents changed: [REL-002].
 
