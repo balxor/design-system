@@ -1,7 +1,7 @@
 ---
 id: GOV-004
 title: Decision log
-version: 1.80.0
+version: 1.81.0
 status: approved
 owner: Design System Lead
 last_reviewed: 2026-12-21
@@ -1027,6 +1027,17 @@ This log holds every decision record required by [GOV-002]. Records are never de
 - Decision: the palette and the theme values return to those of [DEC-003], as in version 0.7.1 ([FND-002], [FND-003]). The neutral ramp is removed and the purple ramp gets its previous values. Gray carries the backgrounds, layers, fields, borders, text and selected rows and items. Blue is again the brand and interactive color: buttons, links, focus, highlight, the brand background and AI tokens. Visited links are purple again. The categorical chart order of [DEC-033] returns, with the four Gray 90 chart exceptions ([FND-008], [QA-001]). What stays from [DEC-079], [DEC-080] and [DEC-081]: the gold ramp, `background-brand-accent` and `text-on-brand-accent`, the gold bar of the brand mark, the gold tag, the gold star of a pinned row and the gold avatar. The DTrust identity stays purple #663091 with gold: the palette keeps #663091 as the single primitive `brand.purple`, used only by the square of the brand mark ([CMP-014]) and the purple avatar ([CMP-060]), each through its own component token. Buttons, links, focus and selection never use it. Every contrast pairing that passed in version 0.7.1 passes again, and the gold pairings pass on the gray layers.
 - Principle applied ([DS-002]): P4 User first, P5 Consistency.
 - Documents changed: [FND-001] 1.5.3, [FND-002] 3.0.0, [FND-003] 1.8.0, [FND-008] 1.8.0, [QA-001] 1.8.0, [QA-003] 2.3.0, [CMP-014] 2.13.0, [CMP-060] 1.2.0.
+
+### DEC-084 Version 0.9.0
+- Date: 2026-12-21
+- Status: accepted
+- Owner: Design System Lead
+- Consulted: Betha
+- Context: version 0.8.0 in the registry has the purple-tinted surfaces and the purple buttons, links and selection that [DEC-083] reverses.
+- Options: wait for the two week cadence of [REL-002] with a prerelease; release version 0.9.0 at once.
+- Decision: the Design System Lead, Betha Morrison, releases version 0.9.0 of the five packages at once, without a prerelease. The interface colors return to those of version 0.7.1, the gold accent and the brand mark in purple #663091 stay, and the features of version 0.8.0 stay. Token values change and every contrast pairing passes or is a listed exception; the component tokens of the avatar and the UI shell are added. [REL-001] lists these as minor changes. The primitive neutral ramp is removed; products do not use primitives ([FND-001]). No export, semantic token or property is removed or renamed.
+- Principle applied ([DS-002]): P5 Consistency.
+- Documents changed: [REL-002].
 
 ## Open decisions
 
